@@ -130,3 +130,36 @@ body.bpage{background:linear-gradient(160deg,#e5cdd0 0%,#ecd9d1 50%,#eee0da 100%
 .b-nophoto[hidden]{display:none}
 @media (max-width:860px){.b-nophoto{top:48px;font-size:.72rem;padding:6px 10px}}
 @media (max-width:860px){.b-nophoto{top:auto;bottom:10px;right:10px;translate:none;width:46%;text-align:right}.b-nophoto .nl{display:none}}
+
+/* photo match card + "only photo flowers" toggle */
+.b-match{display:grid;gap:12px;margin:2px 0 12px;padding:12px 14px;border-radius:16px;background:#f5ebe6;border:1px solid var(--line);font-size:.86rem;line-height:1.45;color:var(--ink-2)}
+.b-match[hidden]{display:none}
+.b-match.ok{grid-template-columns:64px 1fr;align-items:center;border-color:#b9cdb0;background:#eef1e8}
+.b-match.ok img{width:64px;height:84px;object-fit:cover;border-radius:10px}
+.b-match strong{display:block;color:var(--plum,#5c1c3a);font-size:.92rem;margin-bottom:4px}
+.b-match.ok strong::before{content:"✓ ";color:#4f7a43}
+.b-match small{color:var(--muted);font-size:.76rem}
+.b-m-list{display:flex;flex-wrap:wrap;gap:5px;margin:0 0 4px}
+.b-m-list span{background:rgba(255,255,255,.6);border:1px solid var(--line);border-radius:999px;padding:2px 9px;font-size:.78rem;white-space:nowrap}
+.b-m-list b{color:var(--berry)}
+.b-m-sim{display:grid;grid-template-columns:76px 1fr;gap:12px;align-items:start;padding-top:12px;border-top:1px dashed #d8bcb6}
+.b-m-sim img{width:76px;height:100px;object-fit:cover;border-radius:10px;box-shadow:0 8px 18px -12px rgba(70,25,45,.5)}
+.b-m-sim p{margin:0 0 2px;font-size:.8rem}
+.b-m-sim em{font-style:normal;font-weight:700;color:var(--ink)}
+.b-m-go{margin-top:8px;border:0;border-radius:999px;background:var(--plum,#5c1c3a);color:#fff;font:inherit;font-weight:700;font-size:.84rem;padding:9px 16px;cursor:pointer}
+.b-m-go:hover{filter:brightness(1.12)}
+.b-only{display:inline-flex;align-items:center;gap:8px;margin:0 0 10px;border:0;background:none;padding:2px 0;font:inherit;font-size:.84rem;font-weight:600;color:var(--ink-2);cursor:pointer}
+.b-only .sw{width:34px;height:20px;border-radius:999px;background:#dcc8c2;position:relative;transition:background .2s}
+.b-only .sw::after{content:"";position:absolute;top:2px;right:2px;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:right .2s}
+.b-only[aria-pressed="true"] .sw{background:var(--berry)}
+.b-only[aria-pressed="true"] .sw::after{right:16px}
+.b-flower{position:relative}
+.b-flower.nophoto::after{content:"בלי תמונה";position:absolute;top:6px;left:6px;font-size:.62rem;font-weight:700;color:#7a5a52;background:rgba(255,255,255,.85);border:1px solid var(--line);border-radius:999px;padding:1px 6px;pointer-events:none}
+.b-flower.locked{opacity:.45}
+.b-flower.locked .b-add,.b-flower.locked [data-step="1"]{cursor:not-allowed}
+.b-match,.b-only{flex-shrink:0}
+.b-nophoto{cursor:pointer}
+.b-nophoto .nl{display:inline!important;color:var(--berry);font-weight:700;text-underline-offset:3px}
+.b-match.flash{animation:mflash 1.2s ease}
+@keyframes mflash{0%,60%{box-shadow:0 0 0 3px var(--berry)}100%{box-shadow:0 0 0 0 transparent}}
+@media (max-width:860px){.b-match{order:9;margin:6px 0 10px}}

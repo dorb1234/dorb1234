@@ -70,7 +70,10 @@
     if (d > 0 && stems(counts) >= MAX) { toast(`עד ${MAX} גבעולים בזר`); return; }
     if (d > 0 && quote(counts) + byId[id].rate > CAP) { full(); return; }
     const n = Math.max(0, Math.min(60, counts[id] + d)); if (n === counts[id]) return;
+    const was = compatible(counts), next = { ...counts, [id]: n };
+    if (d > 0 && was && !compatible(next) && onlyPhoto) { toast(`ל${byId[id].name} אין תמונה בשילוב הזה. כבו את "רק פרחים עם תמונה" כדי להוסיף`); return; }
     remember(); counts[id] = n; lastAdded = d > 0 ? id : null; update();
+    if (d > 0 && was && !compatible(counts)) toast(`הוספתם ${byId[id].name}. לשילוב הזה אין תמונה לדוגמה, ומוצג הזר שבחרתם`);
   });
 
   /* ---------- quick starts ---------- */
@@ -153,22 +156,88 @@
     mix:   { need: ['lily-pink', 'rose-orange', 'gerbera-yellow'], may: ['lisianthus-pink', 'carnation-wine', 'carnation', 'gerbera'] }
   };
   const FILL = ['gypsophila', 'greenery'];
-  function photoKey() {
-    const chosen = D.flowers.filter(f => counts[f.id] > 0).map(f => f.id);
-    const n = stems(counts);
-    if (n < 5 || n > 36 || !counts.gypsophila) return null;
+  function photoKey(c = counts) {
+    const chosen = D.flowers.filter(f => c[f.id] > 0).map(f => f.id);
+    const n = stems(c);
+    if (n < 5 || n > 36 || !c.gypsophila) return null;
     const size = n <= 12 ? 's' : n <= 21 ? 'm' : 'l';
     for (const [style, set] of Object.entries(SETS)) {
       const ok = [...set.need, ...set.may, ...FILL];
       if (!chosen.every(id => ok.includes(id))) continue;
-      if (!set.need.every(id => counts[id] > 0)) continue;
-      const blooms = chosen.filter(id => !FILL.includes(id)).reduce((t, id) => t + counts[id], 0);
+      if (!set.need.every(id => c[id] > 0)) continue;
+      const blooms = chosen.filter(id => !FILL.includes(id)).reduce((t, id) => t + c[id], 0);
       const fair = blooms / (set.need.length + 1);           // each main flower needs a fair share
-      if (set.need.length > 1 && !set.need.every(id => counts[id] >= Math.max(1, fair * .5))) continue;
+      if (set.need.length > 1 && !set.need.every(id => c[id] >= Math.max(1, fair * .5))) continue;
       return `${style}-${size}-${wrap}`;
     }
     return null;
   }
+  const allowed = set => [...set.need, ...set.may, ...FILL];
+  // can this selection still become a bouquet we have a photo of?
+  const compatible = c => Object.values(SETS).some(set => D.flowers.every(f => !c[f.id] || allowed(set).includes(f.id)));
+  // closest bouquet that has a photo: fewest stems added/removed
+  function closest(c) {
+    let best = null;
+    for (const set of Object.values(SETS)) {
+      const ok = allowed(set), t = blank();
+      for (const id of ok) t[id] = c[id] || 0;
+      for (let guard = 0; guard < 40; guard++) {
+        const blooms = ok.filter(id => !FILL.includes(id)).reduce((a, id) => a + t[id], 0);
+        const want = Math.max(1, Math.ceil(blooms / (set.need.length + 1) * .5), blooms ? 0 : 3);
+        const low = set.need.find(id => t[id] < (set.need.length > 1 ? want : 1));
+        if (!low) break; t[low]++;
+      }
+      if (!t.gypsophila) t.gypsophila = 2;
+      while (stems(t) < 5) t[set.need[0]]++;
+      while (stems(t) > 36) { const id = ok.filter(k => t[k] > 1).sort((a, b) => t[b] - t[a])[0]; if (!id) break; t[id]--; }
+      if (!photoKey(t)) continue;
+      const cost = D.flowers.reduce((a, f) => a + Math.abs((t[f.id] || 0) - (c[f.id] || 0)), 0);
+      if (!best || cost < best.cost) best = { counts: t, cost };
+    }
+    return best;
+  }
+  const list = c => D.flowers.filter(f => c[f.id] > 0).map(f => `<span>${f.name} <b>×${c[f.id]}</b></span>`).join('');
+  let sim = null;
+  function matchCard() {
+    const el = $('#b-match'), n = stems(counts), key = photoKey();
+    el.hidden = !n;
+    if (!n) return;
+    el.classList.toggle('ok', !!key);
+    if (key) {
+      el.innerHTML = `<img src="assets/bouquets/${key}.webp" alt="">
+        <div><strong>יש לנו תמונה לזר הזה</strong><p class="b-m-list">${list(counts)}</p><small>${n} גבעולים בסך הכול</small></div>`;
+      sim = null; return;
+    }
+    sim = closest(counts);
+    const add = [], del = [];
+    if (sim) for (const f of D.flowers) { const d = (sim.counts[f.id] || 0) - counts[f.id]; if (d > 0) add.push(`${f.name} ×${d}`); if (d < 0) del.push(`${f.name} ×${-d}`); }
+    el.innerHTML = `<div class="b-m-mine"><strong>בזר שלכם יש ${n} גבעולים:</strong><p class="b-m-list">${list(counts)}</p>
+        <small>לשילוב הזה אין תמונה לדוגמה, אז על המסך מוצג בדיוק מה שבחרתם.</small></div>` +
+      (sim ? `<div class="b-m-sim"><img src="assets/bouquets/${photoKey(sim.counts)}.webp" alt="זר דומה">
+        <div><strong>זר דומה שיש לו תמונה</strong>
+        ${add.length ? `<p><em>מוסיפים:</em> ${add.join(', ')}</p>` : ''}${del.length ? `<p><em>מורידים:</em> ${del.join(', ')}</p>` : ''}
+        <button type="button" class="b-m-go" id="b-m-go">לעבור לזר הדומה · ${money(quote(sim.counts))}</button></div></div>` : '');
+  }
+  $('#b-nophoto').addEventListener('click', () => { const m = $('#b-match'); m.scrollIntoView({ behavior: 'smooth', block: 'end' }); m.classList.remove('flash'); void m.offsetWidth; m.classList.add('flash'); });
+  $('#b-match').addEventListener('click', e => {
+    if (!e.target.closest('#b-m-go') || !sim) return;
+    remember(); counts = trim({ ...blank(), ...sim.counts }); seed++; lastAdded = '*'; view = 'photo'; update();
+    toast('עברתם לזר הדומה. אפשר לבטל');
+  });
+  // "only flowers we have photos for": mark flowers that would leave the photo range
+  let onlyPhoto = load('bloomy-only-photo', false);
+  $('#b-only').setAttribute('aria-pressed', String(onlyPhoto));
+  $('#b-only').addEventListener('click', () => { onlyPhoto = !onlyPhoto; save('bloomy-only-photo', onlyPhoto); $('#b-only').setAttribute('aria-pressed', String(onlyPhoto)); update(); });
+  function markTray() {
+    const now = compatible(counts);
+    $$('.b-flower').forEach(el => {
+      const id = el.dataset.f, c = { ...counts, [id]: counts[id] + 1 };
+      const off = now && !compatible(c);
+      el.classList.toggle('nophoto', off);
+      el.classList.toggle('locked', off && onlyPhoto);
+    });
+  }
+
   let view = 'photo';
   function photo() {
     const key = photoKey(), has = stems(counts) > 0, can = has && !!key;
@@ -236,6 +305,8 @@
     });
     $$('#ftabs .chip').forEach(c => { const k = D.flowers.filter(f => f.group === c.dataset.tab).reduce((a, f) => a + counts[f.id], 0); c.dataset.n = k || ''; });
     note();
+    matchCard();
+    markTray();
     draw();
     if (step === 2) summary();
   }
