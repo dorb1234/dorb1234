@@ -142,42 +142,58 @@
   }
 
 
-  /* ---------- realistic example photo (assets/bouquets/{style}-{size}-{wrap}.webp) ---------- */
-  const family = {
-    gerbera: 'pink', rose: 'pink', carnation: 'pink', 'carnation-wine': 'pink', 'lisianthus-pink': 'pink', 'lily-pink': 'pink',
-    'rose-red': 'red', 'gerbera-red': 'red', 'carnation-red': 'red',
-    'rose-white': 'white', 'gerbera-white': 'white', 'lily-white': 'white', 'lisianthus-white': 'white', 'carnation-white': 'white',
-    sunflower: 'sunny', 'gerbera-yellow': 'sunny', 'rose-orange': 'sunny', 'lily-orange': 'sunny'
+  /* ---------- realistic example photo (assets/bouquets/{style}-{size}-{wrap}.webp) ----------
+     A photo is shown only when it honestly matches the selection: every chosen flower appears in
+     that photo, the photo's main flowers were all chosen, and the stem count fits its size. */
+  const SETS = {
+    pink:  { need: ['gerbera', 'rose', 'carnation'], may: [] },
+    red:   { need: ['rose-red'], may: ['carnation-red'] },
+    white: { need: ['lisianthus-white', 'rose-white'], may: ['lily'] },
+    sunny: { need: ['sunflower', 'gerbera-yellow', 'rose-orange'], may: ['lily'] },
+    mix:   { need: ['lily-pink', 'rose-orange', 'gerbera-yellow'], may: ['lisianthus-pink', 'carnation-wine', 'carnation', 'gerbera'] }
   };
+  const FILL = ['gypsophila', 'greenery'];
   function photoKey() {
-    const score = { pink: 0, red: 0, white: 0, sunny: 0 };
-    let blooms = 0;
-    for (const f of D.flowers) { const fam = family[f.id]; if (fam && counts[f.id]) { score[fam] += counts[f.id]; blooms += counts[f.id]; } }
-    let style = 'pink';
-    if (blooms) {
-      const [top, n] = Object.entries(score).sort((a, b) => b[1] - a[1])[0];
-      style = n / blooms >= .6 ? top : 'mix';
-    } else if (counts.gypsophila || counts.lily) style = 'white';
-    const n = stems(counts), size = n <= 10 ? 's' : n <= 22 ? 'm' : 'l';
-    return `${style}-${size}-${wrap}`;
+    const chosen = D.flowers.filter(f => counts[f.id] > 0).map(f => f.id);
+    const n = stems(counts);
+    if (n < 5 || n > 36 || !counts.gypsophila) return null;
+    const size = n <= 12 ? 's' : n <= 21 ? 'm' : 'l';
+    for (const [style, set] of Object.entries(SETS)) {
+      const ok = [...set.need, ...set.may, ...FILL];
+      if (!chosen.every(id => ok.includes(id))) continue;
+      if (!set.need.every(id => counts[id] > 0)) continue;
+      const blooms = chosen.filter(id => !FILL.includes(id)).reduce((t, id) => t + counts[id], 0);
+      const fair = blooms / (set.need.length + 1);           // each main flower needs a fair share
+      if (set.need.length > 1 && !set.need.every(id => counts[id] >= Math.max(1, fair * .5))) continue;
+      return `${style}-${size}-${wrap}`;
+    }
+    return null;
   }
   let view = 'photo';
   function photo() {
-    const src = `assets/bouquets/${photoKey()}.webp`, has = stems(counts) > 0;
-    const img = $('#b-photo-img');
-    if (img.getAttribute('src') !== src) img.src = src;
-    $('#b-sum-photo').src = src;
-    $('#b-photo').hidden = view !== 'photo' || !has;
-    $('#stage').classList.toggle('mini', view === 'photo' && has);
-    $('.b-tools').style.visibility = view === 'photo' && has ? 'hidden' : '';
+    const key = photoKey(), has = stems(counts) > 0, can = has && !!key;
+    const show = view === 'photo' && can;
+    if (key) {
+      const src = `assets/bouquets/${key}.webp`, img = $('#b-photo-img');
+      if (img.getAttribute('src') !== src) img.src = src;
+      $('#b-sum-photo').src = src;
+    }
+    $('#b-sum-photo').hidden = !key;
+    $('#b-photo').hidden = !show;
+    $('#stage').classList.toggle('mini', show);
+    $('.b-tools').style.visibility = show ? 'hidden' : '';
+    const tab = $('.b-view [data-view="photo"]');
+    tab.disabled = !can;
+    $$('.b-view [data-view]').forEach(x => { const on = (x.dataset.view === 'photo') === show; x.classList.toggle('on', on); x.setAttribute('aria-selected', String(on)); });
+    $('#b-nophoto').hidden = !has || can;
   }
   $('#bq3').addEventListener('click', () => {
     if ($('#stage').classList.contains('mini')) $('.b-view [data-view="compose"]').click();
   });
   $('.b-view').addEventListener('click', e => {
     const b = e.target.closest('[data-view]'); if (!b) return;
+    if (b.disabled) return;
     view = b.dataset.view;
-    $$('.b-view [data-view]').forEach(x => { x.classList.toggle('on', x === b); x.setAttribute('aria-selected', String(x === b)); });
     photo();
   });
 

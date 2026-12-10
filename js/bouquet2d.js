@@ -36,7 +36,8 @@
     const beta = .55, thMax = 1.18, golden = Math.PI * (3 - Math.sqrt(5)), phi0 = rand() * 6.28;
     const e2 = [0, Math.cos(beta), Math.sin(beta)], ax = [0, -Math.sin(beta), Math.cos(beta)];
     const C = [200, 222, -R * .5];
-    const base = 108 - 44 * Math.min(1, Math.max(0, (nb - 5) / 34));
+    // flowers shrink as the bouquet grows so every bloom keeps its own place on the dome
+    const base = Math.max(38, Math.min(108, 2.05 * R / Math.sqrt(nb + fills.length * .35)));
     const pt = (th, ph, r) => {
       const lx = Math.sin(th) * Math.cos(ph), ly = Math.sin(th) * Math.sin(ph), lz = Math.cos(th);
       const n = [lx + ly * e2[0] + lz * ax[0], ly * e2[1] + lz * ax[1], ly * e2[2] + lz * ax[2]];
@@ -49,7 +50,7 @@
       items.push({ ...b, ...p, s: base * kindScale(b.f) * (.92 + rand() * .16), spin: rand() * 360, out: b.f.bud });
     });
     fills.forEach(b => {
-      const p = pt(thMax * (.35 + rand() * .7), rand() * 6.28, R * 1.02);
+      const p = pt(thMax * (.3 + rand() * .62), rand() * 6.28, R * 1.02);
       p.z -= 16; items.push({ ...b, ...p, s: base * kindScale(b.f) * (.9 + rand() * .3), spin: rand() * 40 - 20, out: true });
     });
     leaves.forEach((b, i) => {

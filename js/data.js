@@ -80,11 +80,11 @@ window.BLOOMY = {
   ],
 
   presets: {
-    pink:  { label: 'התחלה ורודה', counts: { gerbera: 3, rose: 4, carnation: 2, gypsophila: 3, greenery: 2 } },
-    sun:   { label: 'נגיעה של שמש', counts: { sunflower: 3, lily: 3, gypsophila: 2, greenery: 2 } },
-    white: { label: 'לבן ועדין', counts: { 'lisianthus-white': 6, lily: 3, gypsophila: 3, greenery: 2 } },
-    love:  { label: 'אדום של אהבה', counts: { 'rose-red': 7, gypsophila: 3, greenery: 2 } },
-    sunset:{ label: 'שקיעה כתומה', counts: { 'rose-orange': 3, 'lily-orange': 2, 'gerbera-yellow': 3, greenery: 2 } }
+    pink:  { label: 'התחלה ורודה', counts: { gerbera: 3, rose: 4, carnation: 3, gypsophila: 3, greenery: 2 } },
+    love:  { label: 'אדום של אהבה', counts: { 'rose-red': 7, 'carnation-red': 3, gypsophila: 3, greenery: 2 } },
+    white: { label: 'לבן ועדין', counts: { 'lisianthus-white': 4, 'rose-white': 4, lily: 2, gypsophila: 3, greenery: 2 } },
+    sun:   { label: 'נגיעה של שמש', counts: { sunflower: 3, 'gerbera-yellow': 3, 'rose-orange': 3, lily: 2, gypsophila: 2, greenery: 2 } },
+    sunset:{ label: 'צבעוני', counts: { 'lily-pink': 2, 'rose-orange': 3, 'gerbera-yellow': 3, 'carnation-wine': 2, 'lisianthus-pink': 2, gypsophila: 2, greenery: 2 } }
   },
 
   palettes: {

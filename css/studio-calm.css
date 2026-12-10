@@ -124,3 +124,9 @@ body.bpage{background:linear-gradient(160deg,#e5cdd0 0%,#ecd9d1 50%,#eee0da 100%
 @media (max-width:860px){.b-stage.mini .bq3{height:92%;transform:scale(.24)}.b-stage.mini .bq3:hover{transform:scale(.24)}}
 .b-stage.mini .bq3::after{white-space:nowrap}
 @media (max-width:860px){.b-stage.mini .bq3{bottom:30px;left:8px}.b-stage.mini .bq3::after{font-size:30px;top:14px}}
+
+.b-view button:disabled{opacity:.45;cursor:not-allowed}
+.b-nophoto{position:absolute;z-index:4;top:62px;right:50%;translate:50% 0;width:min(92%,440px);margin:0;padding:8px 14px;border-radius:12px;background:rgba(245,235,230,.94);border:1px solid var(--line);font-size:.8rem;line-height:1.4;color:var(--ink-2);text-align:center}
+.b-nophoto[hidden]{display:none}
+@media (max-width:860px){.b-nophoto{top:48px;font-size:.72rem;padding:6px 10px}}
+@media (max-width:860px){.b-nophoto{top:auto;bottom:10px;right:10px;translate:none;width:46%;text-align:right}.b-nophoto .nl{display:none}}
