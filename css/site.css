@@ -243,3 +243,13 @@ body{background:var(--bg)}
 .studio-card .btn-main{background:#f3e3e6}
 .studio-card:hover .btn-main{background:#ead2d7}
 .studio-img{background:radial-gradient(circle,rgba(255,235,240,.14) 0%,transparent 65%)}
+
+/* order: bouquets first, then a standout build-your-own block */
+.bouquets{padding-top:48px}
+.studio{padding-top:64px;padding-bottom:16px}
+.studio-card{position:relative;outline:3px solid #d9a3b6;outline-offset:6px}
+.studio-card::before{content:"חדש באתר";position:absolute;top:-14px;right:40px;background:#f2c94c;color:#3d1a2c;font-weight:700;font-size:.85rem;padding:5px 14px;border-radius:999px}
+.btn-build{display:inline-flex;align-items:center;gap:10px;padding:13px 22px;border-radius:999px;font-weight:700;font-size:1.05rem;text-decoration:none;background:var(--plum);color:#fff}
+.btn-build:hover{background:#7a2650}
+.btn-build .nb{background:#f2c94c;color:#3d1a2c;font-size:.75rem;padding:2px 8px;border-radius:999px}
+@media (max-width:720px){.btn-build{flex:1 1 auto;justify-content:center;padding:12px 14px}.studio-card::before{right:24px}}
