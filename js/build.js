@@ -142,11 +142,48 @@
   }
 
 
+  /* ---------- realistic example photo (assets/bouquets/{style}-{size}-{wrap}.webp) ---------- */
+  const family = {
+    gerbera: 'pink', rose: 'pink', carnation: 'pink', 'carnation-wine': 'pink', 'lisianthus-pink': 'pink', 'lily-pink': 'pink',
+    'rose-red': 'red', 'gerbera-red': 'red', 'carnation-red': 'red',
+    'rose-white': 'white', 'gerbera-white': 'white', 'lily-white': 'white', 'lisianthus-white': 'white', 'carnation-white': 'white',
+    sunflower: 'sunny', 'gerbera-yellow': 'sunny', 'rose-orange': 'sunny', 'lily-orange': 'sunny'
+  };
+  function photoKey() {
+    const score = { pink: 0, red: 0, white: 0, sunny: 0 };
+    let blooms = 0;
+    for (const f of D.flowers) { const fam = family[f.id]; if (fam && counts[f.id]) { score[fam] += counts[f.id]; blooms += counts[f.id]; } }
+    let style = 'pink';
+    if (blooms) {
+      const [top, n] = Object.entries(score).sort((a, b) => b[1] - a[1])[0];
+      style = n / blooms >= .6 ? top : 'mix';
+    } else if (counts.gypsophila || counts.lily) style = 'white';
+    const n = stems(counts), size = n <= 10 ? 's' : n <= 22 ? 'm' : 'l';
+    return `${style}-${size}-${wrap}`;
+  }
+  let view = 'photo';
+  function photo() {
+    const src = `assets/bouquets/${photoKey()}.webp`, has = stems(counts) > 0;
+    const img = $('#b-photo-img');
+    if (img.getAttribute('src') !== src) img.src = src;
+    $('#b-sum-photo').src = src;
+    $('#b-photo').hidden = view !== 'photo' || !has;
+    $('#bq3').style.visibility = view === 'photo' && has ? 'hidden' : '';
+    $('.b-tools').style.visibility = view === 'photo' && has ? 'hidden' : '';
+  }
+  $('.b-view').addEventListener('click', e => {
+    const b = e.target.closest('[data-view]'); if (!b) return;
+    view = b.dataset.view;
+    $$('.b-view [data-view]').forEach(x => { x.classList.toggle('on', x === b); x.setAttribute('aria-selected', String(x === b)); });
+    photo();
+  });
+
   /* ---------- drawing ---------- */
   function draw() {
     const list = [];
     for (const f of D.flowers) for (let i = 0; i < counts[f.id]; i++) list.push({ key: f.id + '#' + i, id: f.id });
     $('#stage-empty').hidden = !!list.length;
+    photo();
     if (window.Bouquet2D) { window.Bouquet2D.wrap(wrap); window.Bouquet2D.render(counts, seed, lastAdded); lastAdded = null; return; }
     // no WebGL: a simple picture collage of the chosen flowers
     const fb = $('#b-fallback'); fb.hidden = false;

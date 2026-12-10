@@ -87,3 +87,21 @@ body.bpage{background:linear-gradient(160deg,#fde2ea 0%,#fff1ec 50%,#fff7f6 100%
 .btn,.chip,.b-tool,.b-wa,.b-ig{border-radius:999px}
 .b-flower{border-radius:16px}
 .b-price strong{color:#5c1c3a}
+
+/* realistic example photo */
+.b-view{position:absolute;z-index:4;top:14px;left:50%;translate:-50% 0;display:flex;gap:4px;padding:4px;border-radius:999px;background:#fff;border:1px solid var(--line);box-shadow:0 6px 16px -10px rgba(92,28,58,.35)}
+.b-view button{border:0;background:none;padding:7px 14px;border-radius:999px;font-weight:600;font-size:.86rem;color:var(--ink-2);white-space:nowrap}
+.b-view button.on{background:var(--berry);color:#fff}
+.b-photo{position:absolute;inset:62px 12px 12px;margin:0;display:flex;flex-direction:column;align-items:center;gap:8px;z-index:3}
+.b-photo[hidden]{display:none}
+.b-photo img{flex:1;min-height:0;width:auto;max-width:100%;object-fit:contain;border-radius:16px;box-shadow:0 18px 40px -24px rgba(92,28,58,.5)}
+.b-photo figcaption{font-size:.78rem;color:var(--muted);text-align:center}
+.b-stage .b-price{top:64px}
+.b-sum-photo{width:140px;height:auto;align-self:center;border-radius:12px;box-shadow:0 10px 24px -16px rgba(92,28,58,.5)}
+@media (max-width:860px){
+  .b-view{top:8px}
+  .b-view button{padding:6px 11px;font-size:.8rem}
+  .b-photo{inset:50px 8px 8px}
+  .b-stage .b-price{top:52px}
+  .b-photo figcaption{font-size:.7rem}
+}

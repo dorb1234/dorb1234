@@ -9,6 +9,7 @@
 - `build.html` + `js/build.js` + `js/bouquet2d.js`: בנייה עצמית בעמוד נפרד. העיצוב ב־`css/style.css`, `css/build.css` ו־`css/studio-calm.css`.
 - `js/data.js`: **כל התוכן העסקי**. זרים, מחירים, פרחים לבנייה, מספר וואטסאפ.
 - `assets/`: תמונות הזרים והפרחים.
+- `assets/bouquets/`: 60 תמונות המחשה שנוצרו ב-OpenArt (תיקייה Bloomy בחשבון), בשם `{סגנון}-{גודל}-{עטיפה}.webp`: סגנון pink/red/white/sunny/mix, גודל s/m/l (עד 10, עד 22, מעל 22 גבעולים), עטיפה kraft/blush/white/clear. הבנייה העצמית בוחרת את התמונה לפי הצבע השולט, הגודל והעטיפה.
 - `hodaya/`: אתר נפרד (העוגות של הודיה).
 
 ## עדכון מחירים / זרים

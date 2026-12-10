@@ -10,9 +10,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700&family=Assistant:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=23">
-<link rel="stylesheet" href="css/build.css?v=23">
-<link rel="stylesheet" href="css/studio-calm.css?v=23">
+<link rel="stylesheet" href="css/style.css?v=24">
+<link rel="stylesheet" href="css/build.css?v=24">
+<link rel="stylesheet" href="css/studio-calm.css?v=24">
 </head>
 <body class="bpage">
 
@@ -26,6 +26,14 @@
 <main class="b-app">
   <!-- the bouquet -->
   <section class="b-stage" id="stage" aria-label="הזר שלכם">
+    <div class="b-view" role="tablist" aria-label="תצוגה">
+      <button type="button" role="tab" class="on" data-view="photo" aria-selected="true">איך זה ייראה</button>
+      <button type="button" role="tab" data-view="compose" aria-selected="false">הפרחים שבחרתם</button>
+    </div>
+    <figure class="b-photo" id="b-photo">
+      <img id="b-photo-img" alt="דוגמה לזר בסגנון שבחרתם" width="720" height="960">
+      <figcaption>המחשה בלבד. הזר יורכב מהפרחים שבחרתם, והמראה בפועל יכול להיות שונה.</figcaption>
+    </figure>
     <div class="b-price">
       <strong id="b-price">0 ₪</strong>
       <small id="b-stems">0 גבעולים</small>
@@ -102,6 +110,7 @@
 
     <div class="b-pane" data-pane="2" hidden>
       <p class="b-lead">הזר שלכם</p>
+      <img class="b-sum-photo" id="b-sum-photo" alt="דוגמה לזר בסגנון שבחרתם" width="720" height="960">
       <ul class="b-summary" id="summary"></ul>
       <label class="b-field">הערות או ברכה לכרטיס <small>(לא חובה)</small>
         <textarea id="o-note" rows="3" maxlength="300" placeholder="למשל: ליום הולדת, משלוח ביום שישי בבוקר"></textarea>
@@ -121,8 +130,8 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="js/data.js?v=23"></script>
-<script src="js/bouquet2d.js?v=23"></script>
-<script src="js/build.js?v=23"></script>
+<script src="js/data.js?v=24"></script>
+<script src="js/bouquet2d.js?v=24"></script>
+<script src="js/build.js?v=24"></script>
 </body>
 </html>
