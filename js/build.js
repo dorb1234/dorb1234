@@ -189,6 +189,18 @@
     }
     return null;
   }
+  // the kinds of flowers you can see in each example photo (checked by eye, with exceptions)
+  const KINDS = {
+    pink:  'גרברות ורודות, ורדים ורודים וציפורנים ורודים',
+    red:   'ורדים אדומים וציפורנים אדומים',
+    white: 'ליזיאנטוס לבן, ורדים לבנים וניצני שושן',
+    sunny: 'חמניות, גרברות צהובות, ורדים כתומים וניצני שושן',
+    mix:   'לילי ורוד, ורדים כתומים, גרברות צהובות, ציפורנים ורוד כהה וליזיאנטוס ורוד'
+  };
+  const KIND_EXCEPT = { 'red-m-white': 'ורדים אדומים בלבד' };
+  const FILLERS = { pink: 'גיבסנית ואקליפטוס', red: 'גיבסנית וירק', white: 'גיבסנית וירק', sunny: 'גיבסנית וירק', mix: 'גיבסנית וירק' };
+  const kindsOf = key => KIND_EXCEPT[key] || KINDS[key.split('-')[0]];
+  const fillOf = key => FILLERS[key.split('-')[0]];
   const seenOf = key => { const [st, sz, w] = key.split('-'); return SEEN[st][sz][WRAPS.indexOf(w)]; };
   const allowed = set => [...set.need, ...set.may, ...FILL];
   // can this selection still become a bouquet we have a photo of?
@@ -229,6 +241,7 @@
       el.innerHTML = `<img src="assets/bouquets/${key}.webp" alt="">
         <div><strong>יש לנו תמונה דומה לזר הזה</strong><p class="b-m-list">${list(counts)}</p>
         <p class="b-m-count"><span>בתמונה לדוגמה: <b>כ־${seen} פרחים</b></span><span>בזר שלכם: <b>${mine} פרחים</b></span></p>
+        <p class="b-m-kinds">בתמונה: ${kindsOf(key)}, עם ${fillOf(key)}.</p>
         <small>לא כולל גיבסנית וירק. התמונה להמחשה, והזר שלכם יורכב בדיוק מהכמות שבחרתם.</small></div>`;
       sim = null; return;
     }
@@ -238,7 +251,7 @@
     el.innerHTML = `<div class="b-m-mine"><strong>בזר שלכם יש ${n} גבעולים:</strong><p class="b-m-list">${list(counts)}</p>
         <small>לשילוב הזה אין תמונה לדוגמה, אז על המסך מוצג בדיוק מה שבחרתם.</small></div>` +
       (sim ? `<div class="b-m-sim"><img src="assets/bouquets/${photoKey(sim.counts)}.webp" alt="זר דומה">
-        <div><strong>זר דומה שיש לו תמונה</strong><p class="b-m-seen">בתמונה כ־${seenOf(photoKey(sim.counts))} פרחים · בזר המוצע ${bloomsOf(sim.counts)}</p>
+        <div><strong>זר דומה שיש לו תמונה</strong><p class="b-m-seen">בתמונה כ־${seenOf(photoKey(sim.counts))} פרחים · בזר המוצע ${bloomsOf(sim.counts)}</p><p class="b-m-kinds">בתמונה: ${kindsOf(photoKey(sim.counts))}</p>
         ${add.length ? `<p><em>מוסיפים:</em> ${add.join(', ')}</p>` : ''}${del.length ? `<p><em>מורידים:</em> ${del.join(', ')}</p>` : ''}
         <button type="button" class="b-m-go" id="b-m-go">לעבור לזר הדומה · ${money(quote(sim.counts))}</button></div></div>` : '');
   }
@@ -275,7 +288,8 @@
     if (key) {
       const seen = seenOf(key), mine = bloomsOf(counts);
       $('#b-photo-count').innerHTML = `בתמונה: כ־${seen} פרחים<span>בזר שלכם: ${mine}</span>`;
-      $('#b-sum-count').textContent = `בתמונה לדוגמה כ־${seen} פרחים. בזר שלכם ${mine} פרחים, וזה מה שתקבלו.`;
+      $('#b-sum-count').textContent = `בתמונה לדוגמה כ־${seen} פרחים: ${kindsOf(key)}, עם ${fillOf(key)}. בזר שלכם ${mine} פרחים, וזה מה שתקבלו.`;
+      $('#b-photo-kinds').textContent = `בתמונה: ${kindsOf(key)}, עם ${fillOf(key)}. הזר שלכם יורכב בדיוק מהפרחים ומהכמות שבחרתם.`;
     }
     $('#b-sum-count').hidden = !key;
     $('#b-photo').hidden = !show;
