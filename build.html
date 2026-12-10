@@ -1,31 +1,27 @@
 <!doctype html>
-<html lang="he" dir="rtl">
+<html lang="he" dir="rtl" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>הסטודיו של Bloomy | בונים זר</title>
-<meta name="description" content="בונים זר משלכם בתלת־ממד: בוחרים פרחים, עטיפה, ומוסיפים לסל.">
-<meta name="theme-color" content="#fffaf8">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8C%B8%3C/text%3E%3C/svg%3E">
+<title>בנייה עצמית · Bloomy</title>
+<meta name="description" content="בוחרים פרחים ועטיפה, רואים איך הזר ייראה, ושולחים הזמנה בוואטסאפ.">
+<meta name="theme-color" content="#f7f4ef">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='46' fill='%232f3a33'/%3E%3Ctext x='50' y='68' font-size='54' text-anchor='middle' fill='%23f7f4ef' font-family='Georgia'%3EB%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;500;700&family=Heebo:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@1,500;1,600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=13">
-<link rel="stylesheet" href="css/build.css?v=13">
-<script>(function(){var r=document.documentElement,t=null;try{t=localStorage.getItem('bloomy-theme')}catch(e){}r.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')})()</script>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;500;700&family=Assistant:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css?v=20">
+<link rel="stylesheet" href="css/build.css?v=20">
+<link rel="stylesheet" href="css/studio-calm.css?v=20">
 </head>
 <body class="bpage">
 
 <header class="b-top">
-  <a class="b-back" href="index.html" aria-label="חזרה לאתר">→</a>
-  <a class="brand" href="index.html" dir="ltr">bloomy<span class="brand-star">✻</span></a>
-  <a class="b-cart" href="index.html#cart" aria-label="לסל">
-    <svg viewBox="0 0 24 24"><path d="M5 8h14l-1.3 11.2a2 2 0 0 1-2 1.8H8.3a2 2 0 0 1-2-1.8L5 8Z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg>
-    <b class="badge" id="cart-count" hidden>0</b>
-  </a>
+  <a class="b-back-link" href="./">→ לכל הזרים</a>
+  <a class="logo" href="./">Bloomy</a>
+  <a class="b-wa" href="https://wa.me/972504554781" target="_blank" rel="noopener">וואטסאפ</a>
 </header>
 
-<a class="ga-bar" id="ga-bar" href="giveaway.html" hidden>🎁 <b>מצב הגרלה</b> · <span id="ga-left"></span></a>
 
 <main class="b-app">
   <!-- the bouquet -->
@@ -60,24 +56,21 @@
               <path class="edge" d="M22 212 Q105 262 214 274 M378 206 Q300 258 186 280" stroke="#fff" stroke-opacity=".5" stroke-width="2" fill="none"/>
               <path class="sheen" d="M90 238 L196 346 L206 346 L120 246Z M300 236 L204 346 L212 346 L318 232Z" fill="url(#sheen)"/>
               <g class="ribbon">
-                <path d="M172 338 Q200 346 228 338 L230 358 Q200 366 170 358Z" fill="url(#rib)"/>
-                <path d="M200 350 C178 330 140 326 138 348 C136 368 172 364 200 352Z" fill="url(#rib)"/>
-                <path d="M200 350 C222 330 260 326 262 348 C264 368 228 364 200 352Z" fill="url(#rib)"/>
-                <path d="M196 354 C186 380 172 400 158 418 L170 422 C184 404 196 384 202 358Z M204 354 C214 380 228 400 242 418 L230 422 C216 404 204 384 198 358Z" fill="url(#rib)"/>
-                <ellipse cx="200" cy="351" rx="10" ry="9" style="fill:var(--r2)"/>
-                <path d="M146 342 C160 336 176 338 190 348" stroke="#fff" stroke-opacity=".45" stroke-width="2" fill="none"/>
+                <path d="M174 340 Q200 347 226 340 L227 352 Q200 359 173 352Z" fill="url(#rib)"/>
+                <path d="M197 352 C192 372 186 392 179 412 L184 414 C191 394 198 374 202 354Z M203 352 C208 372 214 392 221 412 L216 414 C209 394 202 374 198 354Z" fill="url(#rib)"/>
+                <path d="M195 346 Q200 341 205 346 Q200 351 195 346Z" style="fill:var(--r3)"/>
               </g>
             </svg>
           </div>
           <div class="bq-shadow" aria-hidden="true"></div>
         </div>
-    <p class="b-empty" id="stage-empty">בחרו פרחים כדי להתחיל 🌷</p>
+    <p class="b-empty" id="stage-empty">בחרו פרחים כדי להתחיל</p>
     <div class="b-tools">
-      <button type="button" class="b-tool" id="b-undo" aria-label="ביטול הפעולה האחרונה" disabled>↶</button>
-      <button type="button" class="b-tool" id="b-shuffle" aria-label="סידור מחדש">⟳</button>
-      <button type="button" class="b-tool" id="b-clear" aria-label="ניקוי הזר">🗑</button>
+      <button type="button" class="b-tool" id="b-undo" aria-label="ביטול הפעולה האחרונה" disabled>ביטול</button>
+      <button type="button" class="b-tool" id="b-shuffle" aria-label="סידור מחדש">סידור</button>
+      <button type="button" class="b-tool" id="b-clear" aria-label="ניקוי הזר">ניקוי</button>
     </div>
-    <p class="b-hint" aria-hidden="true">⟲ אפשר להזיז את הזר באצבע</p>
+    
   </section>
 
   <!-- the controls -->
@@ -110,16 +103,10 @@
     <div class="b-pane" data-pane="2" hidden>
       <p class="b-lead">הזר שלכם</p>
       <ul class="b-summary" id="summary"></ul>
-      <form class="ga-form" id="ga-form" hidden onsubmit="return false">
-        <label>למי הזר? <input id="ga-to" maxlength="40" placeholder="לאמא, לנועה, לעצמי…" autocomplete="off"></label>
-        <label>כמה מילים קצרות <small>(<span id="ga-count">0</span>/120)</small><textarea id="ga-msg" rows="3" maxlength="120" placeholder="למה דווקא הזר הזה, ולמה דווקא לה/לו?"></textarea></label>
-        <div class="ga-two">
-          <label>השם שלך <input id="ga-name" maxlength="40" autocomplete="name"></label>
-          <label>האינסטגרם שלך <small>(לא חובה)</small><input id="ga-ig" maxlength="40" dir="ltr" placeholder="@" autocomplete="off"></label>
-        </div>
-      </form>
-      <a class="b-ask" id="b-ask" target="_blank" rel="noopener">יש שאלה? שולחים את ההרכב בוואטסאפ</a>
-      <p class="fine">ההדמיה מראה את ההרכב שבחרתם, לא את הזר המדויק שיישלח. מינימום 50 ₪ לזר, לפני משלוח.</p>
+      <label class="b-field">הערות או ברכה לכרטיס <small>(לא חובה)</small>
+        <textarea id="o-note" rows="3" maxlength="300" placeholder="למשל: ליום הולדת, משלוח ביום שישי בבוקר"></textarea>
+      </label>
+      <p class="fine">ההדמיה מראה את ההרכב שבחרתם, לא את הזר המדויק. התאריך, המשלוח והמחיר הסופי יתואמו איתכם בוואטסאפ. מינימום 50 ₪ לזר, לפני משלוח.</p>
     </div>
 
     <footer class="b-foot">
@@ -134,8 +121,8 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="js/data.js?v=13"></script>
-<script src="js/bouquet2d.js?v=13"></script>
-<script src="js/build.js?v=13"></script>
+<script src="js/data.js?v=20"></script>
+<script src="js/bouquet2d.js?v=20"></script>
+<script src="js/build.js?v=20"></script>
 </body>
 </html>

@@ -10,7 +10,7 @@
   const load = (k, d) => { try { const v = JSON.parse(localStorage.getItem(k)); return v ?? d; } catch (e) { return d; } };
   const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
 
-  const GA = new URLSearchParams(location.search).has('giveaway'), GV = D.giveaway || {};
+  const GA = false, GV = {}; // the giveaway ended; regular ordering only
   const gaEnd = new Date(GV.ends || 0).getTime(), gaOpen = () => Date.now() < gaEnd;
   const KEY = GA ? 'bloomy-builder-ga' : 'bloomy-builder';
   const MAX = D.maxStems, CAP = GA ? (GV.maxValue || 150) : Infinity;
@@ -33,7 +33,7 @@
     }
     return r;
   }
-  const full = () => { toast('הזר מלא 💐 אפשר להוריד פרח כדי להחליף'); const el = document.getElementById('b-note'); if (el) { el.textContent = 'הזר מלא 💐'; el.classList.add('ok'); } };
+  const full = () => { toast('הזר מלא. אפשר להוריד פרח כדי להחליף'); const el = document.getElementById('b-note'); if (el) { el.textContent = 'הזר מלא'; el.classList.add('ok'); } };
   const unitTxt = (f, n) => f.unit === 'ענף' ? (n === 1 ? 'ענף אחד' : n + ' ענפים') : (n === 1 ? 'גבעול אחד' : n + ' גבעולים');
   if (GA) counts = trim(counts);
 
@@ -75,7 +75,7 @@
 
   /* ---------- quick starts ---------- */
   $('#presets').innerHTML = Object.entries(D.presets).map(([k, p]) => `<button type="button" class="chip small" data-preset="${k}">${p.label}</button>`).join('') +
-    '<button type="button" class="chip small surprise" id="b-surprise">✧ תפתיעו אותי</button>';
+    '<button type="button" class="chip small surprise" id="b-surprise">הרכב אקראי</button>';
   $('#presets').addEventListener('click', e => {
     if (e.target.closest('#b-surprise')) { surprise(); return; }
     const b = e.target.closest('[data-preset]'); if (!b) return;
@@ -95,7 +95,7 @@
   function remember() { history.push({ ...counts }); if (history.length > 40) history.shift(); }
   $('#b-undo').addEventListener('click', () => { if (history.length) { counts = history.pop(); update(); } });
   $('#b-shuffle').addEventListener('click', () => { seed++; draw(); });
-  $('#b-clear').addEventListener('click', () => { if (!stems(counts)) return; remember(); counts = blank(); update(); toast('הזר נוקה · אפשר לבטל עם ↶'); });
+  $('#b-clear').addEventListener('click', () => { if (!stems(counts)) return; remember(); counts = blank(); update(); toast('הזר נוקה. אפשר לבטל'); });
 
   /* ---------- wrap ---------- */
   $$('[name=wrap]').forEach(r => {
@@ -104,7 +104,7 @@
   });
 
   /* ---------- steps ---------- */
-  const nextLabels = GA ? ['לבחירת עטיפה', 'למי הזר?', 'שליחה בוואטסאפ'] : ['לבחירת עטיפה', 'לסיום', 'הוספה לסל'];
+  const nextLabels = GA ? ['לבחירת עטיפה', 'למי הזר?', 'שליחה בוואטסאפ'] : ['לבחירת עטיפה', 'לסיום', 'שליחת ההזמנה בוואטסאפ'];
   const enough = () => GA ? stems(counts) >= (GV.minStems || 5) : quote(counts) >= D.customMinimum;
   function go(n) {
     if (n > 0 && !enough()) {
@@ -117,12 +117,12 @@
     $$('.b-steps [data-go]').forEach(b => { const on = +b.dataset.go === n; b.classList.toggle('on', on); b.classList.toggle('done', +b.dataset.go < n); b.setAttribute('aria-selected', String(on)); });
     $('#b-prev').hidden = n === 0;
     $('#b-next span').textContent = nextLabels[n];
-    $('#b-next i').textContent = n === 2 ? (GA ? '✈' : '+') : '←';
+    $('#b-next i').textContent = n === 2 ? '' : '←';
     if (n === 2) summary();
   }
   $('.b-steps').addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (b) go(+b.dataset.go); });
   $('#b-prev').addEventListener('click', () => go(step - 1));
-  $('#b-next').addEventListener('click', () => { if (step < 2) go(step + 1); else if (GA) sendEntry(); else addToCart(); });
+  $('#b-next').addEventListener('click', () => { if (step < 2) go(step + 1); else sendOrder(); });
 
   /* ---------- summary & cart ---------- */
   function summary() {
@@ -130,56 +130,17 @@
     rows.push(`<li><span class="b-sum-pic"><i class="wk ${wrap}"></i></span><span>עטיפה</span><b>${wrapNames[wrap]}</b></li>`);
     if (!GA) rows.push(`<li class="total"><span></span><span>מחיר הזר</span><b>${money(quote(counts))}</b></li>`);
     $('#summary').innerHTML = rows.join('');
-    const lines = ['היי Bloomy 🌸 יש לי שאלה על זר בבנייה עצמית:', ...D.flowers.filter(f => counts[f.id]).map(f => `${f.name}: ${unitTxt(f, counts[f.id])}`), `עטיפה: ${wrapNames[wrap]}`, `מחיר משוער: ${quote(counts)} ₪`];
-    $('#b-ask').href = `https://wa.me/${D.whatsapp}?text=${encodeURIComponent(lines.join('\n'))}`;
   }
-  function addToCart() {
+  function sendOrder() {
     const total = quote(counts); if (total < D.customMinimum) { go(0); return; }
-    const c = Object.fromEntries(Object.entries(counts).filter(([, v]) => v));
-    const key = 'c' + Object.entries(c).map(([k, v]) => k + v).join('') + wrap;
-    const detail = `עטיפה: ${wrapNames[wrap]} · ` + D.flowers.filter(f => c[f.id]).map(f => `${f.name} × ${c[f.id]}`).join(', ');
-    const cart = load('bloomy-cart', []).filter(i => i && i.key);
-    const ex = cart.find(i => i.key === key);
-    if (ex) ex.qty = Math.min(9, ex.qty + 1);
-    else cart.push({ key, type: 'custom', name: 'זר בבנייה עצמית', price: total, counts: c, wrap: wrapNames[wrap], detail, thumbs: Object.keys(c).filter(k => !byId[k].leaf).slice(0, 4), qty: 1 });
-    save('bloomy-cart', cart);
-    location.href = 'index.html#cart';
-  }
-  /* ---------- giveaway ---------- */
-  function sendEntry() {
-    if (!gaOpen()) { toast('ההגרלה נסגרה. תודה שבניתם זר! 💐'); return; }
-    if (!enough()) { go(0); return; }
-    const to = $('#ga-to').value.trim(), msg = $('#ga-msg').value.trim(), name = $('#ga-name').value.trim(), ig = $('#ga-ig').value.trim();
-    const miss = !to ? '#ga-to' : !msg ? '#ga-msg' : !name ? '#ga-name' : null;
-    if (miss) { const el = $(miss); el.focus(); el.classList.remove('invalid'); void el.offsetWidth; el.classList.add('invalid'); toast(miss === '#ga-to' ? 'למי הזר?' : miss === '#ga-msg' ? 'כתבו כמה מילים קצרות' : 'מה השם שלך?'); return; }
-    const lines = ['היי Bloomy 🎁 אני משתתפ/ת בהגרלה של זר החלומות!', '', 'הזר שבניתי:',
+    const note = ($('#o-note')?.value || '').trim();
+    const lines = ['היי Bloomy, אשמח להזמין זר בבנייה עצמית:', '',
       ...D.flowers.filter(f => counts[f.id]).map(f => `• ${f.name}: ${unitTxt(f, counts[f.id])}`),
-      `• עטיפה: ${wrapNames[wrap]}`, '', `💐 הזר בשביל: ${to}`, `✍️ ${msg}`, '', `השם שלי: ${name}`, ...(ig ? [`אינסטגרם: ${ig.startsWith('@') ? ig : '@' + ig}`] : [])];
-    save('bloomy-ga-form', { to, msg, name, ig });
-    try { localStorage.setItem('bloomy-ga-entered', String(Date.now())); } catch (e) {}
+      `• עטיפה: ${wrapNames[wrap]}`, '', `מחיר הזר המשוער: ${total} ₪`,
+      ...(note ? ['', `הערות: ${note}`] : []), '', 'אשמח לתאם תאריך ומשלוח.'];
     location.href = `https://wa.me/${D.whatsapp}?text=${encodeURIComponent(lines.join('\n'))}`;
   }
-  if (GA) {
-    $('#ga-form').hidden = false; $('#b-ask').hidden = true;
-    $('.b-pane[data-pane="2"] .b-lead').textContent = 'הזר שלכם, ולמי הוא';
-    $('.b-pane[data-pane="2"] .fine').textContent = 'אחרי השליחה בוואטסאפ אתם בהגרלה. הזוכה יוכרזו באינסטגרם של Bloomy.';
-    $$('.b-steps [data-go]')[2].lastChild.textContent = 'למי?';
-    const f = load('bloomy-ga-form', {});
-    ['to', 'msg', 'name', 'ig'].forEach(k => { if (f[k]) $('#ga-' + k).value = f[k]; });
-    const cnt = () => { $('#ga-count').textContent = $('#ga-msg').value.length; };
-    $('#ga-msg').addEventListener('input', cnt); cnt();
-    const bar = $('#ga-bar'); bar.hidden = false;
-    const left = () => {
-      const s = Math.max(0, Math.floor((gaEnd - Date.now()) / 1000));
-      $('#ga-left').textContent = !s ? 'ההגרלה נסגרה' : s > 86400 ? `נסגרת בעוד ${Math.floor(s / 86400)} ימים ו־${Math.floor(s / 3600) % 24} שעות` : `נסגרת בעוד ${Math.floor(s / 3600)}:${String(Math.floor(s / 60) % 60).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
-    };
-    left(); setInterval(left, 1000);
-  }
 
-  function cartBadge() {
-    const n = load('bloomy-cart', []).reduce((a, i) => a + (i?.qty || 0), 0), b = $('#cart-count');
-    b.hidden = !n; b.textContent = n;
-  }
 
   /* ---------- drawing ---------- */
   function draw() {
@@ -223,7 +184,6 @@
     if (step === 2) summary();
   }
 
-  cartBadge();
   update();
   go(0);
 })();
