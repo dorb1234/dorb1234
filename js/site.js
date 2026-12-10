@@ -6,7 +6,7 @@
   document.getElementById('grid').innerHTML = order.map(id => {
     const p = D.products.find(x => x.id === id);
     return `<article class="item">
-      <img src="assets/photos/${p.img}.webp" alt="${p.short}" loading="lazy" width="600" height="750">
+      <img src="assets/photos/${p.img}.webp?v=2" alt="${p.short}" loading="lazy" width="600" height="750">
       <div class="item-row"><h2>${p.name}</h2><span class="price">${p.price} ₪</span></div>
       <p>${p.short}</p>
     </article>`;
