@@ -1,18 +1,19 @@
 /* Bloomy — calm, grown-up look for the studio (overrides style.css / build.css) */
 :root[data-theme="light"]{
-  --bg:#f7f4ef; --bg-2:#efe9e0; --surface:#fffdf9; --surface-2:#fff;
-  --ink:#24211f; --ink-2:#5f5853; --muted:#8c847d; --line:#e4ddd3;
-  --berry:#2f3a33; --berry-2:#46544a; --blush:#e9e1d6; --blush-2:#f3eee6; --peach:#f3eee6; --sage-2:#eef1ea;
-  --cta-a:#2f3a33; --cta-b:#2f3a33; --on-cta:#fffdf9;
+  --bg:#fff7f6; --bg-2:#fbe9ee; --surface:#ffffff; --surface-2:#fff;
+  --ink:#2b1d24; --ink-2:#6a5560; --muted:#9a8590; --line:#f1dde3;
+  --berry:#a8295f; --berry-2:#8a1f4d; --blush:#fde3ea; --blush-2:#fff0f3; --peach:#fff1ec; --sage-2:#fbeef1;
+  --cta-a:#a8295f; --cta-b:#a8295f; --on-cta:#ffffff;
   --shadow-sm:none; --shadow:0 1px 2px rgba(36,33,31,.06); --shadow-lg:0 2px 8px rgba(36,33,31,.08);
   --r:8px; --r-lg:10px; --r-sm:6px;
-  --f-display:'Frank Ruhl Libre',Georgia,serif; --f-body:'Assistant',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --f-display:'Rubik',system-ui,sans-serif; --f-body:'Assistant',system-ui,-apple-system,'Segoe UI',sans-serif;
 }
 body.bpage{background:var(--bg);font-family:var(--f-body)}
 
 /* header */
 .b-top{border-bottom:1px solid var(--line);padding-top:calc(12px + env(safe-area-inset-top,0px));padding-bottom:12px;margin-bottom:14px}
-.b-top .logo{font:500 1.6rem/1 var(--f-display);color:var(--ink);text-decoration:none}
+/* */
+.b-top .logo{font:700 1.5rem/1 var(--f-display);color:#5c1c3a;text-decoration:none}
 .b-back-link,.b-wa{font-weight:600;font-size:.95rem;text-decoration:none;color:var(--ink-2)}
 .b-wa{color:var(--berry);border:1px solid var(--berry);border-radius:6px;padding:7px 14px}
 .b-back-link:hover{color:var(--ink)}
@@ -79,3 +80,10 @@ body.bpage{background:var(--bg);font-family:var(--f-body)}
 .b-ig{width:38px;height:38px;display:grid;place-items:center;border:1px solid var(--line);border-radius:6px;color:var(--ink)}
 .b-wa{display:inline-flex;align-items:center;gap:7px;background:#1f9d55;border-color:#1f9d55!important;color:#fff!important}
 @media (max-width:860px){.b-wa span{display:none}.b-wa{padding:8px 10px!important}}
+
+body.bpage{background:linear-gradient(160deg,#fde2ea 0%,#fff1ec 50%,#fff7f6 100%)}
+.b-stage{border-radius:22px;background:radial-gradient(ellipse at 50% 45%,#fff 0%,#fff3f5 75%)}
+.b-panel{border-radius:22px}
+.btn,.chip,.b-tool,.b-wa,.b-ig{border-radius:999px}
+.b-flower{border-radius:16px}
+.b-price strong{color:#5c1c3a}

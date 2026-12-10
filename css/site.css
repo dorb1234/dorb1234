@@ -148,3 +148,78 @@ p{margin:0}
   .studio-foot .btn-main{flex:1}
   .sec-title{font-size:1.6rem;margin-bottom:18px}
 }
+
+/* ==========================================================
+   warmer, more inviting palette (inspired by the reference)
+   ========================================================== */
+:root{
+  --bg:#fff7f6; --paper:#ffffff; --ink:#2b1d24; --ink-2:#6a5560; --muted:#9a8590; --line:#f1dde3;
+  --green:#a8295f; --green-2:#8a1f4d; --rose:#a8295f; --blush:#fde3ea; --blush-2:#fff0f3; --plum:#5c1c3a;
+  --serif:'Rubik',system-ui,sans-serif;
+}
+body{background:var(--bg)}
+h1,h2,h3{font-weight:600;letter-spacing:-.01em}
+.top{background:color-mix(in srgb,#fff 88%,transparent);border-bottom-color:var(--line)}
+.logo{font-weight:700;color:var(--plum)}
+.nav-build{color:var(--rose)!important;border-bottom-color:var(--rose)}
+
+/* hero */
+.intro{max-width:none;padding:0;background:linear-gradient(135deg,#fde2ea 0%,#fff1ec 55%,#fdeaf1 100%);border-bottom:1px solid var(--line)}
+.intro-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center;padding-top:56px;padding-bottom:56px}
+.intro .kicker{display:inline-block;background:#fff;color:var(--rose);font-weight:700;padding:6px 14px;border-radius:999px;font-size:.88rem}
+.intro h1{font-size:clamp(2.3rem,4.6vw,3.7rem);color:var(--plum)}
+.intro .lead{color:var(--ink-2)}
+.intro-photo{position:relative}
+.intro-photo img{width:100%;height:auto;aspect-ratio:4/4.6;object-fit:cover;border-radius:28px;box-shadow:0 24px 50px -28px rgba(92,28,58,.55)}
+.intro-badge{position:absolute;bottom:22px;right:22px;background:#fff;color:var(--plum);font-weight:700;padding:10px 18px;border-radius:999px;box-shadow:0 8px 20px -10px rgba(92,28,58,.4)}
+
+/* buttons: rounded */
+.btn-main,.btn-line,.top-wa,.btn-wa,.btn-ig{border-radius:999px}
+.btn-main{background:var(--rose);color:#fff}
+.btn-main:hover{background:var(--green-2)}
+.btn-line{background:#fff;border-color:#fff;color:var(--plum);box-shadow:0 6px 16px -10px rgba(92,28,58,.35)}
+.btn-line:hover{background:var(--plum);border-color:var(--plum);color:#fff}
+.ig-btn{border-radius:999px;background:#fff}
+
+/* studio: the standout block */
+.studio{padding-top:56px}
+.studio-card{background:linear-gradient(135deg,#6e1f45 0%,#a8295f 100%);color:#fff;border-radius:28px;box-shadow:0 30px 60px -34px rgba(92,28,58,.8)}
+.studio-card .kicker{color:#ffd1df;font-weight:700}
+.studio-card h2{color:#fff}
+.studio-steps li{color:#fff}
+.studio-steps b{background:#fff;color:var(--plum)}
+.studio-card .btn-main{background:#fff;color:var(--plum)}
+.studio-card:hover .btn-main{background:#ffe3ec}
+.studio-price{color:#ffd1df}
+.studio-img{background:radial-gradient(circle,rgba(255,255,255,.22) 0%,transparent 65%)}
+
+/* bouquets: white cards */
+.bouquets{padding-top:8px}
+.sec-title{color:var(--plum)}
+.grid{gap:22px}
+.item{background:#fff;border-radius:20px;padding:10px 10px 16px;box-shadow:0 10px 28px -22px rgba(92,28,58,.45);border:1px solid var(--line)}
+.item img{border-radius:14px;margin-bottom:6px}
+.item-row,.item p{padding:0 6px}
+.price{color:var(--rose);background:var(--blush-2);padding:2px 10px;border-radius:999px;font-size:.95rem}
+
+/* contact & info bands */
+.contact{margin-top:64px;padding:40px max(20px,env(safe-area-inset-right,0px));background:#fff;border-radius:24px;border:1px solid var(--line);max-width:1140px}
+.contact h2{color:var(--plum)}
+.info{margin-top:48px;max-width:none;background:var(--blush);padding:48px max(20px,env(safe-area-inset-right,0px)) 56px;display:grid;grid-template-columns:repeat(3,minmax(0,360px));justify-content:center}
+.info h3{color:var(--plum)}
+.foot{background:var(--plum);color:#f3d9e3;border-top:0}
+.foot .logo{color:#fff}
+.foot a:hover{color:#fff}
+
+@media (max-width:720px){
+  .intro-grid{grid-template-columns:1fr;gap:24px;padding-top:28px;padding-bottom:32px}
+  .intro-photo{order:-1}
+  .intro-photo img{aspect-ratio:4/3.4;border-radius:22px}
+  .studio{padding-top:36px}
+  .studio-card{border-radius:22px}
+  .grid{gap:12px}
+  .item{border-radius:16px;padding:7px 7px 12px}
+  .item img{border-radius:11px}
+  .contact{margin:40px 16px 0;padding:28px 20px}
+  .info{grid-template-columns:1fr;margin-top:36px;padding:32px 20px 40px}
+}
