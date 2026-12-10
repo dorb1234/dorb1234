@@ -77,3 +77,15 @@
 @keyframes mo-catch{40%{transform:scale(1.025)}}
 .b-stage.mini .bq3.catch{animation:none}
 .mo .intro-text>h1{animation:none}
+
+/* build card: flowers drift toward the bouquet photo */
+.mo .bc-f{animation:mo-bc 5.4s ease-in-out infinite}
+.mo .bc-f.f2{animation-delay:-1.8s}
+.mo .bc-f.f3{animation-delay:-3.6s}
+@keyframes mo-bc{0%,100%{transform:translate(0,0) rotate(0)}45%{transform:translate(-26px,6px) rotate(-12deg) scale(.92)}55%{transform:translate(-26px,6px) rotate(-12deg) scale(.92)}}
+.mo .bc-photo{animation:mo-tilt 6s ease-in-out infinite}
+@keyframes mo-tilt{50%{transform:rotate(-1deg) translateY(-6px)}}
+.mo .bc-steps li{opacity:0;transform:translateY(10px);transition:opacity .5s,transform .5s}
+.mo .bc.in .bc-steps li{opacity:1;transform:none}
+.mo .bc.in .bc-steps li:nth-child(2){transition-delay:.12s}
+.mo .bc.in .bc-steps li:nth-child(3){transition-delay:.24s}
