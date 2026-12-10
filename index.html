@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700&family=Assistant:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css?v=27">
+<link rel="stylesheet" href="css/site.css?v=28">
 <link rel="stylesheet" href="css/motion.css?v=1">
 <script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("mo")</script>
 </head>
@@ -73,6 +73,25 @@
     </a>
   </section>
 
+  <section class="story wrap" aria-label="אל תחכו">
+    <div class="story-card">
+      <div class="story-media">
+        <video id="story-vid" muted loop playsinline preload="none" poster="assets/video/grandma-poster.webp" aria-label="סבתא מקבלת זר פרחים ומחייכת">
+          <source src="assets/video/grandma.mp4" type="video/mp4">
+        </video>
+        <button type="button" class="story-sound" id="story-sound" aria-pressed="false" aria-label="הפעלת סאונד">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4Z" fill="currentColor"/><path class="on" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path class="off" d="M16.5 9.5l5 5m0-5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+      <div class="story-text">
+        <p class="kicker">אל תחכו לרגע מיוחד</p>
+        <h2>תנו פרחים לאנשים שאתם אוהבים. עכשיו.</h2>
+        <p>לסבתא, לאמא, לחברה. זר קטן ביום רגיל עושה את כל ההבדל.</p>
+        <a class="btn-main" href="#bouquets">לבחירת זר</a>
+      </div>
+    </div>
+  </section>
+
   <section class="contact wrap" id="contact">
     <h2>להזמנות</h2>
     <p>שלחו לנו הודעה בוואטסאפ עם שם הזר והתאריך.</p>
@@ -109,8 +128,8 @@
   </div>
 </footer>
 
-<script src="js/data.js?v=27"></script>
-<script src="js/site.js?v=27"></script>
-<script src="js/motion.js?v=1"></script>
+<script src="js/data.js?v=28"></script>
+<script src="js/site.js?v=28"></script>
+<script src="js/motion.js?v=2"></script>
 </body>
 </html>

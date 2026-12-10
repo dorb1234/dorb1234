@@ -30,7 +30,7 @@
 
   // scroll reveal
   const groups = [
-    ['.sec-title, .bouquets .note, .contact > *, .info > *, .studio-card', 0],
+    ['.sec-title, .bouquets .note, .contact > *, .info > *, .studio-card, .story-card', 0],
     ['.item', 1]
   ];
   const targets = [];

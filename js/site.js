@@ -11,4 +11,21 @@
       <p>${p.short}</p>
     </article>`;
   }).join('');
+
+  /* emotional video: plays only while on screen, muted until the visitor turns sound on */
+  const v = document.getElementById('story-vid'), snd = document.getElementById('story-sound');
+  if (v) {
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (still) { v.controls = true; snd.hidden = true; }
+    else if ('IntersectionObserver' in window) {
+      new IntersectionObserver(es => es.forEach(e => {
+        if (e.isIntersecting) { v.preload = 'auto'; v.play().catch(() => {}); } else v.pause();
+      }), { threshold: .35 }).observe(v);
+    }
+    snd.addEventListener('click', () => {
+      v.muted = !v.muted; snd.setAttribute('aria-pressed', String(!v.muted));
+      snd.setAttribute('aria-label', v.muted ? 'הפעלת סאונד' : 'השתקה');
+      if (!v.muted) { v.currentTime = 0; v.play().catch(() => {}); }
+    });
+  }
 })();
