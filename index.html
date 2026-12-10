@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;500;700&family=Assistant:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css?v=21">
+<link rel="stylesheet" href="css/site.css?v=22">
 </head>
 <body>
 
@@ -22,7 +22,7 @@
     <a class="logo" href="./">Bloomy</a>
     <nav class="top-nav" aria-label="ניווט">
       <a href="#bouquets">הזרים</a>
-      <a href="build.html">בנייה עצמית</a>
+      <a class="nav-build" href="build.html">בנייה עצמית</a>
     </nav>
     <div class="top-social">
       <a class="ig-btn" href="https://www.instagram.com/bloomy_flowers33/" target="_blank" rel="noopener" aria-label="אינסטגרם"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg></a>
@@ -35,10 +35,31 @@
   <section class="intro wrap">
     <p class="kicker">סטודיו לפרחים · כפר מסריק</p>
     <h1>זרים טריים, מוכנים ליום שלכם.</h1>
-    <p class="lead">ההזמנות בוואטסאפ בלבד: שולחים לנו את שם הזר, ואנחנו מתאמים איתכם תאריך, ברכה ומשלוח. משלוחים לחיפה, נהריה והקריות, או איסוף עצמי מכפר מסריק.</p>
+    <p class="lead">בוחרים זר מוכן או בונים זר משלכם, ושולחים לנו בוואטסאפ. משלוחים לחיפה, נהריה והקריות, או איסוף עצמי מכפר מסריק.</p>
+    <div class="intro-btns">
+      <a class="btn-main" href="build.html">לבנייה עצמית</a>
+      <a class="btn-line" href="#bouquets">לזרים המוכנים</a>
+    </div>
+  </section>
+
+  <section class="studio wrap" aria-label="בנייה עצמית">
+    <a class="studio-card" href="build.html">
+      <div class="studio-text">
+        <p class="kicker">בנייה עצמית</p>
+        <h2>בונים זר בדיוק כמו שאתם רוצים.</h2>
+        <ol class="studio-steps">
+          <li><b>1</b><span>בוחרים פרחים: ורדים, גרברות, ליזיאנטוס, ציפורנים ועוד</span></li>
+          <li><b>2</b><span>בוחרים עטיפה: קראפט, ורוד, לבן או שקוף</span></li>
+          <li><b>3</b><span>רואים איך הזר ייראה, ושולחים לנו בוואטסאפ</span></li>
+        </ol>
+        <div class="studio-foot"><span class="btn-main">להתחיל לבנות</span><span class="studio-price">מ־50 ₪</span></div>
+      </div>
+      <div class="studio-img"><img src="assets/studio-bouquet.webp" alt="זר שנבנה בבנייה העצמית: ורדים, ליזיאנטוס, גרברות וגיבסנית בעטיפת קראפט" width="700" height="902" loading="lazy"></div>
+    </a>
   </section>
 
   <section class="bouquets wrap" id="bouquets" aria-label="הזרים שלנו">
+    <h2 class="sec-title">זרים מוכנים</h2>
     <div class="grid" id="grid"></div>
     <p class="note">הפרחים משתנים לפי העונה והזמינות, והזר יכול להיות קצת שונה מהתמונה. מחיר המשלוח לפי מרחק, ויאושר בהודעה.</p>
   </section>
@@ -52,16 +73,6 @@
     </div>
   </section>
 
-  <section class="custom wrap">
-    <a class="custom-row" href="build.html">
-      <img src="assets/photos/pink-lilies.webp" alt="" loading="lazy" width="738" height="979">
-      <div>
-        <h2>רוצים לבחור בעצמכם?</h2>
-        <p>בבנייה העצמית בוחרים את הפרחים ואת העטיפה, ורואים איך הזר ייראה. מ־50 ₪.</p>
-        <span class="text-link">לבנייה עצמית ←</span>
-      </div>
-    </a>
-  </section>
 
   <section class="info wrap" id="info">
     <div>
@@ -89,7 +100,7 @@
   </div>
 </footer>
 
-<script src="js/data.js?v=21"></script>
-<script src="js/site.js?v=21"></script>
+<script src="js/data.js?v=22"></script>
+<script src="js/site.js?v=22"></script>
 </body>
 </html>

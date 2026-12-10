@@ -114,3 +114,37 @@ p{margin:0}
   .contact{padding-top:48px}
   .btn-wa,.btn-ig{flex:1 1 100%;justify-content:center}
 }
+
+/* build-your-own emphasis */
+.nav-build{color:var(--green)!important;font-weight:700!important;border-bottom:2px solid var(--green);padding-bottom:2px}
+.intro-btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.btn-main,.btn-line{display:inline-flex;align-items:center;justify-content:center;padding:14px 26px;border-radius:6px;font-weight:700;font-size:1.05rem;text-decoration:none}
+.btn-main{background:var(--green);color:var(--paper)}
+.btn-main:hover{background:var(--green-2)}
+.btn-line{border:1px solid var(--ink);color:var(--ink)}
+.btn-line:hover{background:var(--ink);color:var(--paper)}
+.studio{padding-bottom:72px}
+.studio-card{display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:40px;padding:48px 52px;border-radius:8px;background:#efe8dd;text-decoration:none;color:inherit;overflow:hidden}
+.studio-card h2{font-size:clamp(1.8rem,3.4vw,2.8rem);margin-bottom:24px;max-width:13em}
+.studio-steps{list-style:none;margin:0 0 30px;padding:0;display:grid;gap:14px}
+.studio-steps li{display:flex;gap:14px;align-items:flex-start;font-size:1.05rem}
+.studio-steps b{flex:0 0 30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--green);color:var(--paper);font-size:.9rem}
+.studio-steps span{padding-top:2px}
+.studio-foot{display:flex;align-items:center;gap:18px}
+.studio-price{font:500 1.4rem var(--serif);color:var(--ink-2)}
+.studio-card:hover .btn-main{background:var(--green-2)}
+.studio-img{display:flex;justify-content:center}
+.studio-img img{max-height:440px;width:auto;height:auto}
+.sec-title{font-size:1.9rem;margin-bottom:26px}
+@media (max-width:720px){
+  .nav-build{border-bottom-width:2px}
+  .intro-btns{gap:10px}
+  .btn-main,.btn-line{flex:1 1 auto;padding:13px 16px}
+  .studio{padding-bottom:52px}
+  .studio-card{grid-template-columns:1fr;gap:18px;padding:28px 22px}
+  .studio-img{order:-1}
+  .studio-img img{max-height:300px}
+  .studio-steps li{font-size:.98rem}
+  .studio-foot .btn-main{flex:1}
+  .sec-title{font-size:1.6rem;margin-bottom:18px}
+}
