@@ -104,7 +104,7 @@
   });
 
   /* ---------- steps ---------- */
-  const nextLabels = GA ? ['לבחירת עטיפה', 'למי הזר?', 'שליחה בוואטסאפ'] : ['לבחירת עטיפה', 'לסיום', 'שליחת ההזמנה בוואטסאפ'];
+  const nextLabels = GA ? ['לבחירת עטיפה', 'למי הזר?', 'שליחה בוואטסאפ'] : ['לבחירת עטיפה', 'לסיום', 'שליחת הזר בוואטסאפ'];
   const enough = () => GA ? stems(counts) >= (GV.minStems || 5) : quote(counts) >= D.customMinimum;
   function go(n) {
     if (n > 0 && !enough()) {
