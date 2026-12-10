@@ -223,3 +223,23 @@ h1,h2,h3{font-weight:600;letter-spacing:-.01em}
   .contact{margin:40px 16px 0;padding:28px 20px}
   .info{grid-template-columns:1fr;margin-top:36px;padding:32px 20px 40px}
 }
+
+/* ==========================================================
+   softer, less glaring: no pure white surfaces
+   ========================================================== */
+:root{--bg:#eee0da; --paper:#f5ebe6; --line:#e0cbc5; --blush:#e6cfd1; --blush-2:#ecd8da; --ink-2:#64505a}
+body{background:var(--bg)}
+.top{background:color-mix(in srgb,#ead9d3 92%,transparent)}
+.intro{background:linear-gradient(135deg,#e5cdd0 0%,#ecd9d1 55%,#e8d2d4 100%)}
+.intro .kicker,.intro-badge{background:var(--paper)}
+.intro-photo img{box-shadow:0 18px 40px -26px rgba(70,25,45,.45)}
+.btn-line{background:var(--paper);border-color:var(--paper)}
+.ig-btn{background:var(--paper)}
+.item{background:var(--paper);border-color:var(--line);box-shadow:0 8px 22px -20px rgba(70,25,45,.4)}
+.price{background:var(--blush-2)}
+.contact{background:var(--paper);border-color:var(--line)}
+.btn-ig{border-color:var(--ink)}
+.info{background:#e4cbce}
+.studio-card .btn-main{background:#f3e3e6}
+.studio-card:hover .btn-main{background:#ead2d7}
+.studio-img{background:radial-gradient(circle,rgba(255,235,240,.14) 0%,transparent 65%)}

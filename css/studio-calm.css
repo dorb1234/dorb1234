@@ -105,3 +105,13 @@ body.bpage{background:linear-gradient(160deg,#fde2ea 0%,#fff1ec 50%,#fff7f6 100%
   .b-stage .b-price{top:52px}
   .b-photo figcaption{font-size:.7rem}
 }
+
+/* softer, less glaring: no pure white surfaces */
+:root[data-theme="light"]{--bg:#eee0da; --bg-2:#e6d3d0; --surface:#f5ebe6; --surface-2:#f5ebe6; --line:#e0cbc5; --blush-2:#ecd8da; --ink-2:#64505a}
+body.bpage{background:linear-gradient(160deg,#e5cdd0 0%,#ecd9d1 50%,#eee0da 100%)}
+.b-stage{background:radial-gradient(ellipse at 50% 45%,#f3e6e1 0%,#ead6d4 80%);border-color:var(--line)}
+.b-panel,.b-foot{background:var(--surface)}
+.b-view,.b-ig,.b-tool{background:var(--surface)}
+.b-flower,.b-wraps span,.chip,.b-step button,.b-field textarea{background:#f1e4df}
+.b-flower.has{background:#f1e4df}
+.b-photo img{box-shadow:0 14px 34px -24px rgba(70,25,45,.5)}
