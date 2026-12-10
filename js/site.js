@@ -12,26 +12,19 @@
     </article>`;
   }).join('');
 
-  /* opener: play the clip once, then show what the site offers */
-  const op = document.getElementById('opener');
-  if (op) {
-    const v = document.getElementById('op-vid'), bg = document.getElementById('op-bg'), end = document.getElementById('op-end');
-    const snd = document.getElementById('op-sound'), skip = document.getElementById('op-skip');
-    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const finish = () => { v.pause(); bg.pause(); op.classList.add('done'); end.hidden = false; skip.hidden = true; snd.hidden = true; };
-    const start = () => {
-      op.classList.remove('done'); end.hidden = true; skip.hidden = false; snd.hidden = false;
-      v.currentTime = 0; bg.currentTime = 0;
-      v.play().then(() => bg.play().catch(() => {})).catch(finish);   // autoplay blocked: go straight to the options
-    };
-    v.addEventListener('ended', finish);
-    v.addEventListener('timeupdate', () => { if (Math.abs(bg.currentTime - v.currentTime) > .25) bg.currentTime = v.currentTime; });
-    skip.addEventListener('click', finish);
-    document.getElementById('op-replay').addEventListener('click', start);
-    snd.addEventListener('click', () => {
-      v.muted = !v.muted; snd.setAttribute('aria-pressed', String(!v.muted));
-      snd.setAttribute('aria-label', v.muted ? 'הפעלת סאונד' : 'השתקה');
-    });
-    if (still) finish(); else start();
+  /* hero video: background only; pause when off screen, still image for reduced motion */
+  const hv = document.getElementById('hero-bg'), hb = document.getElementById('hero-blur');
+  if (hb && hv) { hv.addEventListener('timeupdate', () => { if (Math.abs(hb.currentTime - hv.currentTime) > .3) hb.currentTime = hv.currentTime; }); if (matchMedia('(prefers-reduced-motion: reduce)').matches) { hb.removeAttribute('autoplay'); hb.pause(); } }
+  if (hv) {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) { hv.removeAttribute('autoplay'); hv.pause(); }
+    else {
+      hv.play().catch(() => {});
+      if ('IntersectionObserver' in window) new IntersectionObserver(es => es.forEach(e => { for (const v of [hv, hb]) if (v) e.isIntersecting ? v.play().catch(() => {}) : v.pause(); })).observe(hv);
+    }
+  }
+  /* floating "build" button: hide while the hero (which already offers it) is on screen */
+  const fab = document.querySelector('.build-fab'), hero = document.getElementById('opener');
+  if (fab && hero && 'IntersectionObserver' in window) {
+    new IntersectionObserver(es => es.forEach(e => fab.classList.toggle('away', e.intersectionRatio > .35)), { threshold: [0, .35, 1] }).observe(hero);
   }
 })();

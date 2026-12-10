@@ -13,8 +13,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700&family=Assistant:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css?v=32">
-<link rel="stylesheet" href="css/motion.css?v=2">
+<link rel="stylesheet" href="css/site.css?v=34">
+<link rel="stylesheet" href="css/motion.css?v=3">
 <script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("mo")</script>
 </head>
 <body>
@@ -24,7 +24,7 @@
     <a class="logo" href="./">Bloomy</a>
     <nav class="top-nav" aria-label="ניווט">
       <a href="#bouquets">הזרים</a>
-      <a class="nav-build" href="build.html">בנייה עצמית</a>
+      <a class="nav-build" href="build.html">בונים זר</a>
     </nav>
     <div class="top-social">
       <a class="ig-btn" href="https://www.instagram.com/bloomy_flowers33/" target="_blank" rel="noopener" aria-label="אינסטגרם"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg></a>
@@ -34,28 +34,20 @@
 </header>
 
 <main>
-  <section class="opener" id="opener" aria-label="Bloomy">
-    <h1 class="sr-only">Bloomy · זרי פרחים טריים מכפר מסריק</h1>
-    <video class="op-bg" id="op-bg" muted playsinline preload="auto" aria-hidden="true" tabindex="-1"><source src="assets/video/grandma.mp4" type="video/mp4"></video>
-    <div class="op-frame">
-      <video class="op-vid" id="op-vid" muted playsinline preload="auto" poster="assets/video/grandma-poster.webp" aria-label="סבתא מקבלת זר פרחים ומחייכת">
-        <source src="assets/video/grandma.mp4" type="video/mp4">
-      </video>
-      <button type="button" class="op-sound" id="op-sound" aria-pressed="false" aria-label="הפעלת סאונד">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4Z" fill="currentColor"/><path class="on" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path class="off" d="M16.5 9.5l5 5m0-5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-      </button>
-      <button type="button" class="op-skip" id="op-skip">דילוג</button>
-    </div>
-    <div class="op-end" id="op-end" hidden>
-      <p class="op-kicker">אל תחכו לרגע מיוחד</p>
-      <h2>מה אפשר לעשות ב־Bloomy?</h2>
-      <div class="op-opts">
-        <a class="op-opt" href="#bouquets"><b>זרים מוכנים</b><span>8 זרים לבחירה, מ־70 ₪</span></a>
-        <a class="op-opt hot" href="build.html"><i>חדש</i><b>בונים זר בעצמכם</b><span>בוחרים פרחים ועטיפה, מ־50 ₪</span></a>
-        <a class="op-opt wa" href="https://wa.me/972504554781" target="_blank" rel="noopener"><b>הזמנה בוואטסאפ</b><span>שולחים הודעה ואנחנו מכינים</span></a>
+  <section class="hero" id="opener">
+    <video class="hero-blur" id="hero-blur" muted loop playsinline autoplay preload="auto" aria-hidden="true" tabindex="-1"><source src="assets/video/grandma-bg.mp4" type="video/mp4"></video>
+    <video class="hero-bg" id="hero-bg" muted loop playsinline autoplay preload="auto" poster="assets/video/grandma-bg.webp" aria-hidden="true" tabindex="-1">
+      <source src="assets/video/grandma-bg.mp4" type="video/mp4">
+    </video>
+    <div class="hero-in wrap">
+      <p class="hero-kicker">Bloomy · סטודיו לפרחים בכפר מסריק</p>
+      <h1>אל תחכו לרגע מיוחד.<br><em>תנו פרחים עכשיו.</em></h1>
+      <div class="hero-opts">
+        <a class="hero-opt build" href="build.html"><i>חדש</i><b>בונים זר בעצמכם</b><span>בוחרים פרחים ועטיפה · מ־50 ₪</span></a>
+        <a class="hero-opt" href="#bouquets"><b>זרים מוכנים</b><span>8 זרים לבחירה · מ־70 ₪</span></a>
+        <a class="hero-opt wa" href="https://wa.me/972504554781" target="_blank" rel="noopener"><b>הזמנה בוואטסאפ</b><span>שולחים הודעה ואנחנו מכינים</span></a>
       </div>
-      <p class="op-ship">משלוחים לחיפה, נהריה והקריות · איסוף עצמי מכפר מסריק</p>
-      <button type="button" class="op-replay" id="op-replay">↻ לצפייה חוזרת</button>
+      <p class="hero-ship">משלוחים לחיפה, נהריה והקריות · איסוף עצמי מכפר מסריק</p>
     </div>
   </section>
 
@@ -109,6 +101,7 @@
   </section>
 </main>
 
+<a class="build-fab" href="build.html"><span class="bf-plus" aria-hidden="true">+</span>בונים זר בעצמכם</a>
 <a class="wa-fab" href="https://wa.me/972504554781" target="_blank" rel="noopener" aria-label="הזמנה בוואטסאפ"><svg class="ico" viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3Zm0 23.6a10.6 10.6 0 0 1-5.4-1.5l-.4-.2-3.9 1 1-3.8-.2-.4A10.6 10.6 0 1 1 16 26.6Zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.7a.6.6 0 0 0 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.7 3.7 0 0 0-1.1 2.7 6.4 6.4 0 0 0 1.3 3.4 14.7 14.7 0 0 0 5.7 5c2.1.9 2.9 1 4 .8a3.4 3.4 0 0 0 2.2-1.6 2.8 2.8 0 0 0 .2-1.6c-.1-.2-.3-.3-.6-.4Z"/></svg></a>
 
 <footer class="foot">
@@ -120,7 +113,7 @@
 </footer>
 
 <script src="js/data.js?v=30"></script>
-<script src="js/site.js?v=30"></script>
+<script src="js/site.js?v=32"></script>
 <script src="js/motion.js?v=4"></script>
 </body>
 </html>
