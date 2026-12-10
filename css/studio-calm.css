@@ -163,3 +163,18 @@ body.bpage{background:linear-gradient(160deg,#e5cdd0 0%,#ecd9d1 50%,#eee0da 100%
 .b-match.flash{animation:mflash 1.2s ease}
 @keyframes mflash{0%,60%{box-shadow:0 0 0 3px var(--berry)}100%{box-shadow:0 0 0 0 transparent}}
 @media (max-width:860px){.b-match{order:9;margin:6px 0 10px}}
+
+/* how many flowers are in the example photo */
+.b-photo-box{position:relative;flex:1;min-height:0;display:flex;justify-content:center}
+.b-photo-box img{height:100%;width:auto;max-width:100%;object-fit:contain;border-radius:16px}
+.b-photo-count{position:absolute;top:10px;right:50%;translate:50% 0;display:flex;flex-direction:column;align-items:center;gap:1px;padding:7px 14px;border-radius:14px;background:rgba(92,28,58,.88);color:#fff;font-weight:700;font-size:.9rem;line-height:1.25;white-space:nowrap;box-shadow:0 8px 18px -10px rgba(0,0,0,.5)}
+.b-photo-count span{font-weight:500;font-size:.78rem;color:#ffd6e4}
+.b-m-count{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0}
+.b-m-count span{background:var(--plum,#5c1c3a);color:#fff;border-radius:8px;padding:3px 9px;font-size:.8rem}
+.b-m-count span+span{background:#fff;color:var(--plum,#5c1c3a);border:1px solid var(--line)}
+.b-m-seen{font-weight:700;color:var(--plum,#5c1c3a)}
+.b-sum-count{margin:6px auto 0;max-width:22em;text-align:center;font-size:.85rem;font-weight:600;color:var(--plum,#5c1c3a)}
+.b-sum-count[hidden]{display:none}
+@media (max-width:860px){.b-photo-count{font-size:.8rem;padding:5px 10px;top:6px}.b-photo-count span{font-size:.7rem}}
+.b-photo-count{top:auto;bottom:10px}
+@media (max-width:860px){.b-photo-count{top:auto;bottom:6px}}

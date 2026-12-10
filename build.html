@@ -10,9 +10,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700&family=Assistant:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=29">
-<link rel="stylesheet" href="css/build.css?v=29">
-<link rel="stylesheet" href="css/studio-calm.css?v=29">
+<link rel="stylesheet" href="css/style.css?v=30">
+<link rel="stylesheet" href="css/build.css?v=30">
+<link rel="stylesheet" href="css/studio-calm.css?v=31">
 <link rel="stylesheet" href="css/motion.css?v=1">
 <script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("mo")</script>
 </head>
@@ -34,8 +34,8 @@
     </div>
     <p class="b-nophoto" id="b-nophoto" hidden>אין תמונה מדויקת לשילוב הזה, מוצג הזר שבחרתם. <u class="nl">לזר דומה עם תמונה</u></p>
     <figure class="b-photo" id="b-photo">
-      <img id="b-photo-img" alt="דוגמה לזר בסגנון שבחרתם" width="720" height="960">
-      <figcaption>המחשה בלבד. הזר יורכב מהפרחים שבחרתם, והמראה בפועל יכול להיות שונה.</figcaption>
+      <div class="b-photo-box"><img id="b-photo-img" alt="דוגמה לזר בסגנון שבחרתם" width="720" height="960"><span class="b-photo-count" id="b-photo-count"></span></div>
+      <figcaption>תמונה לדוגמה. הזר יורכב בדיוק מהפרחים ומהכמות שבחרתם.</figcaption>
     </figure>
     <div class="b-price">
       <strong id="b-price">0 ₪</strong>
@@ -116,6 +116,7 @@
     <div class="b-pane" data-pane="2" hidden>
       <p class="b-lead">הזר שלכם</p>
       <img class="b-sum-photo" id="b-sum-photo" alt="דוגמה לזר בסגנון שבחרתם" width="720" height="960">
+      <p class="b-sum-count" id="b-sum-count" hidden></p>
       <ul class="b-summary" id="summary"></ul>
       <label class="b-field">הערות או ברכה לכרטיס <small>(לא חובה)</small>
         <textarea id="o-note" rows="3" maxlength="300" placeholder="למשל: ליום הולדת, משלוח ביום שישי בבוקר"></textarea>
@@ -135,9 +136,9 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="js/data.js?v=29"></script>
-<script src="js/bouquet2d.js?v=29"></script>
-<script src="js/build.js?v=29"></script>
+<script src="js/data.js?v=30"></script>
+<script src="js/bouquet2d.js?v=30"></script>
+<script src="js/build.js?v=30"></script>
 <script src="js/motion.js?v=1"></script>
 </body>
 </html>

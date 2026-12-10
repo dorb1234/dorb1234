@@ -156,22 +156,40 @@
     mix:   { need: ['lily-pink', 'rose-orange', 'gerbera-yellow'], may: ['lisianthus-pink', 'carnation-wine', 'carnation', 'gerbera'] }
   };
   const FILL = ['gypsophila', 'greenery'];
+  // flowers you can actually see in each example photo (counted by hand; gypsophila and greenery not counted)
+  // order per size: kraft, blush, white, clear
+  const SEEN = {
+    pink:  { s: [8, 9, 7, 8],      m: [11, 12, 11, 10],  l: [20, 20, 14, 12] },
+    red:   { s: [5, 6, 6, 6],      m: [8, 8, 7, 9],      l: [16, 14, 16, 14] },
+    white: { s: [10, 11, 12, 9],   m: [13, 14, 12, 16],  l: [22, 19, 21, 18] },
+    sunny: { s: [10, 12, 11, 13],  m: [15, 16, 17, 16],  l: [22, 24, 20, 22] },
+    mix:   { s: [12, 13, 13, 11],  m: [16, 18, 18, 18],  l: [24, 24, 22, 20] }
+  };
+  const WRAPS = ['kraft', 'blush', 'white', 'clear'];
+  const bloomsOf = c => D.flowers.filter(f => !FILL.includes(f.id)).reduce((t, f) => t + (c[f.id] || 0), 0);
+  const tol = n => Math.max(3, Math.round(n * .3));
+  let shownSeen = 0;
+  // returns the photo key only when the photo honestly matches: same kinds of flowers and a similar number of them
   function photoKey(c = counts) {
     const chosen = D.flowers.filter(f => c[f.id] > 0).map(f => f.id);
-    const n = stems(c);
-    if (n < 5 || n > 36 || !c.gypsophila) return null;
-    const size = n <= 12 ? 's' : n <= 21 ? 'm' : 'l';
+    const m = bloomsOf(c);
+    if (!m || !c.gypsophila) return null;
     for (const [style, set] of Object.entries(SETS)) {
       const ok = [...set.need, ...set.may, ...FILL];
       if (!chosen.every(id => ok.includes(id))) continue;
       if (!set.need.every(id => c[id] > 0)) continue;
-      const blooms = chosen.filter(id => !FILL.includes(id)).reduce((t, id) => t + c[id], 0);
-      const fair = blooms / (set.need.length + 1);           // each main flower needs a fair share
+      const fair = m / (set.need.length + 1);           // each main flower needs a fair share
       if (set.need.length > 1 && !set.need.every(id => c[id] >= Math.max(1, fair * .5))) continue;
-      return `${style}-${size}-${wrap}`;
+      const wi = WRAPS.indexOf(wrap);
+      let best = null;
+      for (const size of ['s', 'm', 'l']) { const n = SEEN[style][size][wi], d = Math.abs(n - m); if (d <= tol(n) && (!best || d < best.d)) best = { size, n, d }; }
+      if (!best) return null;
+      if (c === counts) shownSeen = best.n;
+      return `${style}-${best.size}-${wrap}`;
     }
     return null;
   }
+  const seenOf = key => { const [st, sz, w] = key.split('-'); return SEEN[st][sz][WRAPS.indexOf(w)]; };
   const allowed = set => [...set.need, ...set.may, ...FILL];
   // can this selection still become a bouquet we have a photo of?
   const compatible = c => Object.values(SETS).some(set => D.flowers.every(f => !c[f.id] || allowed(set).includes(f.id)));
@@ -188,8 +206,11 @@
         if (!low) break; t[low]++;
       }
       if (!t.gypsophila) t.gypsophila = 2;
-      while (stems(t) < 5) t[set.need[0]]++;
-      while (stems(t) > 36) { const id = ok.filter(k => t[k] > 1).sort((a, b) => t[b] - t[a])[0]; if (!id) break; t[id]--; }
+      const style = Object.keys(SETS).find(k => SETS[k] === set), wi = WRAPS.indexOf(wrap);
+      const mains = ok.filter(id => !FILL.includes(id));
+      const target = ['s', 'm', 'l'].map(z => SEEN[style][z][wi]).sort((x, y) => Math.abs(x - bloomsOf(t)) - Math.abs(y - bloomsOf(t)))[0];
+      for (let guard = 0; guard < 80 && bloomsOf(t) < target - 1; guard++) { const id = set.need.slice().sort((x, y) => t[x] - t[y])[0]; t[id]++; }
+      for (let guard = 0; guard < 80 && bloomsOf(t) > target + 1; guard++) { const id = mains.filter(k => t[k] > 1).sort((x, y) => t[y] - t[x])[0]; if (!id) break; t[id]--; }
       if (!photoKey(t)) continue;
       const cost = D.flowers.reduce((a, f) => a + Math.abs((t[f.id] || 0) - (c[f.id] || 0)), 0);
       if (!best || cost < best.cost) best = { counts: t, cost };
@@ -204,8 +225,11 @@
     if (!n) return;
     el.classList.toggle('ok', !!key);
     if (key) {
+      const seen = seenOf(key), mine = bloomsOf(counts);
       el.innerHTML = `<img src="assets/bouquets/${key}.webp" alt="">
-        <div><strong>יש לנו תמונה לזר הזה</strong><p class="b-m-list">${list(counts)}</p><small>${n} גבעולים בסך הכול</small></div>`;
+        <div><strong>יש לנו תמונה דומה לזר הזה</strong><p class="b-m-list">${list(counts)}</p>
+        <p class="b-m-count"><span>בתמונה לדוגמה: <b>כ־${seen} פרחים</b></span><span>בזר שלכם: <b>${mine} פרחים</b></span></p>
+        <small>לא כולל גיבסנית וירק. התמונה להמחשה, והזר שלכם יורכב בדיוק מהכמות שבחרתם.</small></div>`;
       sim = null; return;
     }
     sim = closest(counts);
@@ -214,7 +238,7 @@
     el.innerHTML = `<div class="b-m-mine"><strong>בזר שלכם יש ${n} גבעולים:</strong><p class="b-m-list">${list(counts)}</p>
         <small>לשילוב הזה אין תמונה לדוגמה, אז על המסך מוצג בדיוק מה שבחרתם.</small></div>` +
       (sim ? `<div class="b-m-sim"><img src="assets/bouquets/${photoKey(sim.counts)}.webp" alt="זר דומה">
-        <div><strong>זר דומה שיש לו תמונה</strong>
+        <div><strong>זר דומה שיש לו תמונה</strong><p class="b-m-seen">בתמונה כ־${seenOf(photoKey(sim.counts))} פרחים · בזר המוצע ${bloomsOf(sim.counts)}</p>
         ${add.length ? `<p><em>מוסיפים:</em> ${add.join(', ')}</p>` : ''}${del.length ? `<p><em>מורידים:</em> ${del.join(', ')}</p>` : ''}
         <button type="button" class="b-m-go" id="b-m-go">לעבור לזר הדומה · ${money(quote(sim.counts))}</button></div></div>` : '');
   }
@@ -248,6 +272,12 @@
       $('#b-sum-photo').src = src;
     }
     $('#b-sum-photo').hidden = !key;
+    if (key) {
+      const seen = seenOf(key), mine = bloomsOf(counts);
+      $('#b-photo-count').innerHTML = `בתמונה: כ־${seen} פרחים<span>בזר שלכם: ${mine}</span>`;
+      $('#b-sum-count').textContent = `בתמונה לדוגמה כ־${seen} פרחים. בזר שלכם ${mine} פרחים, וזה מה שתקבלו.`;
+    }
+    $('#b-sum-count').hidden = !key;
     $('#b-photo').hidden = !show;
     $('#stage').classList.toggle('mini', show);
     $('.b-tools').style.visibility = show ? 'hidden' : '';
