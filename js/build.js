@@ -168,9 +168,12 @@
     if (img.getAttribute('src') !== src) img.src = src;
     $('#b-sum-photo').src = src;
     $('#b-photo').hidden = view !== 'photo' || !has;
-    $('#bq3').style.visibility = view === 'photo' && has ? 'hidden' : '';
+    $('#stage').classList.toggle('mini', view === 'photo' && has);
     $('.b-tools').style.visibility = view === 'photo' && has ? 'hidden' : '';
   }
+  $('#bq3').addEventListener('click', () => {
+    if ($('#stage').classList.contains('mini')) $('.b-view [data-view="compose"]').click();
+  });
   $('.b-view').addEventListener('click', e => {
     const b = e.target.closest('[data-view]'); if (!b) return;
     view = b.dataset.view;

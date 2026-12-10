@@ -115,3 +115,12 @@ body.bpage{background:linear-gradient(160deg,#e5cdd0 0%,#ecd9d1 50%,#eee0da 100%
 .b-flower,.b-wraps span,.chip,.b-step button,.b-field textarea{background:#f1e4df}
 .b-flower.has{background:#f1e4df}
 .b-photo img{box-shadow:0 14px 34px -24px rgba(70,25,45,.5)}
+
+/* photo view: keep the live bouquet as a small preview on the side */
+.b-stage.mini .bq3{left:14px;top:auto;bottom:14px;translate:none;height:84%;max-width:none;transform:scale(.3);transform-origin:0 100%;z-index:4;cursor:pointer;background:rgba(245,235,230,.94);border:3px solid #e0cbc5;border-radius:48px;box-shadow:0 30px 60px -30px rgba(70,25,45,.45);transition:transform .35s}
+.b-stage.mini .bq3:hover{transform:scale(.32)}
+.b-stage.mini .bq3::after{content:"הפרחים שבחרתם";position:absolute;left:0;right:0;top:22px;text-align:center;font:600 40px/1 Assistant,Rubik,sans-serif;color:#5c1c3a}
+.b-stage.mini .bq3{margin-bottom:0}
+@media (max-width:860px){.b-stage.mini .bq3{height:92%;transform:scale(.24)}.b-stage.mini .bq3:hover{transform:scale(.24)}}
+.b-stage.mini .bq3::after{white-space:nowrap}
+@media (max-width:860px){.b-stage.mini .bq3{bottom:30px;left:8px}.b-stage.mini .bq3::after{font-size:30px;top:14px}}
