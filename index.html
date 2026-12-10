@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700&family=Assistant:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css?v=28">
+<link rel="stylesheet" href="css/site.css?v=30">
 <link rel="stylesheet" href="css/motion.css?v=1">
 <script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("mo")</script>
 </head>
@@ -34,6 +34,30 @@
 </header>
 
 <main>
+  <section class="opener" id="opener" aria-label="Bloomy">
+    <video class="op-bg" id="op-bg" muted playsinline preload="auto" aria-hidden="true" tabindex="-1"><source src="assets/video/grandma.mp4" type="video/mp4"></video>
+    <div class="op-frame">
+      <video class="op-vid" id="op-vid" muted playsinline preload="auto" poster="assets/video/grandma-poster.webp" aria-label="סבתא מקבלת זר פרחים ומחייכת">
+        <source src="assets/video/grandma.mp4" type="video/mp4">
+      </video>
+      <button type="button" class="op-sound" id="op-sound" aria-pressed="false" aria-label="הפעלת סאונד">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4Z" fill="currentColor"/><path class="on" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path class="off" d="M16.5 9.5l5 5m0-5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+      <button type="button" class="op-skip" id="op-skip">דילוג</button>
+    </div>
+    <div class="op-end" id="op-end" hidden>
+      <p class="op-kicker">אל תחכו לרגע מיוחד</p>
+      <h2>מה אפשר לעשות ב־Bloomy?</h2>
+      <div class="op-opts">
+        <a class="op-opt" href="#bouquets"><b>זרים מוכנים</b><span>8 זרים לבחירה, מ־70 ₪</span></a>
+        <a class="op-opt hot" href="build.html"><i>חדש</i><b>בונים זר בעצמכם</b><span>בוחרים פרחים ועטיפה, מ־50 ₪</span></a>
+        <a class="op-opt wa" href="https://wa.me/972504554781" target="_blank" rel="noopener"><b>הזמנה בוואטסאפ</b><span>שולחים הודעה ואנחנו מכינים</span></a>
+      </div>
+      <p class="op-ship">משלוחים לחיפה, נהריה והקריות · איסוף עצמי מכפר מסריק</p>
+      <button type="button" class="op-replay" id="op-replay">↻ לצפייה חוזרת</button>
+    </div>
+  </section>
+
   <section class="intro">
    <div class="wrap intro-grid">
     <div class="intro-text">
@@ -73,25 +97,6 @@
     </a>
   </section>
 
-  <section class="story wrap" aria-label="אל תחכו">
-    <div class="story-card">
-      <div class="story-media">
-        <video id="story-vid" muted loop playsinline preload="none" poster="assets/video/grandma-poster.webp" aria-label="סבתא מקבלת זר פרחים ומחייכת">
-          <source src="assets/video/grandma.mp4" type="video/mp4">
-        </video>
-        <button type="button" class="story-sound" id="story-sound" aria-pressed="false" aria-label="הפעלת סאונד">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4Z" fill="currentColor"/><path class="on" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path class="off" d="M16.5 9.5l5 5m0-5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-        </button>
-      </div>
-      <div class="story-text">
-        <p class="kicker">אל תחכו לרגע מיוחד</p>
-        <h2>תנו פרחים לאנשים שאתם אוהבים. עכשיו.</h2>
-        <p>לסבתא, לאמא, לחברה. זר קטן ביום רגיל עושה את כל ההבדל.</p>
-        <a class="btn-main" href="#bouquets">לבחירת זר</a>
-      </div>
-    </div>
-  </section>
-
   <section class="contact wrap" id="contact">
     <h2>להזמנות</h2>
     <p>שלחו לנו הודעה בוואטסאפ עם שם הזר והתאריך.</p>
@@ -128,8 +133,8 @@
   </div>
 </footer>
 
-<script src="js/data.js?v=28"></script>
-<script src="js/site.js?v=28"></script>
-<script src="js/motion.js?v=2"></script>
+<script src="js/data.js?v=29"></script>
+<script src="js/site.js?v=29"></script>
+<script src="js/motion.js?v=3"></script>
 </body>
 </html>

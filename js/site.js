@@ -12,20 +12,26 @@
     </article>`;
   }).join('');
 
-  /* emotional video: plays only while on screen, muted until the visitor turns sound on */
-  const v = document.getElementById('story-vid'), snd = document.getElementById('story-sound');
-  if (v) {
+  /* opener: play the clip once, then show what the site offers */
+  const op = document.getElementById('opener');
+  if (op) {
+    const v = document.getElementById('op-vid'), bg = document.getElementById('op-bg'), end = document.getElementById('op-end');
+    const snd = document.getElementById('op-sound'), skip = document.getElementById('op-skip');
     const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (still) { v.controls = true; snd.hidden = true; }
-    else if ('IntersectionObserver' in window) {
-      new IntersectionObserver(es => es.forEach(e => {
-        if (e.isIntersecting) { v.preload = 'auto'; v.play().catch(() => {}); } else v.pause();
-      }), { threshold: .35 }).observe(v);
-    }
+    const finish = () => { v.pause(); bg.pause(); op.classList.add('done'); end.hidden = false; skip.hidden = true; snd.hidden = true; };
+    const start = () => {
+      op.classList.remove('done'); end.hidden = true; skip.hidden = false; snd.hidden = false;
+      v.currentTime = 0; bg.currentTime = 0;
+      v.play().then(() => bg.play().catch(() => {})).catch(finish);   // autoplay blocked: go straight to the options
+    };
+    v.addEventListener('ended', finish);
+    v.addEventListener('timeupdate', () => { if (Math.abs(bg.currentTime - v.currentTime) > .25) bg.currentTime = v.currentTime; });
+    skip.addEventListener('click', finish);
+    document.getElementById('op-replay').addEventListener('click', start);
     snd.addEventListener('click', () => {
       v.muted = !v.muted; snd.setAttribute('aria-pressed', String(!v.muted));
       snd.setAttribute('aria-label', v.muted ? 'הפעלת סאונד' : 'השתקה');
-      if (!v.muted) { v.currentTime = 0; v.play().catch(() => {}); }
     });
+    if (still) finish(); else start();
   }
 })();
