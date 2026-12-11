@@ -102,3 +102,14 @@ button,a,[role=radio],label{-webkit-tap-highlight-color:transparent}
 .np-card .b-ai-wait{grid-auto-flow:column;justify-content:center;align-items:center;gap:10px;padding:10px 12px}
 .np-card .b-ai-wait i{width:24px;height:24px}
 .np-card .b-ai-wait p{font-size:.9rem;text-align:start}
+
+/* ---------- a calmer full builder ---------- */
+#fpanel .b-quick,#b-only,#b-shuffle,.b-match .b-m-mine{display:none!important}
+.b-view[hidden]{display:none!important}
+.b-match .b-m-head{margin-top:0}
+.b-match .b-m-sim{border-top:0;padding-top:0}
+/* the AI picture in the last step: one small, optional line */
+.b-pane[data-pane="2"] .b-ai{margin:2px 0 8px}
+.b-pane[data-pane="2"] .b-ai-go{padding:9px 16px;font-size:.92rem;box-shadow:none}
+.b-flower.nophoto::after{display:none!important}
+.b-pane[data-pane="2"] .b-ai small{display:none}

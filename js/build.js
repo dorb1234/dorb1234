@@ -326,6 +326,9 @@
     // the plain suggestion may drop the flower they just added: offer a second one that keeps it and swaps others instead
     const keep = picked && counts[picked] > 0 ? picked : null;
     simKeep = keep && sim && (sim.counts[keep] || 0) < counts[keep] ? closest(counts, keep) : null;
+    // one suggestion only: keep the new flower when that is not a much bigger change
+    if (simKeep && sim && simKeep.cost <= sim.cost * 2 + 2) sim = simKeep;
+    simKeep = null;
     const opt = (o, id, first) => { const c = change(o);
       return `<div class="b-m-sim${first ? '' : ' b-m-keep'}"><img src="assets/bouquets/${photoKey(o.counts)}.webp" alt="הזר אחרי השינוי">
         <div><strong>${first ? '' : 'או '}${c.title}</strong>${c.more}<p class="b-m-kinds">בתמונה: ${kindsOf(photoKey(o.counts))}</p>
@@ -349,7 +352,7 @@
     toast('הזר עודכן. אפשר לבטל');
   });
   // "only flowers we have photos for": mark flowers that would leave the photo range
-  let onlyPhoto = load('bloomy-only-photo', false);
+  let onlyPhoto = false;
   $('#b-only').setAttribute('aria-pressed', String(onlyPhoto));
   $('#b-only').addEventListener('click', () => { onlyPhoto = !onlyPhoto; save('bloomy-only-photo', onlyPhoto); $('#b-only').setAttribute('aria-pressed', String(onlyPhoto)); update(); });
   function markTray() {
@@ -385,6 +388,7 @@
     $('#stage').classList.toggle('mini', show);
     $('#stage').classList.toggle('asking', ask);
     $('.b-tools').style.visibility = show || ask ? 'hidden' : '';
+    $('.b-view').hidden = !can;
     const tab = $('.b-view [data-view="photo"]');
     tab.disabled = !has;
     $$('.b-view [data-view]').forEach(x => { const on = (x.dataset.view === 'photo') === (show || ask); x.classList.toggle('on', on); x.setAttribute('aria-selected', String(on)); });
@@ -476,7 +480,7 @@
     document.body.classList.toggle('quickmode', m === 'quick');
     const box = $('#b-ai');
     if (box && m === 'quick') $('#qp-ai-slot').append(box);
-    if (box && m !== 'quick') $('#np-ai-slot').append(box);
+    if (box && m !== 'quick') $('#b-sum-count').after(box);
     if (m === 'quick') qApply(); else go(0);
     if (!quiet) track(m === 'quick' ? 'builder-quick' : 'builder-full', m === 'quick' ? 'בונה: גרסה מהירה' : 'בונה: גרסה מלאה');
   }
