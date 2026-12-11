@@ -28,6 +28,7 @@ export default {
     try { body = await req.json(); } catch (e) { return new Response('bad request', { status: 400, headers: cors }); }
     if (body.bouquet) return image(body.bouquet, env, cors, req);
     if (body.job) return poll(String(body.job), env, cors);
+    if (body.lookup) return lookup(body.lookup, env, cors);
     if (body.aiStatus) return new Response(JSON.stringify({ on: !!(env.KV && await env.KV.get('oa_tok')) }), { headers: { ...cors, 'Content-Type': 'application/json' } });
     const system = String(body.system || '').slice(0, 12000);
     const contents = (Array.isArray(body.contents) ? body.contents : []).slice(-30).map(m => ({
@@ -194,11 +195,19 @@ async function tool(env, name, args) {
   return {};
 }
 
+// the same flowers and wrap always give the same key, so a photo made once can be shown again for free
+const imgKey = b => Object.entries(b.counts || {}).filter(([id, n]) => FLOWERS[id] && (n | 0) > 0).map(([id, n]) => `${id}.${Math.min(60, n | 0)}`).sort().join(',') + '~' + (WRAPS[b.wrap] ? b.wrap : 'kraft');
+async function lookup(b, env, cors) {
+  const url = env.KV && imgKey(b).length > 8 ? await env.KV.get('img:' + imgKey(b)) : null;
+  return new Response(JSON.stringify({ url: url || null }), { headers: { ...cors, 'Content-Type': 'application/json' } });
+}
 async function image(b, env, cors, req) {
   const json = (o, status = 200) => new Response(JSON.stringify(o), { status, headers: { ...cors, 'Content-Type': 'application/json' } });
   if (!env.KV) return json({ error: 'off' }, 503);
   const items = Object.entries(b.counts || {}).filter(([id, n]) => FLOWERS[id] && n > 0).map(([id, n]) => `exactly ${Math.min(60, n | 0)} ${FLOWERS[id]}`);
   if (!items.length) return json({ error: 'empty' }, 400);
+  const key = imgKey(b), have = await env.KV.get('img:' + key);
+  if (have) return json({ url: have, cached: true });
   const day = today(), ip = req.headers.get('CF-Connecting-IP') || 'x';
   const nDay = +(await env.KV.get('n:' + day) || 0), nIp = +(await env.KV.get(`ip:${day}:${ip}`) || 0);
   if (nIp >= LIMIT_IP) return json({ error: 'limit' }, 429);
@@ -216,16 +225,21 @@ async function image(b, env, cors, req) {
     if (!g?.historyId) return json({ error: 'busy' }, 503);
     await env.KV.put('n:' + day, String(nDay + 1), { expirationTtl: 172800 });
     await env.KV.put(`ip:${day}:${ip}`, String(nIp + 1), { expirationTtl: 172800 });
-    await env.KV.put('job:' + g.historyId, '1', { expirationTtl: 86400 });
+    await env.KV.put('job:' + g.historyId, key, { expirationTtl: 86400 });
     return json({ job: g.historyId, left: LIMIT_IP - nIp - 1 });
   } catch (e) { const why = String(e.message || e).slice(0, 80); return json({ error: /not connected|refresh failed/.test(why) ? 'off' : 'busy', why }, 503); }
 }
 async function poll(id, env, cors) {
   const json = (o, status = 200) => new Response(JSON.stringify(o), { status, headers: { ...cors, 'Content-Type': 'application/json' } });
-  if (!/^[A-Za-z0-9_-]{8,48}$/.test(id) || !env.KV || !await env.KV.get('job:' + id)) return json({ error: 'unknown' }, 404);
+  const key = /^[A-Za-z0-9_-]{8,48}$/.test(id) && env.KV ? await env.KV.get('job:' + id) : null;
+  if (!key) return json({ error: 'unknown' }, 404);
   try {
     const c = await tool(env, 'openart_creation_get', { historyId: id });
-    if (c.status === 'COMPLETED') { const url = (c.resources || []).map(r => r.url).find(u => /^https:\/\/cdn\.openart\.ai\//.test(u || '')); return json(url ? { url } : { error: 'failed' }); }
+    if (c.status === 'COMPLETED') {
+      const url = (c.resources || []).map(r => r.url).find(u => /^https:\/\/cdn\.openart\.ai\//.test(u || ''));
+      if (url && key.includes('~')) await env.KV.put('img:' + key, url); // kept for the next person who builds the same bouquet
+      return json(url ? { url } : { error: 'failed' });
+    }
     if (c.status === 'FAILED' || c.status === 'CANCELLED') return json({ error: 'failed' });
     return json({ pending: true });
   } catch (e) { return json({ pending: true }); }

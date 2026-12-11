@@ -116,7 +116,7 @@
   /* ---------- wrap ---------- */
   $$('[name=wrap]').forEach(r => {
     r.checked = r.value === wrap;
-    r.addEventListener('change', () => { wrap = r.value; try { localStorage.setItem('bloomy-wrap', wrap); } catch (e) {} draw(); summary(); });
+    r.addEventListener('change', () => { wrap = r.value; try { localStorage.setItem('bloomy-wrap', wrap); } catch (e) {} draw(); summary(); aiSync(); });
   });
 
   /* ---------- steps ---------- */
@@ -150,46 +150,58 @@
   }
 
   /* ---------- realistic AI photo of this exact selection (OpenArt, on the shop's credits) ----------
-     Labeled as an AI illustration. The server caps how many images a visitor and the site can make per day. */
+     Shown in the big frame, labeled as an AI illustration. A photo someone already made for the same
+     flowers and wrap is kept on the server and shown again, at no cost. The server caps new images per day. */
   const AI_API = 'https://bloomy-ai.dorbd4444-dc4.workers.dev/';
-  let aiImg = null, aiFor = '', aiBusy = false, aiOn = null;
-  // show the button only while the shop's OpenArt account is connected
-  fetch(AI_API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ aiStatus: 1 }) })
-    .then(r => r.json()).then(d => { aiOn = !!d.on; if (step === 2 || mode === 'quick') aiSync(); }).catch(() => { aiOn = false; });
+  let aiImg = null, aiFor = '', aiBusy = false, aiOn = null, aiShared = false, aiLookT = 0, aiLooked = '';
+  const dkey = () => design().replace(/~\d+$/, ''); // the flowers and the wrap, not the arrangement
+  const aiHas = () => !!aiImg && aiFor === dkey();
   const track = (path, title) => { try { window.goatcounter && window.goatcounter.count({ path, title, event: true }); } catch (e) {} };
+  const sel = () => ({ counts: Object.fromEntries(Object.entries(counts).filter(([, n]) => n > 0)), wrap });
   const aiIdle = (msg = '') => `<button type="button" class="b-ai-go" id="b-ai-go"><span aria-hidden="true">✨</span> לראות תמונה מציאותית של הזר שלי</button>
       <small>${msg || 'תמונת AI לפי הפרחים שבחרתם, מוכנה תוך כחצי דקה.'}</small>`;
+  const aiDone = () => `<p class="b-ai-ok">✓ ${aiShared ? 'כבר יצרו תמונה לזר הזה, והיא מוצגת למעלה.' : 'התמונה מוכנה ומוצגת למעלה.'}</p>
+      <small>המחשה שנוצרה ב־AI. מספר הפרחים והסידור יכולים להיות שונים מעט.</small>`;
+  const aiPost = async body => { const r = await fetch(AI_API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }); return r.json().catch(() => ({ error: 'busy' })); };
+  // show the button only while the shop's OpenArt account is connected
+  aiPost({ aiStatus: 1 }).then(d => { aiOn = !!d.on; aiSync(); }).catch(() => { aiOn = false; });
   function aiSync() {
     const box = $('#b-ai'); if (!box || !AI_API) return;
-    box.hidden = !aiOn; if (!aiOn) return;
-    if (aiBusy) return;
-    if (aiImg && aiFor === design()) return;
-    if (aiFor !== design() || !box.innerHTML) { aiImg = null; aiFor = ''; box.innerHTML = aiIdle(); }
+    box.hidden = !aiOn || !stems(counts); if (box.hidden || aiBusy) return;
+    if (aiHas()) { box.innerHTML = aiDone(); return; }
+    aiImg = null; aiFor = ''; box.innerHTML = aiIdle();
+    // was this exact bouquet already photographed? (asked once per selection, after a short pause)
+    const k = dkey(); if (k === aiLooked) return;
+    clearTimeout(aiLookT);
+    aiLookT = setTimeout(async () => {
+      if (k !== dkey() || aiBusy) return; aiLooked = k;
+      const d = await aiPost({ lookup: sel() }).catch(() => ({}));
+      if (d && d.url && k === dkey() && !aiBusy) { aiImg = d.url; aiFor = k; aiShared = true; track('ai-photo-reuse', 'תמונת AI: הוצגה שוב'); view = 'photo'; photo(); aiSync(); }
+    }, 500);
   }
-  const aiPost = async body => { const r = await fetch(AI_API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }); return r.json().catch(() => ({ error: 'busy' })); };
   $('#b-ai') && $('#b-ai').addEventListener('click', async e => {
     if (!e.target.closest('#b-ai-go') || aiBusy) return;
-    const box = $('#b-ai'), key = design();
+    const box = $('#b-ai'), key = dkey();
     const near = photoKey() || (closest(counts) && photoKey(closest(counts).counts)) || 'pink-m-kraft';
     aiBusy = true; track('ai-photo-start', 'תמונת AI: התחלה');
     box.innerHTML = `<div class="b-ai-wait"><i aria-hidden="true"></i><p>יוצרים את התמונה של הזר שלכם…<br><small>זה לוקח בערך חצי דקה, אפשר להישאר כאן</small></p></div>`;
     let res;
     try {
-      res = await aiPost({ bouquet: { counts: Object.fromEntries(Object.entries(counts).filter(([, n]) => n > 0)), wrap, ref: near } });
+      res = await aiPost({ bouquet: { ...sel(), ref: near } });
       for (let i = 0; res.job && i < 45; i++) {
         await new Promise(r => setTimeout(r, 4000));
-        const p = await aiPost({ job: res.job }).catch(() => ({ pending: true }));
-        if (!p.pending) { res = p; break; }
+        const q = await aiPost({ job: res.job }).catch(() => ({ pending: true }));
+        if (!q.pending) { res = q; break; }
       }
     } catch (err) { res = { error: 'busy' }; }
     aiBusy = false;
-    if (res && res.url && design() === key) {
-      aiImg = res.url; aiFor = key; track('ai-photo-done', 'תמונת AI: נוצרה');
-      box.innerHTML = `<figure class="b-ai-fig"><img src="${res.url}" alt="תמונת AI של הזר שבחרתם" data-cap="המחשה שנוצרה ב־AI">
-        <figcaption><b>המחשה שנוצרה ב־AI</b> לפי מה שבחרתם. מספר הפרחים והסידור יכולים להיות שונים מעט. הזר שלכם יורכב בדיוק מהפרחים ומהכמות שבחרתם.</figcaption></figure>`;
-      box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    if (res && res.url && dkey() === key) {
+      aiImg = res.url; aiFor = key; aiShared = !!res.cached; track(res.cached ? 'ai-photo-reuse' : 'ai-photo-done', 'תמונת AI: נוצרה');
+      view = 'photo'; photo(); aiSync();
+      $('#stage').scrollIntoView({ behavior: 'smooth', block: 'start' });
       return;
     }
+    if (res && res.url) { aiSync(); return; } // they changed the bouquet while waiting
     const why = res && res.error;
     track('ai-photo-fail-' + (why || 'x'), 'תמונת AI: לא נוצרה');
     box.innerHTML = aiIdle(why === 'limit' ? 'הגעתם למספר התמונות להיום 🙂 אפשר לשלוח את הזר בוואטסאפ ונשמח לעזור.'
@@ -199,7 +211,7 @@
   function sendOrder() {
     const total = quote(counts); if (total < D.customMinimum) { go(0); return; }
     const lines = [...D.flowers.filter(f => counts[f.id]).map(f => `• ${f.name}: ${unitTxt(f, counts[f.id])}`), `• עטיפה: ${wrapNames[wrap]}`,
-      ...(aiImg && aiFor === design() ? [`• תמונת AI שיצרתי: ${aiImg}`] : [])];
+      ...(aiHas() ? [`• תמונת AI של הזר: ${aiImg}`] : [])];
     const msg = `https://wa.me/${D.whatsapp}?text=${encodeURIComponent(['היי Bloomy, אשמח להזמין זר בבנייה עצמית:', '', ...lines, '', `מחיר הזר המשוער: ${total} ₪`, '', '🖼️ ההדמיה שלי: ' + location.origin + location.pathname + '#d=' + design()].join('\n'))}`;
     if (!window.BloomyOrder) { location.href = msg; return; }
     window.BloomyOrder.open({ title: 'זר בבנייה עצמית', price: total, priceNote: 'מחיר משוער', lines, link: location.origin + location.pathname + '#d=' + design(), track: 'builder' });
@@ -348,19 +360,23 @@
 
   let view = 'photo';
   function photo() {
-    const key = photoKey(), has = stems(counts) > 0, can = has && !!key;
+    const ai = aiHas(), key = photoKey(), has = stems(counts) > 0, can = has && (ai || !!key);
     const show = view === 'photo' && can;
-    if (key) {
-      const src = `assets/bouquets/${key}.webp`, img = $('#b-photo-img');
+    if (ai || key) {
+      const src = ai ? aiImg : `assets/bouquets/${key}.webp`, img = $('#b-photo-img');
       if (img.getAttribute('src') !== src) img.src = src;
       $('#b-sum-photo').src = src;
     }
-    $('#b-sum-photo').hidden = !key;
-    if (key) {
+    $('#stage').classList.toggle('ai-shot', ai);
+    $('#b-sum-photo').hidden = !(ai || key);
+    if (ai) {
+      $('#b-sum-count').textContent = 'המחשה שנוצרה ב־AI לפי הפרחים שבחרתם. מספר הפרחים והסידור יכולים להיות שונים מעט, והזר שלכם יורכב מהפרחים ומהכמות שבחרתם.';
+      $('#b-photo-kinds').textContent = '✨ המחשה שנוצרה ב־AI לפי הפרחים שבחרתם. מספר הפרחים והסידור יכולים להיות שונים מעט.';
+    } else if (key) {
       $('#b-sum-count').textContent = `בתמונה לדוגמה: ${kindsOf(key)}, עם ${fillOf(key)}. התמונה להמחשה בלבד, והזר שלכם יורכב מהפרחים ומהכמות שבחרתם.`;
       $('#b-photo-kinds').textContent = `בתמונה: ${kindsOf(key)}, עם ${fillOf(key)}. התמונה להמחשה בלבד, ומספר הפרחים בה לא בהכרח זהה לזר שלכם.`;
     }
-    $('#b-sum-count').hidden = !key;
+    $('#b-sum-count').hidden = !(ai || key);
     $('#b-photo').hidden = !show;
     $('#stage').classList.toggle('mini', show);
     $('.b-tools').style.visibility = show ? 'hidden' : '';
@@ -423,6 +439,7 @@
     draw();
     if (step === 2) summary();
     if (mode === 'quick' && $('#qp-price')) $('#qp-price').textContent = money(total);
+    aiSync();
   }
 
   /* ---------- quick mode: colors, size, wrap, and that's it ---------- */
@@ -453,7 +470,7 @@
     document.body.classList.toggle('quickmode', m === 'quick');
     const box = $('#b-ai');
     if (box && m === 'quick') $('#qp-ai-slot').append(box);
-    if (box && m !== 'quick') $('#summary').before(box);
+    if (box && m !== 'quick') $('#fpanel .b-foot').before(box);
     if (m === 'quick') qApply(); else go(0);
     if (!quiet) track(m === 'quick' ? 'builder-quick' : 'builder-full', m === 'quick' ? 'בונה: גרסה מהירה' : 'בונה: גרסה מלאה');
   }
