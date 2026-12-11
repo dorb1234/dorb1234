@@ -102,6 +102,7 @@
     if (g('card')) m.push(`💌 ברכה: ${g('card')}`);
     if (g('note')) m.push(`📝 הערות: ${g('note')}`);
     m.push('', ship ? 'אשמח לדעת מה מחיר המשלוח 🙏' : 'אשמח לתאם שעת איסוף 🙏');
+    try { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: 'order-' + (cur.track || 'form'), title: 'הזמנה בוואטסאפ: ' + cur.title, event: true }); } catch (e) {}
     const url = `https://wa.me/${D.whatsapp}?text=${encodeURIComponent(m.join('\n'))}`;
     dlg.close();
     window.location.href = url;

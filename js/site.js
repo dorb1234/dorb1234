@@ -14,9 +14,13 @@
       <img src="assets/photos/${p.img}.webp?v=2" alt="${p.short}" loading="lazy" width="600" height="750">
       <div class="item-row"><h2>${p.name}</h2><span class="price">${p.price} ₪</span></div>
       <p>${p.short}</p>
-      <a class="item-order" href="${orderLink(p)}" target="_blank" rel="noopener">${WA}<span>להזמנה<span class="iw"> בוואטסאפ</span></span></a>
+      <a class="item-order" href="${orderLink(p)}" target="_blank" rel="noopener" data-goatcounter-click="order-${p.img}" data-goatcounter-title="הזמנה בוואטסאפ: ${p.name}">${WA}<span>להזמנה<span class="iw"> בוואטסאפ</span></span></a>
     </article>`;
   }).join('');
+
+  /* analytics (GoatCounter): name the general WhatsApp and Instagram clicks */
+  document.querySelectorAll('a[href*="wa.me"]:not(.item-order)').forEach(a => { a.dataset.goatcounterClick = 'whatsapp-general'; a.dataset.goatcounterTitle = 'וואטסאפ כללי'; });
+  document.querySelectorAll('a[href*="instagram.com"]').forEach(a => { a.dataset.goatcounterClick = 'instagram'; a.dataset.goatcounterTitle = 'אינסטגרם'; });
 
   /* hero video: background only; pause when off screen, still image for reduced motion */
   const hv = document.getElementById('hero-bg'), hb = document.getElementById('hero-blur');
