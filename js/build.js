@@ -19,7 +19,7 @@
   const saved = load(KEY, null);
   if (saved) for (const k in saved) if (k in counts) counts[k] = Math.max(0, Math.min(60, saved[k] | 0));
   let wrap = 'kraft'; try { const w = localStorage.getItem('bloomy-wrap'); if (wrapNames[w]) wrap = w; } catch (e) {}
-  let seed = 7, step = 0, lastAdded = null;
+  let seed = 7, step = 0, lastAdded = null, picked = null; // picked: the flower the customer added last (kept in the second suggestion)
   // a design link (#d=gerbera.5,rose.2~kraft~7) reopens exactly that bouquet: used to show "what was ordered"
   const design = () => D.flowers.filter(f => counts[f.id]).map(f => f.id + '.' + counts[f.id]).join(',') + '~' + wrap + '~' + seed;
   { const hd = /[#&]d=([^&]+)/.exec(location.hash);
@@ -78,7 +78,7 @@
     const n = Math.max(0, Math.min(60, counts[id] + d)); if (n === counts[id]) return;
     const was = compatible(counts), next = { ...counts, [id]: n };
     if (d > 0 && was && !compatible(next) && onlyPhoto) { toast(`ל${byId[id].name} אין תמונה בשילוב הזה. כבו את "רק פרחים עם תמונה" כדי להוסיף`); return; }
-    remember(); counts[id] = n; lastAdded = d > 0 ? id : null; update();
+    remember(); counts[id] = n; lastAdded = d > 0 ? id : null; if (d > 0 && !FILL.includes(id)) picked = id; update();
     if (d > 0 && was && !compatible(counts)) toast(`הוספתם ${byId[id].name}. לשילוב הזה אין תמונה לדוגמה, ומוצג הזר שבחרתם`);
   });
 
@@ -88,7 +88,7 @@
   $('#presets').addEventListener('click', e => {
     if (e.target.closest('#b-surprise')) { surprise(); return; }
     const b = e.target.closest('[data-preset]'); if (!b) return;
-    remember(); counts = trim({ ...blank(), ...D.presets[b.dataset.preset].counts }); seed++; lastAdded = '*'; update();
+    remember(); counts = trim({ ...blank(), ...D.presets[b.dataset.preset].counts }); seed++; lastAdded = '*'; picked = null; update();
   });
   function surprise() {
     const keys = Object.keys(D.palettes), pal = D.palettes[keys[(Math.random() * keys.length) | 0]];
@@ -97,7 +97,7 @@
       .forEach((id, i) => { c[id] = (i ? 2 : 4) + (Math.random() * 3 | 0); });
     if (pal.includes('gypsophila')) c.gypsophila = 2 + (Math.random() * 2 | 0);
     if (pal.includes('greenery')) c.greenery = 2;
-    remember(); counts = trim(c); seed++; lastAdded = '*'; update();
+    remember(); counts = trim(c); seed++; lastAdded = '*'; picked = null; update();
   }
 
   /* ---------- tools ---------- */
@@ -217,10 +217,11 @@
   // can this selection still become a bouquet we have a photo of?
   const compatible = c => Object.values(SETS).some(set => D.flowers.every(f => !c[f.id] || allowed(set).includes(f.id)));
   // closest bouquet that has a photo: fewest stems added/removed
-  function closest(c) {
+  function closest(c, keep) {
     let best = null;
     for (const set of Object.values(SETS)) {
       const ok = allowed(set), t = blank();
+      if (keep && !ok.includes(keep)) continue;
       for (const id of ok) t[id] = c[id] || 0;
       for (let guard = 0; guard < 40; guard++) {
         const blooms = ok.filter(id => !FILL.includes(id)).reduce((a, id) => a + t[id], 0);
@@ -234,6 +235,7 @@
       const target = ['s', 'm', 'l'].map(z => SEEN[style][z][wi]).sort((x, y) => Math.abs(x - bloomsOf(t)) - Math.abs(y - bloomsOf(t)))[0];
       for (let guard = 0; guard < 80 && bloomsOf(t) < target - 1; guard++) { const id = set.need.slice().sort((x, y) => t[x] - t[y])[0]; t[id]++; }
       for (let guard = 0; guard < 80 && bloomsOf(t) > target + 1; guard++) { const id = mains.filter(k => t[k] > 1).sort((x, y) => t[y] - t[x])[0]; if (!id) break; t[id]--; }
+      if (keep && (t[keep] || 0) < c[keep]) continue;
       if (!photoKey(t)) continue;
       const cost = D.flowers.reduce((a, f) => a + Math.abs((t[f.id] || 0) - (c[f.id] || 0)), 0);
       if (!best || cost < best.cost) best = { counts: t, cost };
@@ -241,7 +243,10 @@
     return best;
   }
   const list = c => D.flowers.filter(f => c[f.id] > 0).map(f => `<span>${f.name} <b>×${c[f.id]}</b></span>`).join('');
-  let sim = null;
+  let sim = null, simKeep = null;
+  const diff = s => { const add = [], del = [];
+    for (const f of D.flowers) { const d = (s.counts[f.id] || 0) - counts[f.id]; if (d > 0) add.push(`${f.name} ×${d}`); if (d < 0) del.push(`${f.name} ×${-d}`); }
+    return (add.length ? `<p><em>מוסיפים:</em> ${add.join(', ')}</p>` : '') + (del.length ? `<p><em>מורידים:</em> ${del.join(', ')}</p>` : ''); };
   function matchCard() {
     const el = $('#b-match'), n = stems(counts), key = photoKey();
     el.hidden = !n;
@@ -252,22 +257,29 @@
         <div><strong>יש לנו תמונה דומה לזר הזה</strong><p class="b-m-list">${list(counts)}</p>
         <p class="b-m-kinds">בתמונה: ${kindsOf(key)}, עם ${fillOf(key)}.</p>
         <small>התמונה להמחשה בלבד, ומספר הפרחים בה לא בהכרח זהה. הזר שלכם יורכב מהפרחים ומהכמות שבחרתם.</small></div>`;
-      sim = null; return;
+      sim = simKeep = null; return;
     }
     sim = closest(counts);
-    const add = [], del = [];
-    if (sim) for (const f of D.flowers) { const d = (sim.counts[f.id] || 0) - counts[f.id]; if (d > 0) add.push(`${f.name} ×${d}`); if (d < 0) del.push(`${f.name} ×${-d}`); }
+    // the plain suggestion may drop the flower they just added: offer a second one that keeps it and swaps others instead
+    const keep = picked && counts[picked] > 0 ? picked : null;
+    simKeep = keep && sim && (sim.counts[keep] || 0) < counts[keep] ? closest(counts, keep) : null;
+    const keepName = keep && byId[keep].name;
     el.innerHTML = `<div class="b-m-mine"><strong>בזר שלכם יש ${n} גבעולים:</strong><p class="b-m-list">${list(counts)}</p>
         <small>לשילוב הזה אין תמונה לדוגמה, אז על המסך מוצג בדיוק מה שבחרתם.</small></div>` +
       (sim ? `<div class="b-m-sim"><img src="assets/bouquets/${photoKey(sim.counts)}.webp" alt="זר דומה">
         <div><strong>זר דומה שיש לו תמונה</strong><p class="b-m-kinds">בתמונה: ${kindsOf(photoKey(sim.counts))}</p>
-        ${add.length ? `<p><em>מוסיפים:</em> ${add.join(', ')}</p>` : ''}${del.length ? `<p><em>מורידים:</em> ${del.join(', ')}</p>` : ''}
-        <button type="button" class="b-m-go" id="b-m-go">לעבור לזר הדומה · ${money(quote(sim.counts))}</button></div></div>` : '');
+        ${diff(sim)}
+        <button type="button" class="b-m-go" id="b-m-go">לעבור לזר הדומה · ${money(quote(sim.counts))}</button></div></div>` : '') +
+      (simKeep ? `<div class="b-m-sim b-m-keep"><img src="assets/bouquets/${photoKey(simKeep.counts)}.webp" alt="זר דומה עם ${keepName}">
+        <div><strong>או: לשמור את ה־${keepName} בזר</strong><p class="b-m-kinds">בתמונה: ${kindsOf(photoKey(simKeep.counts))}</p>
+        ${diff(simKeep)}
+        <button type="button" class="b-m-go" id="b-m-keep">לעבור לזר עם ${keepName} · ${money(quote(simKeep.counts))}</button></div></div>` : '');
   }
   $('#b-nophoto').addEventListener('click', () => { const m = $('#b-match'); m.scrollIntoView({ behavior: 'smooth', block: 'end' }); m.classList.remove('flash'); void m.offsetWidth; m.classList.add('flash'); });
   $('#b-match').addEventListener('click', e => {
-    if (!e.target.closest('#b-m-go') || !sim) return;
-    remember(); counts = trim({ ...blank(), ...sim.counts }); seed++; lastAdded = '*'; view = 'photo'; update();
+    const k = e.target.closest('#b-m-keep'), pick = k ? simKeep : e.target.closest('#b-m-go') ? sim : null;
+    if (!pick) return;
+    remember(); counts = trim({ ...blank(), ...pick.counts }); seed++; lastAdded = '*'; view = 'photo'; update();
     toast('עברתם לזר הדומה. אפשר לבטל');
   });
   // "only flowers we have photos for": mark flowers that would leave the photo range
