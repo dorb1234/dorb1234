@@ -85,7 +85,7 @@
     const how = g('how'), ship = how === 'ship';
     const m = [`היי Bloomy, הגעתי מהאתר ואשמח להזמין 💐`, '',
       `*${cur.title}*${cur.price ? ` · ${cur.price} ₪${cur.priceNote ? ` (${cur.priceNote})` : ''}` : ''}`,
-      ...(cur.lines || []), ''];
+      ...(cur.lines || []), ...(cur.link ? ['🖼️ ההדמיה שלי: ' + cur.link] : []), ''];
     if (ship) { const where = [g('addr'), g('city')].filter(Boolean).join(', '); m.push(`🚚 משלוח${where ? ': ' + where : ''}`); }
     else if (how === 'pick') m.push('🏡 איסוף עצמי מכפר מסריק');
     if (g('date') || g('time')) m.push(`📅 ${[g('date') && nice(g('date')), g('time')].filter(Boolean).join(' · ')}`);

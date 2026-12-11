@@ -345,3 +345,16 @@ body{background:var(--bg)}
 @media (max-width:420px){.logo-ic{width:1.3em;height:1.3em}}
 .nav-build{white-space:nowrap}
 @media (max-width:430px){.top-nav a[href="#bouquets"]{display:none}}
+
+/* "מה הזמינו ומה יצא" */
+.results{padding-top:56px}
+.results[hidden]{display:none}
+.res-list{display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));margin-top:16px}
+.res{margin:0;background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:10px}
+.res-pair{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.res-pair>div{position:relative;border-radius:12px;overflow:hidden;aspect-ratio:3/4;background:#efe6dd}
+.res-pair img{width:100%;height:100%;object-fit:cover;cursor:zoom-in}
+.res-tag{position:absolute;top:8px;right:8px;font:600 .78rem var(--sans);background:rgba(255,253,249,.92);color:var(--ink-2);padding:3px 10px;border-radius:999px}
+.res-tag.real{background:var(--green);color:var(--paper)}
+.res figcaption{padding:10px 6px 4px;display:flex;flex-direction:column;gap:2px}
+.res figcaption span{color:var(--muted);font-size:.92rem}

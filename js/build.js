@@ -20,6 +20,12 @@
   if (saved) for (const k in saved) if (k in counts) counts[k] = Math.max(0, Math.min(60, saved[k] | 0));
   let wrap = 'kraft'; try { const w = localStorage.getItem('bloomy-wrap'); if (wrapNames[w]) wrap = w; } catch (e) {}
   let seed = 7, step = 0, lastAdded = null;
+  // a design link (#d=gerbera.5,rose.2~kraft~7) reopens exactly that bouquet: used to show "what was ordered"
+  const design = () => D.flowers.filter(f => counts[f.id]).map(f => f.id + '.' + counts[f.id]).join(',') + '~' + wrap + '~' + seed;
+  { const hd = /[#&]d=([^&]+)/.exec(location.hash);
+    if (hd) try { const [fl, w, s] = decodeURIComponent(hd[1]).split('~'); counts = blank();
+      (fl || '').split(',').forEach(p => { const [id, n] = p.split('.'); if (id in counts) counts[id] = Math.max(0, Math.min(60, n | 0)); });
+      if (wrapNames[w]) wrap = w; if (+s > 0) seed = +s | 0; } catch (e) {} }
   const history = [];
 
   const quote = c => Object.entries(c).reduce((a, [id, n]) => a + (byId[id]?.rate || 0) * n, 0);
@@ -144,9 +150,9 @@
   function sendOrder() {
     const total = quote(counts); if (total < D.customMinimum) { go(0); return; }
     const lines = [...D.flowers.filter(f => counts[f.id]).map(f => `• ${f.name}: ${unitTxt(f, counts[f.id])}`), `• עטיפה: ${wrapNames[wrap]}`];
-    const msg = `https://wa.me/${D.whatsapp}?text=${encodeURIComponent(['היי Bloomy, אשמח להזמין זר בבנייה עצמית:', '', ...lines, '', `מחיר הזר המשוער: ${total} ₪`].join('\n'))}`;
+    const msg = `https://wa.me/${D.whatsapp}?text=${encodeURIComponent(['היי Bloomy, אשמח להזמין זר בבנייה עצמית:', '', ...lines, '', `מחיר הזר המשוער: ${total} ₪`, '', '🖼️ ההדמיה שלי: ' + location.origin + location.pathname + '#d=' + design()].join('\n'))}`;
     if (!window.BloomyOrder) { location.href = msg; return; }
-    window.BloomyOrder.open({ title: 'זר בבנייה עצמית', price: total, priceNote: 'מחיר משוער', lines, track: 'builder' });
+    window.BloomyOrder.open({ title: 'זר בבנייה עצמית', price: total, priceNote: 'מחיר משוער', lines, link: location.origin + location.pathname + '#d=' + design(), track: 'builder' });
   }
 
 

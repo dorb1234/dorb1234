@@ -1,7 +1,7 @@
 /* Bloomy — tap a bouquet photo to see it full screen; tap again to zoom in, drag/scroll to look around. */
 (() => {
   'use strict';
-  const SEL = '#b-photo-img, #b-sum-photo, .b-match img, .item img';
+  const SEL = '#b-photo-img, #b-sum-photo, .b-match img, .item img, .res-pair img';
   const dlg = document.createElement('dialog');
   dlg.className = 'zbox';
   dlg.setAttribute('aria-label', 'תמונה מוגדלת');
@@ -21,6 +21,7 @@
     if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', '');
   }
   function captionFor(img) {
+    if (img.dataset.cap) return img.dataset.cap;
     if (img.id === 'b-photo-img') return (document.getElementById('b-photo-kinds') || {}).textContent;
     const item = img.closest('.item');
     if (item) { const h = item.querySelector('h2'), pr = item.querySelector('.price'); return [h && h.textContent, pr && pr.textContent].filter(Boolean).join(' · '); }

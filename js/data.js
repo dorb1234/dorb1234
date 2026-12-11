@@ -126,6 +126,11 @@ window.BLOOMY = {
     { name: 'כפר מסריק', lat: 32.89, lon: 35.098 }
   ],
 
+  /* "מה הזמינו ומה יצא": the design from the builder next to the real bouquet that went out.
+     The section on the home page stays hidden while this list is empty. Only real photos, with the customer's OK.
+     { design: 'assets/results/NAME-design.webp', real: 'assets/results/NAME-real.webp', title: 'זר בבנייה עצמית', note: 'גרברות ורודות ולבנות · עטיפת קרפט' } */
+  results: [],
+
   faq: [
     ['איך ההזמנה מאושרת?', 'ממלאים את הפרטים וממשיכים לוואטסאפ. Bloomy תאשר את הזמינות, התאריך והמחיר הסופי בהודעה. אין חיוב באתר.'],
     ['לאן מגיעים המשלוחים?', 'לחיפה, נהריה והקריות. אפשר להזין כתובת או לבחור עיר לקבלת הערכת מחיר. איסוף עצמי מכפר מסריק ללא תשלום ובתיאום.'],
