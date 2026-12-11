@@ -1,15 +1,14 @@
 /* Bloomy — AI flower advisor ("העוזרת"): a short chat that asks what the customer needs and
    recommends real bouquets from BLOOMY.products (or a builder style), then hands off to WhatsApp.
-   Runs on Google Gemini's free tier, called straight from the browser. The key is public by design:
-   its project has no billing, so the worst case is hitting the daily free quota (the chat then
-   points to WhatsApp). Open it with any element that has [data-ai-open]. */
+   Runs on Google Gemini's free tier through a small Cloudflare Worker that keeps the key secret
+   (worker/bloomy-ai.js). If it fails or the free quota runs out, the chat points to WhatsApp.
+   Open it with any element that has [data-ai-open]. */
 (() => {
   'use strict';
   const D = window.BLOOMY;
   if (!D) return;
-  const KEY = ''; // not set yet: the chat stays hidden until a safe key (or a small server) is in place
-  if (!KEY) { document.querySelectorAll('[data-ai-open]').forEach(el => (el.closest('.ai-entry') || el).hidden = true); return; }
-  const MODELS = ['gemini-3.5-flash', 'gemini-flash-latest', 'gemini-flash-lite-latest'];
+  const API = ''; // the Cloudflare Worker that holds the Gemini key (worker/bloomy-ai.js). Empty = chat hidden.
+  if (!API) { document.querySelectorAll('[data-ai-open]').forEach(el => (el.closest('.ai-entry') || el).hidden = true); return; }
   const MAX_TURNS = 14; // per visit, keeps one visitor from using up the free quota
   const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const count = (path, title) => { try { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path, title: title || path, event: true }); } catch (e) {} };
@@ -105,24 +104,16 @@
     bubble('bot', `${esc(msg)}<br><a class="ai-wa" href="${waUrl('היי Bloomy, הגעתי מהאתר ואשמח לעזרה בבחירת זר 🌸' + (summary ? '\n📝 ' + summary : ''))}" target="_blank" rel="noopener" data-ai-order="fallback">לשאול אותנו בוואטסאפ</a>`);
   }
 
-  async function ask(text) {
-    for (const m of MODELS) {
-      try {
-        const ctl = new AbortController(), to = setTimeout(() => ctl.abort(), 25000);
-        const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent`, {
-          method: 'POST', signal: ctl.signal,
-          headers: { 'Content-Type': 'application/json', 'x-goog-api-key': KEY },
-          body: JSON.stringify({ systemInstruction: { parts: [{ text: SYSTEM }] }, contents: history,
-            generationConfig: { temperature: 0.6, maxOutputTokens: 1500 } })
-        });
-        clearTimeout(to);
-        if (!r.ok) continue; // busy, over quota or model unavailable: try the next one
-        const d = await r.json(), parts = d?.candidates?.[0]?.content?.parts || [];
-        const out = parts.filter(p => !p.thought).map(p => p.text || '').join('').trim();
-        if (out) return out;
-      } catch (e) { /* network / timeout: try the next model */ }
-    }
-    return null;
+  async function ask() {
+    try {
+      const ctl = new AbortController(), to = setTimeout(() => ctl.abort(), 40000);
+      const r = await fetch(API, { method: 'POST', signal: ctl.signal, headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ system: SYSTEM, contents: history }) });
+      clearTimeout(to);
+      if (!r.ok) return null;
+      const d = await r.json();
+      return (d && d.text) || null;
+    } catch (e) { return null; }
   }
 
   async function send(text) {
@@ -134,7 +125,7 @@
     turns++; try { sessionStorage.setItem('bloomy-ai-turns', turns); } catch (e) {}
     count('ai-message', 'עוזרת AI: הודעה');
     const typing = bubble('bot typing', '<i></i><i></i><i></i>');
-    const raw = await ask(text);
+    const raw = await ask();
     typing.remove();
     if (!raw) { history.pop(); fallback('אני עמוסה כרגע ולא מצליחה לענות 🙈 אפשר לנסות שוב עוד רגע, או לשאול אותנו ישר בוואטסאפ.'); busy = false; return; }
     history.push({ role: 'model', parts: [{ text: raw }] });
