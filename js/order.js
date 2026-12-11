@@ -46,7 +46,6 @@
       <label class="os-f">שם המקבל/ת <small>(לא חובה)</small><input name="to"></label>
       <label class="os-f">טלפון המקבל/ת <small>(לא חובה)</small><input name="tophone" type="tel" inputmode="tel" dir="ltr"></label>
     </div>
-    <label class="os-f">ברכה לכרטיס <small>(לא חובה)</small><textarea name="card" rows="2" maxlength="300" placeholder="למשל: מזל טוב! אוהבים אותך"></textarea></label>
     <label class="os-f">הערות <small>(לא חובה)</small><input name="note" maxlength="200"></label>
 
     <p class="os-err" id="os-err" role="alert" hidden></p>
@@ -99,7 +98,6 @@
       `📅 ${nice(g('date'))}${g('time') ? ' · ' + g('time') : ''}`,
       `👤 שם: ${g('cname')}`];
     if (g('to') || g('tophone')) m.push(`🎁 למי: ${[g('to'), g('tophone')].filter(Boolean).join(' · ')}`);
-    if (g('card')) m.push(`💌 ברכה: ${g('card')}`);
     if (g('note')) m.push(`📝 הערות: ${g('note')}`);
     m.push('', ship ? 'אשמח לדעת מה מחיר המשלוח 🙏' : 'אשמח לתאם שעת איסוף 🙏');
     try { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: 'order-' + (cur.track || 'form'), title: 'הזמנה בוואטסאפ: ' + cur.title, event: true }); } catch (e) {}

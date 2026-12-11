@@ -7,7 +7,7 @@
   // straight to WhatsApp with the bouquet already named; the customer fills in the rest there
   const orderLink = p => `https://wa.me/${D.whatsapp}?text=${encodeURIComponent([
     `היי Bloomy, הגעתי מהאתר ואשמח להזמין את הזר *${p.name}* (${p.price} ₪) 💐`, '',
-    '📅 תאריך:', '🚚 משלוח לכתובת / איסוף עצמי:', '💌 ברכה לכרטיס (לא חובה):'].join('\n'))}`;
+    '📅 תאריך:', '🚚 משלוח לכתובת / איסוף עצמי:'].join('\n'))}`;
   document.getElementById('grid').innerHTML = order.map(id => {
     const p = D.products.find(x => x.id === id);
     return `<article class="item">
