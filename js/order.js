@@ -50,7 +50,7 @@
 
     <p class="os-err" id="os-err" role="alert" hidden></p>
     <button type="submit" class="os-send">${wa}<span>שליחת ההזמנה בוואטסאפ</span></button>
-    <p class="os-fine">אין תשלום באתר. אחרי השליחה נאשר בוואטסאפ זמינות, מחיר משלוח ומחיר סופי. תשלום ב־bit, PayBox או כרטיס אשראי.</p>
+    <p class="os-fine">אחרי השליחה נמשיך בוואטסאפ. תשלום בביט או במזומן.</p>
   </form>`;
   document.body.append(dlg);
   const form = dlg.querySelector('form'), $ = s => dlg.querySelector(s);
