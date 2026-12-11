@@ -125,7 +125,8 @@
     turns++; try { sessionStorage.setItem('bloomy-ai-turns', turns); } catch (e) {}
     count('ai-message', 'עוזרת AI: הודעה');
     const typing = bubble('bot typing', '<i></i><i></i><i></i>');
-    const raw = await ask();
+    let raw = await ask();
+    if (!raw) { await new Promise(res => setTimeout(res, 1500)); raw = await ask(); } // one quiet retry
     typing.remove();
     if (!raw) { history.pop(); fallback('אני עמוסה כרגע ולא מצליחה לענות 🙈 אפשר לנסות שוב עוד רגע, או לשאול אותנו ישר בוואטסאפ.'); busy = false; return; }
     history.push({ role: 'model', parts: [{ text: raw }] });

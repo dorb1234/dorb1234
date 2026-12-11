@@ -21,14 +21,14 @@ export default {
     }));
     if (!contents.length) return new Response('bad request', { status: 400, headers: cors });
 
-    for (const m of MODELS) {
+    for (const m of [...MODELS, ...MODELS]) { // a second round if Google is momentarily busy
       try {
         const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', 'x-goog-api-key': env.GEMINI_KEY },
-          body: JSON.stringify({ systemInstruction: { parts: [{ text: system }] }, contents, generationConfig: { temperature: 0.6, maxOutputTokens: 1500 } })
+          body: JSON.stringify({ systemInstruction: { parts: [{ text: system }] }, contents, generationConfig: { temperature: 0.6, maxOutputTokens: 2048 } })
         });
-        if (!r.ok) continue;
+        if (!r.ok) { await new Promise(res => setTimeout(res, 400)); continue; }
         const d = await r.json();
         const text = (d?.candidates?.[0]?.content?.parts || []).filter(p => !p.thought).map(p => p.text || '').join('').trim();
         if (text) return new Response(JSON.stringify({ text }), { headers: { ...cors, 'Content-Type': 'application/json' } });
