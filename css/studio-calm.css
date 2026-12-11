@@ -184,3 +184,13 @@ body.bpage{background:linear-gradient(160deg,#e5cdd0 0%,#ecd9d1 50%,#eee0da 100%
 /* logo flower icon */
 .b-top .logo{display:inline-flex;align-items:center;gap:.3em}
 .b-top .logo-ic{width:1.5em;height:1.5em;flex:none;object-fit:contain;filter:drop-shadow(0 2px 3px rgba(92,28,58,.18))}
+/* empty-state coach card */
+.b-empty.b-coach{display:grid;justify-items:center;gap:8px;inset:auto 14px 25% 14px;margin:auto;max-width:300px;padding:14px 14px 10px;border-radius:20px;background:rgba(255,255,255,.9);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);box-shadow:0 14px 34px -16px rgba(74,22,48,.45);pointer-events:auto;z-index:6;font:inherit;color:var(--ink,#2a1720)}
+.b-empty.b-coach[hidden]{display:none}
+.b-coach b{font:600 1.05rem var(--f-display,inherit)}
+.b-coach-go{appearance:none;border:0;cursor:pointer;width:100%;padding:12px 14px;border-radius:999px;background:#8e2157;color:#fff;font:700 1rem Assistant,sans-serif;box-shadow:0 8px 18px -8px rgba(142,33,87,.7);animation:coachpulse 2.2s ease-in-out infinite}
+.b-coach-own{appearance:none;border:0;background:none;cursor:pointer;padding:6px 10px;color:#8e2157;font:700 .95rem Assistant,sans-serif;text-decoration:underline;text-underline-offset:3px}
+@keyframes coachpulse{0%,100%{box-shadow:0 8px 18px -8px rgba(142,33,87,.7),0 0 0 0 rgba(142,33,87,.35)}50%{box-shadow:0 8px 18px -8px rgba(142,33,87,.7),0 0 0 8px rgba(142,33,87,0)}}
+#tray.nudge .b-flower:nth-child(-n+3) .b-add{animation:coachnudge .9s ease-in-out 3}
+@keyframes coachnudge{0%,100%{transform:none;box-shadow:none}50%{transform:translateY(-4px);box-shadow:0 0 0 4px rgba(142,33,87,.35)}}
+@media (prefers-reduced-motion:reduce){.b-coach-go,#tray.nudge .b-add{animation:none}}

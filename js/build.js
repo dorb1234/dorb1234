@@ -95,6 +95,13 @@
   }
 
   /* ---------- tools ---------- */
+  /* empty-state coach: one tap to a ready start, or a nudge toward the flower tray */
+  $('#stage-empty').addEventListener('click', e => {
+    const b = e.target.closest('[data-coach]'); if (!b) return;
+    if (b.dataset.coach === 'pink') { const p = $('#presets [data-preset="pink"]'); if (p) p.click(); return; }
+    const tray = $('#tray'); tray.scrollIntoView({ behavior: 'smooth', block: 'end' });
+    tray.classList.remove('nudge'); void tray.offsetWidth; tray.classList.add('nudge');
+  });
   function remember() { history.push({ ...counts }); if (history.length > 40) history.shift(); }
   $('#b-undo').addEventListener('click', () => { if (history.length) { counts = history.pop(); update(); } });
   $('#b-shuffle').addEventListener('click', () => { seed++; draw(); });

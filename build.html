@@ -14,7 +14,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700&family=Assistant:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css?v=31">
 <link rel="stylesheet" href="css/build.css?v=30">
-<link rel="stylesheet" href="css/studio-calm.css?v=34">
+<link rel="stylesheet" href="css/studio-calm.css?v=35">
 <link rel="stylesheet" href="css/motion.css?v=1">
 <link rel="stylesheet" href="css/order.css?v=3">
 <link rel="stylesheet" href="css/zoom.css?v=1">
@@ -79,7 +79,11 @@
           </div>
           <div class="bq-shadow" aria-hidden="true"></div>
         </div>
-    <p class="b-empty" id="stage-empty">בחרו פרחים כדי להתחיל</p>
+    <div class="b-empty b-coach" id="stage-empty">
+      <b>איך מתחילים?</b>
+      <button type="button" class="b-coach-go" data-coach="pink">🌸 זר ורוד מוכן, בלחיצה אחת</button>
+      <button type="button" class="b-coach-own" data-coach="own">או בוחרים פרחים לבד 👇</button>
+    </div>
     <div class="b-tools">
       <button type="button" class="b-tool" id="b-undo" aria-label="ביטול הפעולה האחרונה" disabled>ביטול</button>
       <button type="button" class="b-tool" id="b-shuffle" aria-label="סידור מחדש">סידור</button>
@@ -141,7 +145,7 @@
 <script src="js/bouquet2d.js?v=31"></script>
 <script src="js/order.js?v=6"></script>
 <script src="js/zoom.js?v=1"></script>
-<script src="js/build.js?v=34"></script>
+<script src="js/build.js?v=35"></script>
 <script src="js/motion.js?v=1"></script>
 <script src="js/track.js?v=1"></script>
 <script data-goatcounter="https://bloomyflowers.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
