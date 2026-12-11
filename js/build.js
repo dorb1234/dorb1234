@@ -146,10 +146,60 @@
     rows.push(`<li><span class="b-sum-pic"><i class="wk ${wrap}"></i></span><span>עטיפה</span><b>${wrapNames[wrap]}</b></li>`);
     if (!GA) rows.push(`<li class="total"><span></span><span>מחיר הזר</span><b>${money(quote(counts))}</b></li>`);
     $('#summary').innerHTML = rows.join('');
+    aiSync();
   }
+
+  /* ---------- realistic AI photo of this exact selection (OpenArt, on the shop's credits) ----------
+     Labeled as an AI illustration. The server caps how many images a visitor and the site can make per day. */
+  const AI_API = 'https://bloomy-ai.dorbd4444-dc4.workers.dev/';
+  let aiImg = null, aiFor = '', aiBusy = false, aiOn = null;
+  // show the button only while the shop's OpenArt account is connected
+  fetch(AI_API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ aiStatus: 1 }) })
+    .then(r => r.json()).then(d => { aiOn = !!d.on; if (step === 2) aiSync(); }).catch(() => { aiOn = false; });
+  const track = (path, title) => { try { window.goatcounter && window.goatcounter.count({ path, title, event: true }); } catch (e) {} };
+  const aiIdle = (msg = '') => `<button type="button" class="b-ai-go" id="b-ai-go"><span aria-hidden="true">✨</span> לראות תמונה מציאותית של הזר שלי</button>
+      <small>${msg || 'תמונת AI לפי הפרחים שבחרתם, מוכנה תוך כחצי דקה.'}</small>`;
+  function aiSync() {
+    const box = $('#b-ai'); if (!box || !AI_API) return;
+    box.hidden = !aiOn; if (!aiOn) return;
+    if (aiBusy) return;
+    if (aiImg && aiFor === design()) return;
+    if (aiFor !== design() || !box.innerHTML) { aiImg = null; aiFor = ''; box.innerHTML = aiIdle(); }
+  }
+  const aiPost = async body => { const r = await fetch(AI_API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }); return r.json().catch(() => ({ error: 'busy' })); };
+  $('#b-ai') && $('#b-ai').addEventListener('click', async e => {
+    if (!e.target.closest('#b-ai-go') || aiBusy) return;
+    const box = $('#b-ai'), key = design();
+    const near = photoKey() || (closest(counts) && photoKey(closest(counts).counts)) || 'pink-m-kraft';
+    aiBusy = true; track('ai-photo-start', 'תמונת AI: התחלה');
+    box.innerHTML = `<div class="b-ai-wait"><i aria-hidden="true"></i><p>יוצרים את התמונה של הזר שלכם…<br><small>זה לוקח בערך חצי דקה, אפשר להישאר כאן</small></p></div>`;
+    let res;
+    try {
+      res = await aiPost({ bouquet: { counts: Object.fromEntries(Object.entries(counts).filter(([, n]) => n > 0)), wrap, ref: near } });
+      for (let i = 0; res.job && i < 45; i++) {
+        await new Promise(r => setTimeout(r, 4000));
+        const p = await aiPost({ job: res.job }).catch(() => ({ pending: true }));
+        if (!p.pending) { res = p; break; }
+      }
+    } catch (err) { res = { error: 'busy' }; }
+    aiBusy = false;
+    if (res && res.url && design() === key) {
+      aiImg = res.url; aiFor = key; track('ai-photo-done', 'תמונת AI: נוצרה');
+      box.innerHTML = `<figure class="b-ai-fig"><img src="${res.url}" alt="תמונת AI של הזר שבחרתם" data-cap="המחשה שנוצרה ב־AI">
+        <figcaption><b>המחשה שנוצרה ב־AI</b> לפי מה שבחרתם. מספר הפרחים והסידור יכולים להיות שונים מעט. הזר שלכם יורכב בדיוק מהפרחים ומהכמות שבחרתם.</figcaption></figure>`;
+      box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      return;
+    }
+    const why = res && res.error;
+    track('ai-photo-fail-' + (why || 'x'), 'תמונת AI: לא נוצרה');
+    box.innerHTML = aiIdle(why === 'limit' ? 'הגעתם למספר התמונות להיום 🙂 אפשר לשלוח את הזר בוואטסאפ ונשמח לעזור.'
+      : why === 'day' || why === 'credits' || why === 'off' ? 'יצירת תמונות לא זמינה כרגע. אפשר לשלוח את הזר בוואטסאפ ונשמח לעזור.'
+      : 'משהו השתבש ביצירת התמונה. אפשר לנסות שוב.');
+  });
   function sendOrder() {
     const total = quote(counts); if (total < D.customMinimum) { go(0); return; }
-    const lines = [...D.flowers.filter(f => counts[f.id]).map(f => `• ${f.name}: ${unitTxt(f, counts[f.id])}`), `• עטיפה: ${wrapNames[wrap]}`];
+    const lines = [...D.flowers.filter(f => counts[f.id]).map(f => `• ${f.name}: ${unitTxt(f, counts[f.id])}`), `• עטיפה: ${wrapNames[wrap]}`,
+      ...(aiImg && aiFor === design() ? [`• תמונת AI שיצרתי: ${aiImg}`] : [])];
     const msg = `https://wa.me/${D.whatsapp}?text=${encodeURIComponent(['היי Bloomy, אשמח להזמין זר בבנייה עצמית:', '', ...lines, '', `מחיר הזר המשוער: ${total} ₪`, '', '🖼️ ההדמיה שלי: ' + location.origin + location.pathname + '#d=' + design()].join('\n'))}`;
     if (!window.BloomyOrder) { location.href = msg; return; }
     window.BloomyOrder.open({ title: 'זר בבנייה עצמית', price: total, priceNote: 'מחיר משוער', lines, link: location.origin + location.pathname + '#d=' + design(), track: 'builder' });

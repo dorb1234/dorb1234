@@ -1,0 +1,15 @@
+/* realistic AI photo in the builder's last step */
+.b-ai{display:grid;gap:6px;justify-items:center;text-align:center;margin:4px 0 10px}
+.b-ai[hidden]{display:none}
+.b-ai-go{display:inline-flex;align-items:center;gap:8px;padding:12px 18px;border-radius:999px;border:1px solid #e3c9cf;background:linear-gradient(135deg,#fff7f4,#fbe6ec);color:#5a2140;font-family:inherit;font-weight:700;font-size:1rem;cursor:pointer;box-shadow:0 8px 20px -14px rgba(92,28,58,.6)}
+.b-ai-go span{font-size:1.15em}
+.b-ai small{color:#8c847d;font-size:.82rem;line-height:1.4;max-width:34ch}
+.b-ai-wait{display:grid;justify-items:center;gap:10px;padding:16px;border-radius:16px;background:#fbf1ef;width:100%}
+.b-ai-wait i{width:34px;height:34px;border-radius:50%;border:3px solid #f0d3da;border-top-color:#a63e62;animation:bai 1s linear infinite}
+.b-ai-wait p{margin:0;color:#5a2140;font-weight:600;line-height:1.5}
+@keyframes bai{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.b-ai-wait i{animation-duration:3s}}
+.b-ai-fig{margin:0;display:grid;gap:8px;justify-items:center}
+.b-ai-fig img{width:min(260px,80%);height:auto;aspect-ratio:3/4;object-fit:cover;border-radius:14px;box-shadow:0 14px 30px -18px rgba(92,28,58,.6);cursor:zoom-in}
+.b-ai-fig figcaption{font-size:.82rem;color:#6b625c;line-height:1.45;max-width:38ch}
+.b-ai-fig figcaption b{color:#5a2140}

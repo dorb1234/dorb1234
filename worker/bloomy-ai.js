@@ -28,6 +28,7 @@ export default {
     try { body = await req.json(); } catch (e) { return new Response('bad request', { status: 400, headers: cors }); }
     if (body.bouquet) return image(body.bouquet, env, cors, req);
     if (body.job) return poll(String(body.job), env, cors);
+    if (body.aiStatus) return new Response(JSON.stringify({ on: !!(env.KV && await env.KV.get('oa_tok')) }), { headers: { ...cors, 'Content-Type': 'application/json' } });
     const system = String(body.system || '').slice(0, 12000);
     const contents = (Array.isArray(body.contents) ? body.contents : []).slice(-30).map(m => ({
       role: m.role === 'model' ? 'model' : 'user',
@@ -184,7 +185,7 @@ async function image(b, env, cors, req) {
     await env.KV.put(`ip:${day}:${ip}`, String(nIp + 1), { expirationTtl: 172800 });
     await env.KV.put('job:' + g.historyId, '1', { expirationTtl: 86400 });
     return json({ job: g.historyId, left: LIMIT_IP - nIp - 1 });
-  } catch (e) { return json({ error: 'busy', why: String(e.message || e).slice(0, 80) }, 503); }
+  } catch (e) { const why = String(e.message || e).slice(0, 80); return json({ error: /not connected|refresh failed/.test(why) ? 'off' : 'busy', why }, 503); }
 }
 async function poll(id, env, cors) {
   const json = (o, status = 200) => new Response(JSON.stringify(o), { status, headers: { ...cors, 'Content-Type': 'application/json' } });
