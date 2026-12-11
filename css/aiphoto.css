@@ -37,14 +37,42 @@
 .qp-send b::before{content:'· '}
 .qp-switch{border:0;background:none;color:#6b625c;font-family:inherit;font-size:.9rem;cursor:pointer;padding:6px;text-align:center}
 .qp-switch u{color:#a8285e;font-weight:700}
-.qp-back{margin:10px 12px 0;padding:9px 12px;border-radius:12px;background:#fbefe9;color:#5a2140;font-weight:700}
+
 
 /* the AI box: compact, the photo itself goes to the big frame */
-#fpanel > .b-ai{margin:6px 12px 4px;padding-top:8px;border-top:1px dashed #e3cfc8}
-#fpanel > .b-ai .b-ai-go{padding:9px 14px;font-size:.92rem}
 .b-ai-ok{margin:0;color:#2f7a4a;font-weight:700;font-size:.95rem}
 .ai-shot #b-photo-kinds{color:#5a2140;font-weight:600}
-#fpanel > .b-ai .b-ai-go + small{display:none}
+
 
 .b-m-head{margin:10px 0 0;font-weight:700;color:#3a1a2a;font-size:.95rem}
 .b-m-sim strong{display:block;line-height:1.35}
+
+/* ---------- phone comfort ---------- */
+html{touch-action:manipulation;-webkit-text-size-adjust:100%} /* no double-tap zoom when tapping + quickly */
+button,a,[role=radio],label{-webkit-tap-highlight-color:transparent}
+/* footer line: minimum note on one side, the quick-version link on the other */
+.b-note-row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.b-note-row .b-note{margin:0;flex:1;text-align:start}
+.qp-back{flex:none;border:1px solid #ecd9d2;background:#fbefe9;color:#5a2140;font-family:inherit;font-weight:700;font-size:.82rem;padding:6px 11px;border-radius:999px;cursor:pointer}
+/* AI button inside the "no exact photo" bubble */
+.b-nophoto .b-ai{margin:6px 0 0;justify-items:start;text-align:start;gap:4px}
+.b-nophoto .b-ai-go{padding:6px 11px;font-size:.8rem;gap:5px;box-shadow:none}
+.b-nophoto .b-ai small{display:none}
+.b-nophoto .b-ai-wait{padding:6px 8px;gap:6px;grid-auto-flow:column;justify-content:start;align-items:center;background:transparent}
+.b-nophoto .b-ai-wait i{width:18px;height:18px;border-width:2px}
+.b-nophoto .b-ai-wait p{font-size:.78rem}
+.b-nophoto .b-ai-wait p small{display:none}
+@media (max-width:860px){
+  .b-app{grid-template-rows:minmax(220px,42%) minmax(0,1fr)}
+  .b-nophoto{width:52%}
+}
+@media (max-width:860px){
+  /* the bubble keeps clear of the undo / arrange / clear buttons on the left */
+  .b-nophoto{width:auto;max-width:calc(100% - 196px);min-width:150px}
+  /* short messages: small and out of the way of the price */
+  .bpage .toast{font-size:.84rem;padding:8px 14px;max-width:calc(100% - 32px);line-height:1.4}
+}
+.ai-short{display:none}
+.b-nophoto .ai-long{display:none}.b-nophoto .ai-short{display:inline}
+.b-nophoto p{margin:0}
+.b-nophoto .b-ai-go{white-space:nowrap}

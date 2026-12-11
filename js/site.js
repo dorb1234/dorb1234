@@ -33,8 +33,11 @@
     }
   }
   /* floating "build" button: hide while the hero (which already offers it) is on screen */
-  const fab = document.querySelector('.build-fab'), hero = document.getElementById('opener');
-  if (fab && hero && 'IntersectionObserver' in window) {
-    new IntersectionObserver(es => es.forEach(e => fab.classList.toggle('away', e.intersectionRatio > .35)), { threshold: [0, .35, 1] }).observe(hero);
+  /* the WhatsApp bubble also waits until the hero (which has its own WhatsApp card) scrolls away */
+  const fab = document.querySelector('.build-fab'), wa = document.querySelector('.wa-fab'), hero = document.getElementById('opener');
+  if (hero && 'IntersectionObserver' in window) {
+    if (wa) wa.classList.add('wait');
+    new IntersectionObserver(es => es.forEach(e => { const on = e.intersectionRatio > .35;
+      if (fab) fab.classList.toggle('away', on); if (wa) wa.classList.toggle('wait', on); }), { threshold: [0, .35, 1] }).observe(hero);
   }
 })();

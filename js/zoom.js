@@ -1,7 +1,7 @@
 /* Bloomy — tap a bouquet photo to see it full screen; tap again to zoom in, drag/scroll to look around. */
 (() => {
   'use strict';
-  const SEL = '#b-photo-img, #b-sum-photo, .b-match img, .item img, .res-pair img, .b-ai-fig img';
+  const SEL = '#b-sum-photo, .b-match img, .item img, .res-pair img, .b-ai-fig img';
   const dlg = document.createElement('dialog');
   dlg.className = 'zbox';
   dlg.setAttribute('aria-label', 'תמונה מוגדלת');

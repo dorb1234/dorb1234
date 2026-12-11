@@ -367,3 +367,12 @@ body{background:var(--bg)}
 .hero-thumbs img:nth-child(2){--r:3deg;z-index:1}
 .hero-thumbs img:nth-child(3){--r:9deg}
 @media (min-width:761px){.hero-opt.ready{padding-left:20px;padding-bottom:92px}.hero-thumbs{top:auto;bottom:14px;translate:0 0;left:20px}}
+
+/* phone comfort: the header already has "בונים זר", so the floating builder button stays off on phones;
+   the WhatsApp bubble appears only after the hero, without the pulsing ring */
+@media (max-width:760px){ .build-fab{display:none!important} }
+.wa-fab{transition:opacity .25s,transform .25s}
+.wa-fab.wait{opacity:0;transform:translateY(16px) scale(.9);pointer-events:none}
+.mo .wa-fab::before{content:none!important;animation:none!important}
+html{touch-action:manipulation;-webkit-text-size-adjust:100%}
+@media (max-width:760px){ .wa-fab{width:50px;height:50px;left:max(12px,env(safe-area-inset-left,0px));bottom:calc(14px + env(safe-area-inset-bottom,0px))} .wa-fab .ico{width:27px;height:27px} }

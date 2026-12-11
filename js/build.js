@@ -79,7 +79,6 @@
     const was = compatible(counts), next = { ...counts, [id]: n };
     if (d > 0 && was && !compatible(next) && onlyPhoto) { toast(`ל${byId[id].name} אין תמונה בשילוב הזה. כבו את "רק פרחים עם תמונה" כדי להוסיף`); return; }
     remember(); counts[id] = n; lastAdded = d > 0 ? id : null; if (d > 0 && !FILL.includes(id)) picked = id; update();
-    if (d > 0 && was && !compatible(counts)) toast(`הוספתם ${byId[id].name}. לשילוב הזה אין תמונה לדוגמה, ומוצג הזר שבחרתם`);
   });
 
   /* ---------- quick starts ---------- */
@@ -158,7 +157,7 @@
   const aiHas = () => !!aiImg && aiFor === dkey();
   const track = (path, title) => { try { window.goatcounter && window.goatcounter.count({ path, title, event: true }); } catch (e) {} };
   const sel = () => ({ counts: Object.fromEntries(Object.entries(counts).filter(([, n]) => n > 0)), wrap });
-  const aiIdle = (msg = '') => `<button type="button" class="b-ai-go" id="b-ai-go"><span aria-hidden="true">✨</span> לראות תמונה מציאותית של הזר שלי</button>
+  const aiIdle = (msg = '') => `<button type="button" class="b-ai-go" id="b-ai-go"><span aria-hidden="true">✨</span> <span class="ai-long">לראות תמונה מציאותית של הזר שלי</span><span class="ai-short">תמונה מציאותית</span></button>
       <small>${msg || 'תמונת AI לפי הפרחים שבחרתם, מוכנה תוך כחצי דקה.'}</small>`;
   const aiDone = () => `<p class="b-ai-ok">✓ ${aiShared ? 'כבר יצרו תמונה לזר הזה, והיא מוצגת למעלה.' : 'התמונה מוכנה ומוצגת למעלה.'}</p>
       <small>המחשה שנוצרה ב־AI. מספר הפרחים והסידור יכולים להיות שונים מעט.</small>`;
@@ -199,7 +198,6 @@
     if (res && res.url && dkey() === key) {
       aiImg = res.url; aiFor = key; aiShared = !!res.cached; track(res.cached ? 'ai-photo-reuse' : 'ai-photo-done', 'תמונת AI: נוצרה');
       view = 'photo'; photo(); aiSync();
-      $('#stage').scrollIntoView({ behavior: 'smooth', block: 'start' });
       return;
     }
     if (res && res.url) { aiSync(); return; } // they changed the bouquet while waiting
@@ -337,7 +335,7 @@
       (sim ? `<p class="b-m-head">כדי לקבל זר שיש לו תמונה, אפשר:</p>` + opt(sim, 'b-m-go', true) : '') +
       (simKeep ? opt(simKeep, 'b-m-keep', false) : '');
   }
-  $('#b-nophoto').addEventListener('click', () => { const m = $('#b-match'); m.scrollIntoView({ behavior: 'smooth', block: 'end' }); m.classList.remove('flash'); void m.offsetWidth; m.classList.add('flash'); });
+  $('#b-nophoto').addEventListener('click', e => { if (e.target.closest('.b-ai')) return; const m = $('#b-match'); m.scrollIntoView({ behavior: 'smooth', block: 'end' }); m.classList.remove('flash'); void m.offsetWidth; m.classList.add('flash'); });
   $('#b-match').addEventListener('click', e => {
     const k = e.target.closest('#b-m-keep'), pick = k ? simKeep : e.target.closest('#b-m-go') ? sim : null;
     if (!pick) return;
@@ -470,7 +468,7 @@
     document.body.classList.toggle('quickmode', m === 'quick');
     const box = $('#b-ai');
     if (box && m === 'quick') $('#qp-ai-slot').append(box);
-    if (box && m !== 'quick') $('#fpanel .b-foot').before(box);
+    if (box && m !== 'quick') $('#b-nophoto').append(box);
     if (m === 'quick') qApply(); else go(0);
     if (!quiet) track(m === 'quick' ? 'builder-quick' : 'builder-full', m === 'quick' ? 'בונה: גרסה מהירה' : 'בונה: גרסה מלאה');
   }
