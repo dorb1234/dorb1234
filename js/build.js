@@ -155,7 +155,7 @@
   let aiImg = null, aiFor = '', aiBusy = false, aiOn = null;
   // show the button only while the shop's OpenArt account is connected
   fetch(AI_API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ aiStatus: 1 }) })
-    .then(r => r.json()).then(d => { aiOn = !!d.on; if (step === 2) aiSync(); }).catch(() => { aiOn = false; });
+    .then(r => r.json()).then(d => { aiOn = !!d.on; if (step === 2 || mode === 'quick') aiSync(); }).catch(() => { aiOn = false; });
   const track = (path, title) => { try { window.goatcounter && window.goatcounter.count({ path, title, event: true }); } catch (e) {} };
   const aiIdle = (msg = '') => `<button type="button" class="b-ai-go" id="b-ai-go"><span aria-hidden="true">✨</span> לראות תמונה מציאותית של הזר שלי</button>
       <small>${msg || 'תמונת AI לפי הפרחים שבחרתם, מוכנה תוך כחצי דקה.'}</small>`;
@@ -422,12 +422,59 @@
     markTray();
     draw();
     if (step === 2) summary();
+    if (mode === 'quick' && $('#qp-price')) $('#qp-price').textContent = money(total);
   }
+
+  /* ---------- quick mode: colors, size, wrap, and that's it ---------- */
+  const QSTYLE = { pink: 'ורוד', love: 'אדום', white: 'לבן', sun: 'צהוב', sunset: 'צבעוני' };
+  const QSIZE = { s: ['קטן', .6], m: ['בינוני', 1], l: ['גדול', 1.6] };
+  let qStyle = load('bloomy-q-style', 'pink'), qSize = load('bloomy-q-size', 'm'), mode = 'quick';
+  if (!QSTYLE[qStyle] || !D.presets[qStyle]) qStyle = 'pink';
+  if (!QSIZE[qSize]) qSize = 'm';
+  function qCounts(style, size) {
+    const base = D.presets[style].counts, k = QSIZE[size][1], c = blank();
+    for (const [id, n] of Object.entries(base)) c[id] = Math.max(1, Math.round(n * (FILL.includes(id) ? .7 + .3 * k : k)));
+    for (let g = 0; quote(c) < D.customMinimum && g < 20; g++) { const id = Object.keys(base).find(i => !FILL.includes(i)); c[id]++; }
+    return trim(c);
+  }
+  const dots = style => Object.keys(D.presets[style].counts).filter(id => !FILL.includes(id)).slice(0, 4).map(id => `<i style="background:${byId[id].color}"></i>`).join('');
+  function qRender() {
+    $('#qp-style').innerHTML = Object.keys(QSTYLE).filter(k => D.presets[k]).map(k => `<button type="button" role="radio" aria-checked="${k === qStyle}" data-qs="${k}"><span class="qp-dots">${dots(k)}</span>${QSTYLE[k]}</button>`).join('');
+    $('#qp-size').innerHTML = Object.entries(QSIZE).map(([k, [name]]) => { const c = qCounts(qStyle, k);
+      return `<button type="button" role="radio" aria-checked="${k === qSize}" data-qz="${k}"><b>${name} · ${money(quote(c))}</b><small>${stems(c)} גבעולים</small></button>`; }).join('');
+    $('#qp-wrap').innerHTML = Object.entries(wrapNames).map(([k, name]) => `<button type="button" role="radio" aria-checked="${k === wrap}" data-qw="${k}"><i class="wk ${k}"></i>${name}</button>`).join('');
+    $('#qp-price').textContent = money(quote(counts));
+  }
+  function qApply() { remember(); counts = qCounts(qStyle, qSize); seed++; lastAdded = '*'; picked = null; update(); qRender(); aiSync(); }
+  function setMode(m, quiet) {
+    mode = m; save('bloomy-mode', m);
+    $('#qpanel').hidden = m !== 'quick';
+    $('#fpanel').hidden = m === 'quick';
+    document.body.classList.toggle('quickmode', m === 'quick');
+    const box = $('#b-ai');
+    if (box && m === 'quick') $('#qp-ai-slot').append(box);
+    if (box && m !== 'quick') $('#summary').before(box);
+    if (m === 'quick') qApply(); else go(0);
+    if (!quiet) track(m === 'quick' ? 'builder-quick' : 'builder-full', m === 'quick' ? 'בונה: גרסה מהירה' : 'בונה: גרסה מלאה');
+  }
+  $('#qpanel').addEventListener('click', e => {
+    const s = e.target.closest('[data-qs]'), z = e.target.closest('[data-qz]'), w = e.target.closest('[data-qw]');
+    if (s) { qStyle = s.dataset.qs; save('bloomy-q-style', qStyle); qApply(); }
+    else if (z) { qSize = z.dataset.qz; save('bloomy-q-size', qSize); qApply(); }
+    else if (w) {
+      wrap = w.dataset.qw; try { localStorage.setItem('bloomy-wrap', wrap); } catch (err) {}
+      $$('[name=wrap]').forEach(r => { r.checked = r.value === wrap; }); draw(); qRender(); aiSync();
+    }
+    else if (e.target.closest('#qp-send')) { track('builder-quick-send', 'בונה מהיר: שליחה'); sendOrder(); }
+    else if (e.target.closest('#qp-full')) setMode('full');
+  });
+  $('#qp-back').addEventListener('click', () => setMode('quick'));
 
   /* analytics (GoatCounter): general WhatsApp / Instagram clicks in the header */
   document.querySelectorAll('a[href*="wa.me"]').forEach(a => { a.dataset.goatcounterClick = 'whatsapp-general'; a.dataset.goatcounterTitle = 'וואטסאפ כללי'; });
   document.querySelectorAll('a[href*="instagram.com"]').forEach(a => { a.dataset.goatcounterClick = 'instagram'; a.dataset.goatcounterTitle = 'אינסטגרם'; });
 
   update();
+  setMode(/[#&]d=/.test(location.hash) || /[?&]full\b/.test(location.search) ? 'full' : load('bloomy-mode', 'quick'), true);
   go(0);
 })();

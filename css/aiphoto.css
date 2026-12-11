@@ -13,3 +13,28 @@
 .b-ai-fig img{width:min(260px,80%);height:auto;aspect-ratio:3/4;object-fit:cover;border-radius:14px;box-shadow:0 14px 30px -18px rgba(92,28,58,.6);cursor:zoom-in}
 .b-ai-fig figcaption{font-size:.82rem;color:#6b625c;line-height:1.45;max-width:38ch}
 .b-ai-fig figcaption b{color:#5a2140}
+
+/* quick builder: three short questions */
+.b-panel[hidden]{display:none!important}
+.b-qp{padding:14px 14px 0;gap:14px;overflow-y:auto;overscroll-behavior:contain}
+.qp-row{display:grid;gap:8px}
+.qp-h{margin:0;display:flex;align-items:center;gap:8px;font-weight:700;color:#3a1a2a;font-size:1.02rem}
+.qp-h span{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:#a8285e;color:#fff;font-size:.8rem}
+.qp-opts{display:flex;flex-wrap:wrap;gap:8px}
+.qp-opts button{flex:1 1 auto;min-height:44px;display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:8px 12px;border-radius:14px;border:1.5px solid #e6d6cf;background:#fffdf9;color:#3a1a2a;font-family:inherit;font-size:.95rem;font-weight:600;cursor:pointer;transition:border-color .15s,background .15s}
+.qp-opts button[aria-checked="true"]{border-color:#a8285e;background:#fbe9ef;box-shadow:0 0 0 1px #a8285e inset}
+.qp-3 button{flex-direction:column;gap:2px;flex:1 1 0}
+.qp-3 small{font-size:.76rem;color:#8c847d;font-weight:500}
+.qp-4 button{flex:1 1 40%}
+.qp-4 .wk{width:20px;height:20px}
+.qp-dots{display:inline-flex}
+.qp-dots i{width:12px;height:12px;border-radius:50%;margin-inline-start:-4px;box-shadow:0 0 0 1.5px #fffdf9}
+.qp-dots i:first-child{margin-inline-start:0}
+#qp-ai-slot .b-ai{margin:0}
+.qp-send{position:sticky;bottom:0;z-index:2;width:100%;justify-content:center;gap:10px;min-height:54px;flex:none;box-shadow:0 -10px 16px 4px var(--surface,#f6ece8)}
+.qp-send:last-child{margin-bottom:12px}
+.qp-send b{font-weight:700;opacity:.92}
+.qp-send b::before{content:'· '}
+.qp-switch{border:0;background:none;color:#6b625c;font-family:inherit;font-size:.9rem;cursor:pointer;padding:6px;text-align:center}
+.qp-switch u{color:#a8285e;font-weight:700}
+.qp-back{margin:10px 12px 0;padding:9px 12px;border-radius:12px;background:#fbefe9;color:#5a2140;font-weight:700}

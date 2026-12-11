@@ -19,7 +19,7 @@
 <link rel="stylesheet" href="css/order.css?v=3">
 <link rel="stylesheet" href="css/zoom.css?v=1">
 <link rel="stylesheet" href="css/real.css?v=2">
-<link rel="stylesheet" href="css/aiphoto.css?v=1">
+<link rel="stylesheet" href="css/aiphoto.css?v=2">
 <script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("mo")</script>
 </head>
 <body class="bpage">
@@ -100,8 +100,19 @@
     
   </section>
 
+  <!-- quick mode: three short questions (the full builder is one tap away) -->
+  <section class="b-panel b-qp" id="qpanel" hidden aria-label="בניית זר מהירה">
+    <div class="qp-row"><p class="qp-h"><span>1</span>באיזה צבעים?</p><div class="qp-opts qp-style" id="qp-style" role="radiogroup" aria-label="צבעים"></div></div>
+    <div class="qp-row"><p class="qp-h"><span>2</span>באיזה גודל?</p><div class="qp-opts qp-3" id="qp-size" role="radiogroup" aria-label="גודל"></div></div>
+    <div class="qp-row"><p class="qp-h"><span>3</span>איזו עטיפה?</p><div class="qp-opts qp-4" id="qp-wrap" role="radiogroup" aria-label="עטיפה"></div></div>
+    <div id="qp-ai-slot"></div>
+    <button type="button" class="qp-switch" id="qp-full">רוצים לבחור כל פרח בעצמכם? <u>לבונה המלא</u></button>
+    <button type="button" class="btn btn-solid qp-send" id="qp-send"><span>שליחת הזר בוואטסאפ</span><b id="qp-price"></b></button>
+  </section>
+
   <!-- the controls -->
-  <section class="b-panel">
+  <section class="b-panel" id="fpanel">
+    <button type="button" class="qp-switch qp-back" id="qp-back">⚡ לגרסה המהירה: 3 שאלות וזהו</button>
     <nav class="b-steps" role="tablist" aria-label="שלבים">
       <button type="button" role="tab" class="on" data-go="0" aria-selected="true"><span>1</span>פרחים</button>
       <button type="button" role="tab" data-go="1" aria-selected="false"><span>2</span>עטיפה</button>
@@ -154,7 +165,7 @@
 <script src="js/bouquet2d.js?v=32"></script>
 <script src="js/order.js?v=7"></script>
 <script src="js/zoom.js?v=3"></script>
-<script src="js/build.js?v=38"></script>
+<script src="js/build.js?v=39"></script>
 <script src="js/motion.js?v=1"></script>
 <script src="js/track.js?v=1"></script>
 <script data-goatcounter="https://bloomyflowers.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
