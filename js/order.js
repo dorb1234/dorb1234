@@ -25,30 +25,30 @@
       <button type="button" class="os-x" data-close aria-label="סגירה">✕</button>
     </header>
     <ul class="os-lines" id="os-lines"></ul>
+    <p class="os-opt">שום דבר כאן לא חובה. אפשר למלא מה שרוצים, או פשוט לשלוח ולהמשיך לדבר בוואטסאפ.</p>
 
     <fieldset class="os-seg" id="os-how"><legend>איך מקבלים את הזר?</legend>
-      <label><input type="radio" name="how" value="ship" checked><span>משלוח</span></label>
+      <label><input type="radio" name="how" value="ship"><span>משלוח</span></label>
       <label><input type="radio" name="how" value="pick"><span>איסוף עצמי מכפר מסריק</span></label>
     </fieldset>
 
     <div class="os-ship" id="os-ship">
-      <label class="os-f">עיר<select name="city" required><option value="">בחרו עיר</option>${cities.map(c => `<option>${c}</option>`).join('')}</select></label>
-      <label class="os-f os-wide">כתובת למשלוח<input name="addr" autocomplete="street-address" placeholder="רחוב, מספר בית, קומה" required></label>
+      <label class="os-f">עיר<select name="city"><option value="">בחרו עיר</option>${cities.map(c => `<option>${c}</option>`).join('')}</select></label>
+      <label class="os-f os-wide">כתובת למשלוח<input name="addr" autocomplete="street-address" placeholder="רחוב, מספר בית, קומה"></label>
     </div>
 
     <div class="os-row">
-      <label class="os-f">תאריך<input type="date" name="date" required></label>
+      <label class="os-f">תאריך<input type="date" name="date"></label>
       <label class="os-f">שעה מועדפת<select name="time"><option value="">גמיש</option><option>בוקר (9–12)</option><option>צהריים (12–16)</option><option>ערב (16–20)</option></select></label>
     </div>
 
-    <label class="os-f">השם שלכם<input name="cname" autocomplete="name" required></label>
+    <label class="os-f">השם שלכם<input name="cname" autocomplete="name"></label>
     <div class="os-row" id="os-to">
-      <label class="os-f">שם המקבל/ת <small>(לא חובה)</small><input name="to"></label>
-      <label class="os-f">טלפון המקבל/ת <small>(לא חובה)</small><input name="tophone" type="tel" inputmode="tel" dir="ltr"></label>
+      <label class="os-f">שם המקבל/ת<input name="to"></label>
+      <label class="os-f">טלפון המקבל/ת<input name="tophone" type="tel" inputmode="tel" dir="ltr"></label>
     </div>
-    <label class="os-f">הערות <small>(לא חובה)</small><input name="note" maxlength="200"></label>
+    <label class="os-f">הערות<input name="note" maxlength="200"></label>
 
-    <p class="os-err" id="os-err" role="alert" hidden></p>
     <button type="submit" class="os-send">${wa}<span>שליחת ההזמנה בוואטסאפ</span></button>
     <p class="os-fine">אחרי השליחה נמשיך בוואטסאפ. תשלום בביט או במזומן.</p>
   </form>`;
@@ -60,9 +60,7 @@
   const today = new Date();
   f.date.min = iso(today);
   function sync() {
-    const ship = f.how.value === 'ship';
-    $('#os-ship').hidden = !ship;
-    f.city.required = f.addr.required = ship;
+    $('#os-ship').hidden = f.how.value !== 'ship';
   }
   form.addEventListener('change', e => { if (e.target.name === 'how') sync(); });
   dlg.addEventListener('click', e => { if (e.target === dlg || e.target.closest('[data-close]')) dlg.close(); });
@@ -71,35 +69,31 @@
     cur = o;
     const v = load();
     for (const k of ['how', 'city', 'addr', 'cname', 'time']) if (v[k] && f[k]) f[k].value = v[k];
-    if (!f.date.value || f.date.value < f.date.min) f.date.value = iso(today);
+    if (f.date.value && f.date.value < f.date.min) f.date.value = '';
     $('#os-title').textContent = o.title;
     $('#os-price').textContent = o.price ? `${o.price} ₪${o.priceNote ? ' · ' + o.priceNote : ''}` : '';
     $('#os-lines').innerHTML = (o.lines || []).map(l => `<li>${esc(l.replace(/^•\s*/, ''))}</li>`).join('');
     $('#os-lines').hidden = !(o.lines || []).length;
-    $('#os-err').hidden = true;
     sync();
     if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', '');
   }
 
   form.addEventListener('submit', e => {
     e.preventDefault();
-    const bad = [...form.elements].find(el => el.required && !String(el.value).trim());
-    if (bad) {
-      const label = bad.closest('label').firstChild.textContent.trim();
-      $('#os-err').textContent = `חסר: ${label}`; $('#os-err').hidden = false; bad.focus(); return;
-    }
     const g = n => String(f[n].value || '').trim();
     save({ how: g('how'), city: g('city'), addr: g('addr'), cname: g('cname'), time: g('time') });
-    const ship = g('how') === 'ship';
+    const how = g('how'), ship = how === 'ship';
     const m = [`היי Bloomy, הגעתי מהאתר ואשמח להזמין 💐`, '',
-      `*${cur.title}* · ${cur.price ? `${cur.price} ₪${cur.priceNote ? ` (${cur.priceNote})` : ''}` : ''}`,
-      ...(cur.lines || []), '',
-      ship ? `🚚 משלוח: ${g('addr')}, ${g('city')}` : '🏡 איסוף עצמי מכפר מסריק',
-      `📅 ${nice(g('date'))}${g('time') ? ' · ' + g('time') : ''}`,
-      `👤 שם: ${g('cname')}`];
+      `*${cur.title}*${cur.price ? ` · ${cur.price} ₪${cur.priceNote ? ` (${cur.priceNote})` : ''}` : ''}`,
+      ...(cur.lines || []), ''];
+    if (ship) { const where = [g('addr'), g('city')].filter(Boolean).join(', '); m.push(`🚚 משלוח${where ? ': ' + where : ''}`); }
+    else if (how === 'pick') m.push('🏡 איסוף עצמי מכפר מסריק');
+    if (g('date') || g('time')) m.push(`📅 ${[g('date') && nice(g('date')), g('time')].filter(Boolean).join(' · ')}`);
+    if (g('cname')) m.push(`👤 שם: ${g('cname')}`);
     if (g('to') || g('tophone')) m.push(`🎁 למי: ${[g('to'), g('tophone')].filter(Boolean).join(' · ')}`);
     if (g('note')) m.push(`📝 הערות: ${g('note')}`);
-    m.push('', ship ? 'אשמח לדעת מה מחיר המשלוח 🙏' : 'אשמח לתאם שעת איסוף 🙏');
+    while (m[m.length - 1] === '') m.pop();
+    m.push('', ship ? 'אשמח לדעת מה מחיר המשלוח 🙏' : how === 'pick' ? 'אשמח לתאם שעת איסוף 🙏' : 'אשמח לשמוע פרטים 🙏');
     try { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: 'order-' + (cur.track || 'form'), title: 'הזמנה בוואטסאפ: ' + cur.title, event: true }); } catch (e) {}
     const url = `https://wa.me/${D.whatsapp}?text=${encodeURIComponent(m.join('\n'))}`;
     dlg.close();

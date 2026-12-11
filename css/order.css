@@ -48,3 +48,4 @@
 .item-order:hover{background:#18834a}
 .item-order .ico{width:20px;height:20px}
 @media (max-width:600px){.item-order .iw{display:none}.item-order{font-size:1.05rem;padding:10px}}
+.os-opt{margin:0;padding:8px 12px;border-radius:12px;background:var(--o-soft,#f6eef0);font-size:.86rem;line-height:1.5;color:var(--o-mut)}
