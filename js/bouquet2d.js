@@ -35,9 +35,15 @@
     const R = 84 + 74 * Math.sqrt(Math.min(nb + fills.length * .4, 44) / 44);
     const beta = .55, thMax = 1.18, golden = Math.PI * (3 - Math.sqrt(5)), phi0 = rand() * 6.28;
     const e2 = [0, Math.cos(beta), Math.sin(beta)], ax = [0, -Math.sin(beta), Math.cos(beta)];
-    const C = [200, 222, -R * .5];
     // flowers shrink as the bouquet grows so every bloom keeps its own place on the dome
-    const base = Math.max(38, Math.min(108, 2.05 * R / Math.sqrt(nb + fills.length * .35)));
+    const base = Math.max(38, Math.min(118, 2.05 * R / Math.sqrt(nb + fills.length * .35)));
+    // a real bouquet is packed tight: the blooms only cover as much of the dome as they need,
+    // and the wrap is sized to the bunch, so a small bouquet looks full instead of sparse
+    // (a flower photo is ~75% flower, the rest is transparent margin)
+    const need = (blooms.length + fills.length * .45) * (base * .75) ** 2 * .82 / (8 * R * R);
+    const th = Math.max(.3, Math.min(thMax, Math.acos(Math.max(-1, 1 - need))));
+    const ws = total ? Math.max(.6, Math.min(1, (R * Math.sin(th) + base * .4) / 165)) : 1;
+    const C = [200, 352 - 130 * ws + 16 * (1 - ws), -R * .5];
     const pt = (th, ph, r) => {
       const lx = Math.sin(th) * Math.cos(ph), ly = Math.sin(th) * Math.sin(ph), lz = Math.cos(th);
       const n = [lx + ly * e2[0] + lz * ax[0], ly * e2[1] + lz * ax[1], ly * e2[2] + lz * ax[2]];
@@ -45,17 +51,17 @@
     };
     const items = [];
     blooms.forEach((b, i) => {
-      const c = 1 - (i + .5) / nb * (1 - Math.cos(thMax));
+      const c = 1 - (i + .5) / nb * (1 - Math.cos(th));
       const p = pt(Math.acos(c) + (rand() - .5) * .08, i * golden + phi0, R * (.97 + rand() * .06));
       items.push({ ...b, ...p, s: base * kindScale(b.f) * (.92 + rand() * .16), spin: rand() * 360, out: b.f.bud });
     });
     fills.forEach(b => {
-      const p = pt(thMax * (.3 + rand() * .62), rand() * 6.28, R * 1.02);
+      const p = pt(th * (.3 + rand() * .78), rand() * 6.28, R * 1.02);
       p.z -= 16; items.push({ ...b, ...p, s: base * kindScale(b.f) * (.9 + rand() * .3), spin: rand() * 40 - 20, out: true });
     });
     leaves.forEach((b, i) => {
       const ph = Math.PI + (i + .5) / leaves.length * Math.PI + (rand() - .5) * .3;
-      const p = pt(thMax * 1.08, ph, R * 1.06);
+      const p = pt(Math.min(thMax * 1.08, th + base * .45 / R), ph, R * 1.06);
       p.z -= 22; items.push({ ...b, ...p, s: base * kindScale(b.f), spin: 0, out: true, leaf: true });
     });
     const zs = items.map(i => i.z), zMin = Math.min(...zs, 0), zMax = Math.max(...zs, 1);
@@ -80,9 +86,14 @@
       if (fresh) { el.style.animationDelay = (lastAdded === '*' ? Math.random() * .5 : 0) + 's'; el.classList.add('grow'); }
     }
     for (const [k, el] of els) if (!seen.has(k)) { els.delete(k); el.classList.add('gone'); setTimeout(() => el.parentNode && el.parentNode.removeChild(el), 380); }
-    const low = items.filter(i => i.y > 250).map(i => i.z);
-    $('#wrap-front').style.transform = `translateZ(calc(${(Math.max(26, ...low) + 8).toFixed(0)} * var(--k)))`;
-    $('#wrap-back').style.transform = `translateZ(calc(${(zMin - 30).toFixed(0)} * var(--k)))`;
+    const low = items.filter(i => i.y > 352 - 102 * ws).map(i => i.z);
+    const sc = ` scale(${ws.toFixed(3)})`;
+    // frame a small bouquet closer, like a product photo (the stem count stays on screen)
+    const sceneEl = $('#bq-scene');
+    sceneEl.style.transformOrigin = '50% 60%';
+    sceneEl.style.scale = String(Math.max(1, Math.min(1.36, .95 / ws)).toFixed(3));
+    $('#wrap-front').style.transform = `translateZ(calc(${(Math.max(26, ...low) + 8).toFixed(0)} * var(--k)))` + sc;
+    $('#wrap-back').style.transform = `translateZ(calc(${(zMin - 30).toFixed(0)} * var(--k)))` + sc;
     const m = Math.max(3, Math.min(16, Math.round(total * .55)));
     let st = '';
     for (let i = 0; i < m; i++) {
