@@ -92,7 +92,7 @@
     const g = n => String(f[n].value || '').trim();
     save({ how: g('how'), city: g('city'), addr: g('addr'), cname: g('cname'), time: g('time') });
     const ship = g('how') === 'ship';
-    const m = [`היי Bloomy, אשמח להזמין 💐`, '',
+    const m = [`היי Bloomy, הגעתי מהאתר ואשמח להזמין 💐`, '',
       `*${cur.title}* · ${cur.price ? `${cur.price} ₪${cur.priceNote ? ` (${cur.priceNote})` : ''}` : ''}`,
       ...(cur.lines || []), '',
       ship ? `🚚 משלוח: ${g('addr')}, ${g('city')}` : '🏡 איסוף עצמי מכפר מסריק',
