@@ -235,12 +235,10 @@
     if (!n) return;
     el.classList.toggle('ok', !!key);
     if (key) {
-      const seen = seenOf(key), mine = bloomsOf(counts);
       el.innerHTML = `<img src="assets/bouquets/${key}.webp" alt="">
         <div><strong>יש לנו תמונה דומה לזר הזה</strong><p class="b-m-list">${list(counts)}</p>
-        <p class="b-m-count"><span>בתמונה לדוגמה: <b>כ־${seen} פרחים</b></span><span>בזר שלכם: <b>${mine} פרחים</b></span></p>
         <p class="b-m-kinds">בתמונה: ${kindsOf(key)}, עם ${fillOf(key)}.</p>
-        <small>לא כולל גיבסנית וירק. התמונה להמחשה, והזר שלכם יורכב בדיוק מהכמות שבחרתם.</small></div>`;
+        <small>התמונה להמחשה בלבד, ומספר הפרחים בה לא בהכרח זהה. הזר שלכם יורכב מהפרחים ומהכמות שבחרתם.</small></div>`;
       sim = null; return;
     }
     sim = closest(counts);
@@ -249,7 +247,7 @@
     el.innerHTML = `<div class="b-m-mine"><strong>בזר שלכם יש ${n} גבעולים:</strong><p class="b-m-list">${list(counts)}</p>
         <small>לשילוב הזה אין תמונה לדוגמה, אז על המסך מוצג בדיוק מה שבחרתם.</small></div>` +
       (sim ? `<div class="b-m-sim"><img src="assets/bouquets/${photoKey(sim.counts)}.webp" alt="זר דומה">
-        <div><strong>זר דומה שיש לו תמונה</strong><p class="b-m-seen">בתמונה כ־${seenOf(photoKey(sim.counts))} פרחים · בזר המוצע ${bloomsOf(sim.counts)}</p><p class="b-m-kinds">בתמונה: ${kindsOf(photoKey(sim.counts))}</p>
+        <div><strong>זר דומה שיש לו תמונה</strong><p class="b-m-kinds">בתמונה: ${kindsOf(photoKey(sim.counts))}</p>
         ${add.length ? `<p><em>מוסיפים:</em> ${add.join(', ')}</p>` : ''}${del.length ? `<p><em>מורידים:</em> ${del.join(', ')}</p>` : ''}
         <button type="button" class="b-m-go" id="b-m-go">לעבור לזר הדומה · ${money(quote(sim.counts))}</button></div></div>` : '');
   }
@@ -284,10 +282,8 @@
     }
     $('#b-sum-photo').hidden = !key;
     if (key) {
-      const seen = seenOf(key), mine = bloomsOf(counts);
-      $('#b-photo-count').innerHTML = `בתמונה: כ־${seen} פרחים<span>בזר שלכם: ${mine}</span>`;
-      $('#b-sum-count').textContent = `בתמונה לדוגמה כ־${seen} פרחים: ${kindsOf(key)}, עם ${fillOf(key)}. בזר שלכם ${mine} פרחים, וזה מה שתקבלו.`;
-      $('#b-photo-kinds').textContent = `בתמונה: ${kindsOf(key)}, עם ${fillOf(key)}. הזר שלכם יורכב בדיוק מהפרחים ומהכמות שבחרתם.`;
+      $('#b-sum-count').textContent = `בתמונה לדוגמה: ${kindsOf(key)}, עם ${fillOf(key)}. התמונה להמחשה בלבד, והזר שלכם יורכב מהפרחים ומהכמות שבחרתם.`;
+      $('#b-photo-kinds').textContent = `בתמונה: ${kindsOf(key)}, עם ${fillOf(key)}. התמונה להמחשה בלבד, ומספר הפרחים בה לא בהכרח זהה לזר שלכם.`;
     }
     $('#b-sum-count').hidden = !key;
     $('#b-photo').hidden = !show;
