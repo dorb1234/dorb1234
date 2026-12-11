@@ -45,3 +45,6 @@
 .b-ai-ok{margin:0;color:#2f7a4a;font-weight:700;font-size:.95rem}
 .ai-shot #b-photo-kinds{color:#5a2140;font-weight:600}
 #fpanel > .b-ai .b-ai-go + small{display:none}
+
+.b-m-head{margin:10px 0 0;font-weight:700;color:#3a1a2a;font-size:.95rem}
+.b-m-sim strong{display:block;line-height:1.35}
