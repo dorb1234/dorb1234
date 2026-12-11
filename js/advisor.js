@@ -104,17 +104,28 @@
     bubble('bot', `${esc(msg)}<br><a class="ai-wa" href="${waUrl('היי Bloomy, הגעתי מהאתר ואשמח לעזרה בבחירת זר 🌸' + (summary ? '\n📝 ' + summary : ''))}" target="_blank" rel="noopener" data-ai-order="fallback">לשאול אותנו בוואטסאפ</a>`);
   }
 
-  async function ask() {
+  // streams the answer: onText gets the text so far, so the words show up as they are written
+  async function ask(onText) {
+    let acc = '';
     try {
-      const ctl = new AbortController(), to = setTimeout(() => ctl.abort(), 40000);
+      const ctl = new AbortController(); let to = setTimeout(() => ctl.abort(), 40000);
       const r = await fetch(API, { method: 'POST', signal: ctl.signal, headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ system: SYSTEM, contents: history }) });
+        body: JSON.stringify({ system: SYSTEM, contents: history, stream: true }) });
+      if (!r.ok) { clearTimeout(to); return null; }
+      if (!(r.headers.get('content-type') || '').includes('ndjson') || !r.body) { clearTimeout(to); const d = await r.json(); return (d && d.text) || null; }
+      const reader = r.body.getReader(), dec = new TextDecoder(); let buf = '';
+      while (true) {
+        const { value, done } = await reader.read(); if (done) break;
+        buf += dec.decode(value, { stream: true });
+        let i; while ((i = buf.indexOf('\n')) >= 0) { const line = buf.slice(0, i); buf = buf.slice(i + 1); if (line.trim()) { try { acc += JSON.parse(line); } catch (e) {} } }
+        if (acc && onText) onText(acc);
+      }
       clearTimeout(to);
-      if (!r.ok) return null;
-      const d = await r.json();
-      return (d && d.text) || null;
-    } catch (e) { return null; }
+      return acc.trim() || null;
+    } catch (e) { return acc.trim() || null; }
   }
+  // while streaming: hide finished tags and a tag that is still being written
+  const live = t => t.replace(/\[\[[^\]]*\]\]/g, '').replace(/\[\[[^\]]*$/, '').replace(/\[$/, '').trim();
 
   async function send(text) {
     text = String(text || '').trim(); if (!text || busy) return;
@@ -125,9 +136,12 @@
     turns++; try { sessionStorage.setItem('bloomy-ai-turns', turns); } catch (e) {}
     count('ai-message', 'עוזרת AI: הודעה');
     const typing = bubble('bot typing', '<i></i><i></i><i></i>');
-    let raw = await ask();
-    for (const wait of [1500, 4000]) { if (raw) break; await new Promise(res => setTimeout(res, wait)); raw = await ask(); } // quiet retries
-    typing.remove();
+    let liveB = null;
+    const onText = t => { const v = live(t); if (!v) return; if (!liveB) { typing.remove(); liveB = bubble('bot', ''); } liveB.innerHTML = fmt(v);
+      if (liveB.offsetHeight < log.clientHeight * .7) scroll(); };
+    let raw = await ask(onText);
+    for (const wait of [1500, 4000]) { if (raw) break; await new Promise(res => setTimeout(res, wait)); raw = await ask(onText); } // quiet retries
+    typing.remove(); if (liveB) liveB.remove();
     if (!raw) { history.pop(); turns--; input.value = text; fallback('אני עמוסה כרגע ולא מצליחה לענות 🙈 אפשר לנסות שוב עוד רגע, או לשאול אותנו ישר בוואטסאפ.'); busy = false; return; }
     history.push({ role: 'model', parts: [{ text: raw }] });
     const { text: clean, tags } = parse(raw);

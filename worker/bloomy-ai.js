@@ -36,23 +36,56 @@ export default {
     }));
     if (!contents.length) return new Response('bad request', { status: 400, headers: cors });
 
-    const trace = [], t0 = Date.now();
-    const hdr = () => ({ ...cors, 'Content-Type': 'application/json', 'X-Trace': trace.join(' ') });
+    const trace = [], t0 = Date.now(), stream = !!body.stream;
+    const hdr = (type = 'application/json') => ({ ...cors, 'Content-Type': type, 'X-Trace': trace.join(' ') });
+    const gen = { systemInstruction: { parts: [{ text: system }] }, contents, generationConfig: { temperature: 0.6, maxOutputTokens: 4096, thinkingConfig: { thinkingLevel: 'minimal' } } };
+    const partsText = d => (d?.candidates?.[0]?.content?.parts || []).filter(p => !p.thought).map(p => p.text || '').join('');
     for (const m of [...MODELS, ...MODELS]) { // a second round if Google is momentarily busy
-      const t1 = Date.now();
+      if (env.KV && await env.KV.get('skip:' + m)) { trace.push(m + ':skip'); continue; } // out of quota a moment ago
+      const t1 = Date.now(), ctl = new AbortController(), to = setTimeout(() => ctl.abort(), stream ? 6500 : 9000);
       try {
-        const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', 'x-goog-api-key': env.GEMINI_KEY }, signal: AbortSignal.timeout(14000),
-          body: JSON.stringify({ systemInstruction: { parts: [{ text: system }] }, contents, generationConfig: { temperature: 0.6, maxOutputTokens: 4096 } })
-        });
+        const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${m}:${stream ? 'streamGenerateContent?alt=sse' : 'generateContent'}`, {
+          method: 'POST', signal: ctl.signal, headers: { 'Content-Type': 'application/json', 'x-goog-api-key': env.GEMINI_KEY }, body: JSON.stringify(gen) });
         trace.push(`${m}:${r.status}:${Date.now() - t1}`);
-        if (!r.ok) { await new Promise(res => setTimeout(res, r.status === 429 ? 150 : 900)); continue; }
-        const d = await r.json();
-        const text = (d?.candidates?.[0]?.content?.parts || []).filter(p => !p.thought).map(p => p.text || '').join('').trim();
+        if (!r.ok) {
+          clearTimeout(to);
+          if (r.status === 429 && env.KV) await env.KV.put('skip:' + m, '1', { expirationTtl: 300 });
+          await new Promise(res => setTimeout(res, r.status === 429 ? 50 : 600)); continue;
+        }
+        if (stream) {
+          // pass the words on as they come: one JSON string per line
+          const reader = r.body.getReader(), dec = new TextDecoder(), enc = new TextEncoder();
+          let buf = '', first = '';
+          const pull = async () => { // read until the first words, so an empty answer can still fall through to the next model
+            while (true) {
+              const { value, done } = await reader.read(); if (done) return false;
+              buf += dec.decode(value, { stream: true });
+              let i; while ((i = buf.indexOf('\n')) >= 0) { const line = buf.slice(0, i).trim(); buf = buf.slice(i + 1);
+                if (line.startsWith('data:')) { try { first += partsText(JSON.parse(line.slice(5))); } catch (e) {} } }
+              if (first) return true;
+            }
+          };
+          if (!await pull()) { clearTimeout(to); trace.push('empty'); continue; }
+          clearTimeout(to);
+          const out = new TransformStream(), w = out.writable.getWriter();
+          (async () => {
+            try {
+              await w.write(enc.encode(JSON.stringify(first) + '\n'));
+              while (true) {
+                const { value, done } = await reader.read(); if (done) break;
+                buf += dec.decode(value, { stream: true });
+                let i; while ((i = buf.indexOf('\n')) >= 0) { const line = buf.slice(0, i).trim(); buf = buf.slice(i + 1);
+                  if (line.startsWith('data:')) { try { const t = partsText(JSON.parse(line.slice(5))); if (t) await w.write(enc.encode(JSON.stringify(t) + '\n')); } catch (e) {} } }
+              }
+            } catch (e) {} finally { try { await w.close(); } catch (e) {} }
+          })();
+          return new Response(out.readable, { headers: hdr('application/x-ndjson; charset=utf-8') });
+        }
+        const text = partsText(await r.json()).trim();
+        clearTimeout(to);
         if (text) return new Response(JSON.stringify({ text }), { headers: hdr() });
-        trace.push('empty:' + (d?.candidates?.[0]?.finishReason || '?'));
-      } catch (e) { trace.push(`${m}:err:${Date.now() - t1}`); }
+        trace.push('empty');
+      } catch (e) { clearTimeout(to); trace.push(`${m}:err:${Date.now() - t1}`); if (env.KV) await env.KV.put("skip:" + m, "1", { expirationTtl: 120 }); }
       if (Date.now() - t0 > 30000) break; // the site waits 40s: answer before that
     }
     return new Response(JSON.stringify({ error: 'busy' }), { status: 503, headers: hdr() });
