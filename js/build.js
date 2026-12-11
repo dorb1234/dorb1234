@@ -157,7 +157,7 @@
   const aiHas = () => !!aiImg && aiFor === dkey();
   const track = (path, title) => { try { window.goatcounter && window.goatcounter.count({ path, title, event: true }); } catch (e) {} };
   const sel = () => ({ counts: Object.fromEntries(Object.entries(counts).filter(([, n]) => n > 0)), wrap });
-  const aiIdle = (msg = '') => `<button type="button" class="b-ai-go" id="b-ai-go"><span aria-hidden="true">✨</span> <span class="ai-long">לראות תמונה מציאותית של הזר שלי</span><span class="ai-short">תמונה מציאותית</span></button>
+  const aiIdle = (msg = '') => `<button type="button" class="b-ai-go" id="b-ai-go"><span aria-hidden="true">✨</span> <span class="ai-long">ליצור תמונה מציאותית של הזר</span><span class="ai-short">תמונה מציאותית</span></button>
       <small>${msg || 'תמונת AI לפי הפרחים שבחרתם, מוכנה תוך כחצי דקה.'}</small>`;
   const aiDone = () => `<p class="b-ai-ok">✓ ${aiShared ? 'כבר יצרו תמונה לזר הזה, והיא מוצגת למעלה.' : 'התמונה מוכנה ומוצגת למעלה.'}</p>
       <small>המחשה שנוצרה ב־AI. מספר הפרחים והסידור יכולים להיות שונים מעט.</small>`;
@@ -335,7 +335,13 @@
       (sim ? `<p class="b-m-head">כדי לקבל זר שיש לו תמונה, אפשר:</p>` + opt(sim, 'b-m-go', true) : '') +
       (simKeep ? opt(simKeep, 'b-m-keep', false) : '');
   }
-  $('#b-nophoto').addEventListener('click', e => { if (e.target.closest('.b-ai')) return; const m = $('#b-match'); m.scrollIntoView({ behavior: 'smooth', block: 'end' }); m.classList.remove('flash'); void m.offsetWidth; m.classList.add('flash'); });
+  $('#b-nophoto').addEventListener('click', e => {
+    if (e.target.closest('#np-back')) { view = 'compose'; photo(); return; }
+    if (!e.target.closest('#np-sim')) return;
+    view = 'compose'; photo();
+    const m = $('#b-match'), pane = m.closest('.b-pane');
+    if (pane) pane.scrollTo({ top: pane.scrollTop + m.getBoundingClientRect().top - pane.getBoundingClientRect().top - 6, behavior: 'smooth' });
+    m.classList.remove('flash'); void m.offsetWidth; m.classList.add('flash'); });
   $('#b-match').addEventListener('click', e => {
     const k = e.target.closest('#b-m-keep'), pick = k ? simKeep : e.target.closest('#b-m-go') ? sim : null;
     if (!pick) return;
@@ -356,10 +362,10 @@
     });
   }
 
-  let view = 'photo';
+  let view = 'photo', noAsk = null;
   function photo() {
     const key = photoKey(), ai = aiHas() && !key, has = stems(counts) > 0, can = has && (ai || !!key);
-    const show = view === 'photo' && can;
+    const show = view === 'photo' && can, ask = view === 'photo' && has && !can && noAsk === dkey();
     if (ai || key) {
       const src = ai ? aiImg : `assets/bouquets/${key}.webp`, img = $('#b-photo-img');
       if (img.getAttribute('src') !== src) img.src = src;
@@ -377,11 +383,13 @@
     $('#b-sum-count').hidden = !(ai || key);
     $('#b-photo').hidden = !show;
     $('#stage').classList.toggle('mini', show);
-    $('.b-tools').style.visibility = show ? 'hidden' : '';
+    $('#stage').classList.toggle('asking', ask);
+    $('.b-tools').style.visibility = show || ask ? 'hidden' : '';
     const tab = $('.b-view [data-view="photo"]');
-    tab.disabled = !can;
-    $$('.b-view [data-view]').forEach(x => { const on = (x.dataset.view === 'photo') === show; x.classList.toggle('on', on); x.setAttribute('aria-selected', String(on)); });
-    $('#b-nophoto').hidden = !has || can;
+    tab.disabled = !has;
+    $$('.b-view [data-view]').forEach(x => { const on = (x.dataset.view === 'photo') === (show || ask); x.classList.toggle('on', on); x.setAttribute('aria-selected', String(on)); });
+    $('#b-nophoto').hidden = !ask;
+    $('#np-sim').hidden = !closest(counts);
   }
   $('#bq3').addEventListener('click', () => {
     if ($('#stage').classList.contains('mini')) $('.b-view [data-view="compose"]').click();
@@ -389,7 +397,7 @@
   $('.b-view').addEventListener('click', e => {
     const b = e.target.closest('[data-view]'); if (!b) return;
     if (b.disabled) return;
-    view = b.dataset.view;
+    view = b.dataset.view; noAsk = view === 'photo' ? dkey() : null;
     photo();
   });
 
@@ -468,7 +476,7 @@
     document.body.classList.toggle('quickmode', m === 'quick');
     const box = $('#b-ai');
     if (box && m === 'quick') $('#qp-ai-slot').append(box);
-    if (box && m !== 'quick') $('#b-nophoto').append(box);
+    if (box && m !== 'quick') $('#np-ai-slot').append(box);
     if (m === 'quick') qApply(); else go(0);
     if (!quiet) track(m === 'quick' ? 'builder-quick' : 'builder-full', m === 'quick' ? 'בונה: גרסה מהירה' : 'בונה: גרסה מלאה');
   }

@@ -19,7 +19,7 @@
 <link rel="stylesheet" href="css/order.css?v=3">
 <link rel="stylesheet" href="css/zoom.css?v=1">
 <link rel="stylesheet" href="css/real.css?v=2">
-<link rel="stylesheet" href="css/aiphoto.css?v=5">
+<link rel="stylesheet" href="css/aiphoto.css?v=6">
 <script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("mo")</script>
 </head>
 <body class="bpage">
@@ -38,7 +38,7 @@
       <button type="button" role="tab" class="on" data-view="photo" aria-selected="true">איך זה ייראה</button>
       <button type="button" role="tab" data-view="compose" aria-selected="false">הפרחים שבחרתם</button>
     </div>
-    <div class="b-nophoto" id="b-nophoto" hidden><p>אין תמונה לשילוב הזה. <u class="nl">לזר דומה עם תמונה</u></p></div>
+    <div class="b-nophoto" id="b-nophoto" hidden><div class="np-card"><p class="np-h">לשילוב הזה אין עדיין תמונה</p><div class="np-ai-slot" id="np-ai-slot"></div><button type="button" class="np-sim" id="np-sim">לבחור זר דומה שיש לו תמונה</button><button type="button" class="np-back" id="np-back">→ חזרה לפרחים שבחרתם</button></div></div>
     <figure class="b-photo" id="b-photo">
       <div class="b-photo-box"><img id="b-photo-img" alt="דוגמה לזר בסגנון שבחרתם" width="720" height="960"><button type="button" class="zoom-btn" data-zoom-for="#b-photo-img"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M10.5 7.5v6M7.5 10.5h6"/></svg>הגדלה</button></div>
       <figcaption id="b-photo-kinds">תמונה לדוגמה. הזר יורכב בדיוק מהפרחים ומהכמות שבחרתם.</figcaption>
@@ -164,7 +164,7 @@
 <script src="js/bouquet2d.js?v=32"></script>
 <script src="js/order.js?v=7"></script>
 <script src="js/zoom.js?v=4"></script>
-<script src="js/build.js?v=43"></script>
+<script src="js/build.js?v=44"></script>
 <script src="js/motion.js?v=1"></script>
 <script src="js/track.js?v=1"></script>
 <script data-goatcounter="https://bloomyflowers.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>

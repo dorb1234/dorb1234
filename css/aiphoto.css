@@ -54,25 +54,51 @@ button,a,[role=radio],label{-webkit-tap-highlight-color:transparent}
 .b-note-row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
 .b-note-row .b-note{margin:0;flex:1;text-align:start}
 .qp-back{flex:none;border:1px solid #ecd9d2;background:#fbefe9;color:#5a2140;font-family:inherit;font-weight:700;font-size:.82rem;padding:6px 11px;border-radius:999px;cursor:pointer}
-/* AI button inside the "no exact photo" bubble */
-.b-nophoto .b-ai{margin:6px 0 0;justify-items:start;text-align:start;gap:4px}
-.b-nophoto .b-ai-go{padding:6px 11px;font-size:.8rem;gap:5px;box-shadow:none}
-.b-nophoto .b-ai small{display:none}
-.b-nophoto .b-ai-wait{padding:6px 8px;gap:6px;grid-auto-flow:column;justify-content:start;align-items:center;background:transparent}
-.b-nophoto .b-ai-wait i{width:18px;height:18px;border-width:2px}
-.b-nophoto .b-ai-wait p{font-size:.78rem}
-.b-nophoto .b-ai-wait p small{display:none}
 @media (max-width:860px){
-  .b-app{grid-template-rows:minmax(220px,42%) minmax(0,1fr)}
-  .b-nophoto{width:52%}
-}
-@media (max-width:860px){
-  /* the bubble keeps clear of the undo / arrange / clear buttons on the left */
-  .b-nophoto{width:auto;max-width:calc(100% - 196px);min-width:150px}
   /* short messages: small and out of the way of the price */
   .bpage .toast{font-size:.84rem;padding:8px 14px;max-width:calc(100% - 32px);line-height:1.4}
 }
 .ai-short{display:none}
-.b-nophoto .ai-long{display:none}.b-nophoto .ai-short{display:inline}
-.b-nophoto p{margin:0}
-.b-nophoto .b-ai-go{white-space:nowrap}
+
+/* "how will it look" with no example photo: one calm card in the frame, nothing on top of the bouquet otherwise */
+.b-nophoto{position:absolute!important;inset:62px 12px 12px!important;top:62px!important;right:12px!important;translate:none!important;width:auto!important;max-width:none!important;min-width:0!important;z-index:5;display:grid;place-items:center;padding:0!important;background:none!important;border:0!important}
+.b-nophoto[hidden]{display:none!important}
+.np-card{display:grid;gap:10px;justify-items:center;text-align:center;width:min(100%,340px);padding:16px 16px 12px;border-radius:18px;background:rgba(255,251,248,.96);border:1px solid #ecd9d2;box-shadow:0 18px 40px -24px rgba(92,28,58,.5)}
+.np-h{margin:0;font-weight:700;color:#3a1a2a;font-size:1rem}
+.np-card .b-ai{margin:0;gap:6px}
+.np-card .b-ai-go{width:100%;justify-content:center}
+.np-sim{width:100%;min-height:44px;border:1.5px solid #e3c9cf;border-radius:999px;background:#fff;color:#5a2140;font:inherit;font-weight:700;font-size:.92rem;cursor:pointer}
+.np-sim[hidden]{display:none}
+.np-back{border:0;background:none;color:#6b625c;font:inherit;font-size:.86rem;cursor:pointer;padding:4px}
+.b-stage.asking .bq3,.b-stage.asking .bq-shadow{opacity:.15;transition:opacity .25s}
+.b-stage.asking .b-price{opacity:.4}
+
+@media (max-width:860px){
+  .b-nophoto{inset:50px 8px 8px!important;top:50px!important}
+  .np-card{padding:12px 12px 8px;gap:8px}
+  .np-card{width:min(100%,300px)}
+  .np-h{font-size:.92rem}
+  .np-card .b-ai small{display:none}
+  .np-card .b-ai-go{padding:10px 14px;font-size:.92rem;white-space:nowrap}
+  .np-sim{min-height:40px;font-size:.86rem}
+  .np-back{display:none}
+  /* more room for picking flowers: smaller picture, slimmer footer */
+  .b-app{grid-template-rows:minmax(200px,36%) minmax(0,1fr)}
+  .b-note-row{margin-bottom:6px}
+  .qp-back{border:0;background:none;padding:2px 4px;font-size:.8rem;color:#a8285e;text-decoration:underline}
+  .b-foot .btn{--bh:48px}
+  /* the "no photo" help in the flowers step: short rows, small pictures */
+  .b-match:not(.ok) .b-m-mine{display:none}
+  .b-match{gap:8px;padding:10px 12px}
+  .b-m-head{margin:0;font-size:.88rem}
+  .b-m-sim{grid-template-columns:52px 1fr;gap:10px;padding-top:8px}
+  .b-m-sim img{width:52px;height:68px}
+  .b-m-sim strong{font-size:.86rem}
+  .b-m-sim .b-m-kinds{display:none}
+  .b-m-go{margin-top:6px;padding:8px 14px;font-size:.8rem}
+}
+/* while the picture is being made: one short line, nothing else to tap */
+.np-card:has(.b-ai-wait) .np-sim{display:none}
+.np-card .b-ai-wait{grid-auto-flow:column;justify-content:center;align-items:center;gap:10px;padding:10px 12px}
+.np-card .b-ai-wait i{width:24px;height:24px}
+.np-card .b-ai-wait p{font-size:.9rem;text-align:start}
