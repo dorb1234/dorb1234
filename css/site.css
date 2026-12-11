@@ -338,3 +338,10 @@ body{background:var(--bg)}
 .bf-plus{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:#f2c94c;color:#4a1630;font-size:1.4rem;line-height:1}
 .build-fab.away{transform:translateY(120%);opacity:0;pointer-events:none}
 @media (max-width:760px){.build-fab{height:52px;font-size:.95rem}}
+/* logo flower icon */
+.logo{display:inline-flex;align-items:center;gap:.3em}
+.logo-ic{width:1.5em;height:1.5em;flex:none;object-fit:contain;filter:drop-shadow(0 2px 3px rgba(92,28,58,.18))}
+.foot .logo-ic{filter:none}
+@media (max-width:420px){.logo-ic{width:1.3em;height:1.3em}}
+.nav-build{white-space:nowrap}
+@media (max-width:430px){.top-nav a[href="#bouquets"]{display:none}}

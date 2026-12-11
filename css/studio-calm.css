@@ -181,3 +181,6 @@ body.bpage{background:linear-gradient(160deg,#e5cdd0 0%,#ecd9d1 50%,#eee0da 100%
 .b-m-kinds{margin:2px 0 4px;font-size:.8rem;color:var(--ink-2)}
 .b-photo figcaption{max-width:34em;line-height:1.45}
 @media (max-width:860px){.b-stage.mini .bq3{top:58px;bottom:auto;transform-origin:0 0}}
+/* logo flower icon */
+.b-top .logo{display:inline-flex;align-items:center;gap:.3em}
+.b-top .logo-ic{width:1.5em;height:1.5em;flex:none;object-fit:contain;filter:drop-shadow(0 2px 3px rgba(92,28,58,.18))}
