@@ -126,16 +126,16 @@
     count('ai-message', 'עוזרת AI: הודעה');
     const typing = bubble('bot typing', '<i></i><i></i><i></i>');
     let raw = await ask();
-    if (!raw) { await new Promise(res => setTimeout(res, 1500)); raw = await ask(); } // one quiet retry
+    for (const wait of [1500, 4000]) { if (raw) break; await new Promise(res => setTimeout(res, wait)); raw = await ask(); } // quiet retries
     typing.remove();
-    if (!raw) { history.pop(); fallback('אני עמוסה כרגע ולא מצליחה לענות 🙈 אפשר לנסות שוב עוד רגע, או לשאול אותנו ישר בוואטסאפ.'); busy = false; return; }
+    if (!raw) { history.pop(); turns--; input.value = text; fallback('אני עמוסה כרגע ולא מצליחה לענות 🙈 אפשר לנסות שוב עוד רגע, או לשאול אותנו ישר בוואטסאפ.'); busy = false; return; }
     history.push({ role: 'model', parts: [{ text: raw }] });
     const { text: clean, tags } = parse(raw);
     const c = cards(tags);
     const b = bubble('bot', fmt(clean) + (c ? `<div class="ai-cards">${c}</div>` : ''));
     if (b.offsetHeight > log.clientHeight * .7) log.scrollTop = b.offsetTop - log.offsetTop - 8; // long answer: show its start
     if (c) { count('ai-recommend', 'עוזרת AI: המלצה'); setChips(['עוד אפשרות', 'משהו זול יותר', 'איך מזמינים?']); }
-    busy = false; input.focus();
+    busy = false; if (matchMedia('(hover: hover)').matches) input.focus();
   }
 
   function open() {

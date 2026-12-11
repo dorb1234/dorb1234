@@ -32,9 +32,9 @@ dialog.ai::backdrop{background:rgba(30,15,20,.45)}
 .ai-msg.bot>.ai-wa{margin-top:10px}
 .ai-chips{display:flex;flex-wrap:wrap;gap:7px;padding:0 14px 10px}
 .ai-chips[hidden]{display:none}
-.ai-chips button{border:1px solid #e1d4ca;background:#fff;border-radius:999px;padding:7px 13px;font:600 .92rem inherit;font-family:inherit;color:#5a2140;cursor:pointer}
+.ai-chips button{border:1px solid #e1d4ca;background:#fff;border-radius:999px;padding:7px 13px;font-family:inherit;font-weight:600;font-size:.92rem;color:#5a2140;cursor:pointer}
 .ai-form{display:flex;gap:8px;padding:10px 12px;border-top:1px solid #eee5dc;background:#fff}
-.ai-form input{flex:1;min-width:0;border:1px solid #e1d4ca;border-radius:999px;padding:11px 16px;font:16px inherit;font-family:inherit;background:#fffdf9;color:#24211f}
+.ai-form input{flex:1;min-width:0;border:1px solid #e1d4ca;border-radius:999px;padding:11px 16px;font-family:inherit;font-size:16px;line-height:1.3;background:#fffdf9;color:#24211f}
 .ai-form button{width:46px;height:46px;border-radius:50%;border:0;background:#9c4560;color:#fff;font-size:1.1rem;cursor:pointer;transform:scaleX(-1)}
 .ai-fine{margin:0;padding:0 14px 12px;font-size:.74rem;color:#8c847d;background:#fff;text-align:center;line-height:1.4}
 html.ai-on{overflow:hidden}
