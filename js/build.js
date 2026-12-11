@@ -136,12 +136,10 @@
   }
   function sendOrder() {
     const total = quote(counts); if (total < D.customMinimum) { go(0); return; }
-    const note = ($('#o-note')?.value || '').trim();
-    const lines = ['היי Bloomy, אשמח להזמין זר בבנייה עצמית:', '',
-      ...D.flowers.filter(f => counts[f.id]).map(f => `• ${f.name}: ${unitTxt(f, counts[f.id])}`),
-      `• עטיפה: ${wrapNames[wrap]}`, '', `מחיר הזר המשוער: ${total} ₪`,
-      ...(note ? ['', `הערות: ${note}`] : []), '', 'אשמח לתאם תאריך ומשלוח.'];
-    location.href = `https://wa.me/${D.whatsapp}?text=${encodeURIComponent(lines.join('\n'))}`;
+    const lines = [...D.flowers.filter(f => counts[f.id]).map(f => `• ${f.name}: ${unitTxt(f, counts[f.id])}`), `• עטיפה: ${wrapNames[wrap]}`];
+    const msg = `https://wa.me/${D.whatsapp}?text=${encodeURIComponent(['היי Bloomy, אשמח להזמין זר בבנייה עצמית:', '', ...lines, '', `מחיר הזר המשוער: ${total} ₪`].join('\n'))}`;
+    if (!window.BloomyOrder) { location.href = msg; return; }
+    window.BloomyOrder.open({ title: 'זר בבנייה עצמית', price: total, priceNote: 'מחיר משוער', lines });
   }
 
 

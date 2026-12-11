@@ -1,0 +1,50 @@
+/* Bloomy — order sheet (WhatsApp) */
+.osheet{--o-ink:#2a1720;--o-mut:#7d6d72;--o-line:#ead9d6;--o-bg:#fffaf8;--o-plum:#5c1c3a;--o-wa:#1f9d55;
+  border:0;padding:0;margin:auto;width:min(560px,100%);max-height:min(92vh,860px);border-radius:24px;background:var(--o-bg);color:var(--o-ink);
+  box-shadow:0 40px 90px -30px rgba(60,20,40,.55);font-family:Assistant,Rubik,system-ui,sans-serif;direction:rtl;overflow:auto;overscroll-behavior:contain}
+.osheet::backdrop{background:rgba(42,16,30,.5);backdrop-filter:blur(3px)}
+.osheet[open]{animation:os-in .32s cubic-bezier(.2,.9,.3,1)}
+@keyframes os-in{from{transform:translateY(24px);opacity:0}}
+@media (prefers-reduced-motion:reduce){.osheet[open]{animation:none}}
+.os-in{display:grid;gap:14px;padding:22px 22px calc(22px + env(safe-area-inset-bottom,0px))}
+.os-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.os-kicker{margin:0;font:600 .82rem Assistant,sans-serif;color:var(--o-wa);letter-spacing:.2px}
+.os-head h2{margin:2px 0 0;font:700 1.5rem/1.15 Rubik,sans-serif;color:var(--o-plum)}
+.os-price{margin:4px 0 0;font:700 1.05rem Rubik,sans-serif;color:var(--o-ink)}
+.os-price:empty{display:none}
+.os-x{flex:none;width:40px;height:40px;border-radius:50%;border:1px solid var(--o-line);background:#fff;color:var(--o-ink);font-size:1rem;cursor:pointer}
+.os-lines{margin:0;padding:10px 14px;list-style:none;background:#f6ebe8;border-radius:14px;font-size:.92rem;color:var(--o-ink);display:flex;flex-wrap:wrap;gap:4px 14px}
+.os-lines li::before{content:"✿ ";color:#c2577f}
+.os-seg{border:0;margin:0;padding:0;display:flex;gap:8px;flex-wrap:wrap}
+.os-seg legend{font:600 .92rem Assistant,sans-serif;margin-bottom:8px;padding:0}
+.os-seg label{flex:1 1 0;min-width:140px}
+.os-seg input{position:absolute;opacity:0;pointer-events:none}
+.os-seg span{display:block;text-align:center;padding:12px 10px;border-radius:14px;border:1.5px solid var(--o-line);background:#fff;font-weight:600;cursor:pointer;transition:.2s}
+.os-seg input:checked+span{border-color:var(--o-plum);background:var(--o-plum);color:#fff}
+.os-seg input:focus-visible+span{outline:3px solid #f2b8cd;outline-offset:2px}
+.os-ship,.os-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.os-ship .os-wide{grid-column:1/-1}
+.os-ship[hidden]{display:none}
+.os-f{display:grid;gap:6px;font:600 .92rem Assistant,sans-serif}
+.os-f small{font-weight:400;color:var(--o-mut)}
+.os-f input,.os-f select,.os-f textarea{width:100%;box-sizing:border-box;border:1.5px solid var(--o-line);border-radius:12px;background:#fff;padding:12px 14px;font:400 1rem Assistant,sans-serif;color:var(--o-ink);min-height:48px}
+.os-f textarea{resize:none;min-height:0}
+.os-f input:focus,.os-f select:focus,.os-f textarea:focus{outline:0;border-color:var(--o-plum);box-shadow:0 0 0 3px rgba(92,28,58,.12)}
+.os-err{margin:0;padding:10px 14px;border-radius:12px;background:#fde8e8;color:#a02222;font-weight:600}
+.os-err[hidden]{display:none}
+.os-send{display:flex;align-items:center;justify-content:center;gap:10px;border:0;border-radius:999px;background:var(--o-wa);color:#fff;font:700 1.12rem Rubik,sans-serif;padding:16px 22px;cursor:pointer;box-shadow:0 14px 30px -14px rgba(31,157,85,.7)}
+.os-send:hover{background:#18834a}
+.os-send .ico{width:24px;height:24px}
+.os-fine{margin:0;font-size:.82rem;color:var(--o-mut);text-align:center;line-height:1.5}
+@media (max-width:600px){
+  .osheet{margin:auto 0 0;width:100%;max-width:100%;max-height:94vh;border-radius:24px 24px 0 0}
+  .osheet[open]{animation-name:os-up}
+  @keyframes os-up{from{transform:translateY(100%)}}
+  .os-in{padding:18px 16px calc(18px + env(safe-area-inset-bottom,0px))}
+  .os-row{grid-template-columns:1fr 1fr}
+}
+/* order button on each bouquet */
+.item-order{margin-top:6px;display:flex;align-items:center;justify-content:center;gap:8px;width:100%;border:0;border-radius:999px;background:#1f9d55;color:#fff;font:700 1rem Rubik,Assistant,sans-serif;padding:11px 14px;cursor:pointer;transition:background .2s}
+.item-order:hover{background:#18834a}
+.item-order .ico{width:20px;height:20px}
+@media (max-width:600px){.item-order .iw{display:none}.item-order{font-size:1.05rem;padding:10px}}
