@@ -17,6 +17,7 @@
 <link rel="stylesheet" href="css/studio-calm.css?v=34">
 <link rel="stylesheet" href="css/motion.css?v=1">
 <link rel="stylesheet" href="css/order.css?v=2">
+<link rel="stylesheet" href="css/zoom.css?v=1">
 <script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("mo")</script>
 </head>
 <body class="bpage">
@@ -37,7 +38,7 @@
     </div>
     <p class="b-nophoto" id="b-nophoto" hidden>אין תמונה מדויקת לשילוב הזה, מוצג הזר שבחרתם. <u class="nl">לזר דומה עם תמונה</u></p>
     <figure class="b-photo" id="b-photo">
-      <div class="b-photo-box"><img id="b-photo-img" alt="דוגמה לזר בסגנון שבחרתם" width="720" height="960"></div>
+      <div class="b-photo-box"><img id="b-photo-img" alt="דוגמה לזר בסגנון שבחרתם" width="720" height="960"><button type="button" class="zoom-btn" data-zoom-for="#b-photo-img"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M10.5 7.5v6M7.5 10.5h6"/></svg>הגדלה</button></div>
       <figcaption id="b-photo-kinds">תמונה לדוגמה. הזר יורכב בדיוק מהפרחים ומהכמות שבחרתם.</figcaption>
     </figure>
     <div class="b-price">
@@ -139,6 +140,7 @@
 <script src="js/data.js?v=30"></script>
 <script src="js/bouquet2d.js?v=31"></script>
 <script src="js/order.js?v=4"></script>
+<script src="js/zoom.js?v=1"></script>
 <script src="js/build.js?v=34"></script>
 <script src="js/motion.js?v=1"></script>
 <script data-goatcounter="https://bloomyflowers.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>

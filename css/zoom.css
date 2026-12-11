@@ -1,0 +1,22 @@
+/* Bloomy — full-screen photo viewer */
+.zbox{border:0;padding:0;margin:0;width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;background:rgba(24,10,17,.94);color:#fff;overflow:hidden}
+.zbox::backdrop{background:rgba(24,10,17,.6)}
+.zbox[open]{display:flex;flex-direction:column;animation:z-in .25s ease}
+@keyframes z-in{from{opacity:0}}
+@media (prefers-reduced-motion:reduce){.zbox[open]{animation:none}}
+.z-scroll{flex:1;min-height:0;overflow:auto;display:grid;place-items:center;padding:56px 12px 8px;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.z-scroll img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;border-radius:14px;cursor:zoom-in;box-shadow:0 30px 70px -30px rgba(0,0,0,.8)}
+.zbox.big .z-scroll{display:block;padding:0}
+.zbox.big .z-scroll img{max-width:none;max-height:none;width:220%;border-radius:0;cursor:zoom-out}
+@media (min-width:900px){.zbox.big .z-scroll img{width:150%}}
+.z-cap{margin:0;padding:10px 20px 4px;text-align:center;font:500 .95rem/1.45 Assistant,Rubik,sans-serif;color:#f3e6ea;max-width:44em;align-self:center}
+.z-cap[hidden]{display:none}
+.zbox.big .z-cap{display:none}
+.zbox.big .z-hint{position:fixed;bottom:0;left:0;right:0;background:rgba(24,10,17,.8)}
+.z-hint{margin:0;padding:4px 16px calc(14px + env(safe-area-inset-bottom,0px));text-align:center;font:400 .8rem Assistant,sans-serif;color:#c9b3bb}
+.z-x{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));left:12px;width:46px;height:46px;border-radius:50%;border:0;background:rgba(255,255,255,.16);color:#fff;font-size:1.15rem;cursor:pointer;z-index:2;backdrop-filter:blur(6px)}
+.z-x:hover{background:rgba(255,255,255,.26)}
+/* zoom affordances */
+#b-photo-img,#b-sum-photo,.b-match img,.item img{cursor:zoom-in}
+.zoom-btn{position:absolute;bottom:10px;left:50%;translate:-50% 0;display:inline-flex;align-items:center;gap:6px;border:0;border-radius:999px;background:rgba(255,255,255,.92);color:#5c1c3a;font:700 .85rem Rubik,Assistant,sans-serif;padding:7px 14px;box-shadow:0 8px 20px -10px rgba(60,20,40,.6);cursor:pointer;z-index:2}
+.zoom-btn svg{width:16px;height:16px}
