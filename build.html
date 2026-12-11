@@ -18,6 +18,7 @@
 <link rel="stylesheet" href="css/motion.css?v=1">
 <link rel="stylesheet" href="css/order.css?v=3">
 <link rel="stylesheet" href="css/zoom.css?v=1">
+<link rel="stylesheet" href="css/real.css?v=1">
 <script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("mo")</script>
 </head>
 <body class="bpage">
@@ -51,8 +52,14 @@
               <defs>
                 <filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4" result="n"/><feColorMatrix in="n" type="saturate" values="0"/><feComponentTransfer><feFuncA type="table" tableValues="0 .22"/></feComponentTransfer><feComposite in2="SourceGraphic" operator="in"/><feBlend in="SourceGraphic" mode="multiply"/></filter>
                 <linearGradient id="wb1" x1="0" y1="0" x2="1" y2="0"><stop offset="0" style="stop-color:var(--p3)"/><stop offset=".5" style="stop-color:var(--p1)"/><stop offset="1" style="stop-color:var(--p3)"/></linearGradient>
+                <linearGradient id="wb2s" x1="0" y1="0" x2="1" y2="0"><stop offset="0" style="stop-color:var(--p3)"/><stop offset=".45" style="stop-color:var(--p2)"/><stop offset="1" style="stop-color:var(--p1)"/></linearGradient>
                 <linearGradient id="wb2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--t1)"/><stop offset="1" style="stop-color:var(--t2)"/></linearGradient>
               </defs>
+              <path class="paper sheet" d="M200 352 L60 120 Q70 70 112 40 Q150 86 176 150 Z" fill="url(#wb1)" filter="url(#grain)" opacity=".96"/>
+              <path class="paper sheet" d="M200 352 L340 120 Q330 70 288 40 Q250 86 224 150 Z" fill="url(#wb1)" filter="url(#grain)" opacity=".96"/>
+              <path class="paper sheet" d="M200 352 L128 96 Q160 40 200 22 Q240 40 272 96 Z" fill="url(#wb2s)" filter="url(#grain)"/>
+              <path class="edge" d="M60 120 Q70 70 112 40 M340 120 Q330 70 288 40 M128 96 Q160 40 200 22 Q240 40 272 96" stroke="#fff" stroke-opacity=".55" stroke-width="2" fill="none"/>
+              <path class="fold" d="M112 40 L196 350 M288 40 L204 350 M200 22 L200 350" style="stroke:var(--p3)" stroke-width="1" fill="none" opacity=".35"/>
               <path class="tissue" d="M16 172 C46 122 84 142 112 106 C150 70 176 96 200 80 C226 96 252 70 290 106 C318 142 356 122 384 172 L224 352 L176 352 Z" fill="url(#wb2)"/>
               <path class="paper" d="M44 158 Q200 104 356 158 L222 352 L178 352 Z" fill="url(#wb1)" filter="url(#grain)"/>
             </svg>
@@ -65,10 +72,10 @@
                 <linearGradient id="sheen" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
               </defs>
               <g id="bq-stems"></g>
-              <path class="paper" d="M22 212 Q105 262 214 274 L213 354 L183 352 Z" fill="url(#wfl)" filter="url(#grain)"/>
-              <path class="paper" d="M378 206 Q300 258 186 280 L217 352 L187 354 Z" fill="url(#wfr)" filter="url(#grain)"/>
+              <path class="paper" d="M18 196 Q60 214 100 238 Q160 262 216 266 L213 354 L183 352 Z" fill="url(#wfl)" filter="url(#grain)"/><path d="M60 222 Q120 270 190 340 M100 240 Q150 280 196 344" stroke="rgba(0,0,0,.08)" stroke-width="3" fill="none"/>
+              <path class="paper" d="M382 190 Q340 214 300 236 Q246 266 184 276 L217 352 L187 354 Z" fill="url(#wfr)" filter="url(#grain)"/><path d="M340 216 Q280 268 210 340 M300 236 Q252 280 206 344" stroke="rgba(0,0,0,.08)" stroke-width="3" fill="none"/>
               <path class="fold" d="M70 232 L192 350 M330 230 L208 350 M140 258 L198 350" style="stroke:var(--p3)" stroke-width="1.2" fill="none" opacity=".55"/>
-              <path class="edge" d="M22 212 Q105 262 214 274 M378 206 Q300 258 186 280" stroke="#fff" stroke-opacity=".5" stroke-width="2" fill="none"/>
+              <path class="edge" d="M18 196 Q60 214 100 238 Q160 262 216 266 M382 190 Q340 214 300 236 Q246 266 184 276" stroke="#fff" stroke-opacity=".5" stroke-width="2" fill="none"/>
               <path class="sheen" d="M90 238 L196 346 L206 346 L120 246Z M300 236 L204 346 L212 346 L318 232Z" fill="url(#sheen)"/>
               <g class="ribbon">
                 <path d="M174 340 Q200 347 226 340 L227 352 Q200 359 173 352Z" fill="url(#rib)"/>
@@ -142,7 +149,7 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script src="js/data.js?v=31"></script>
-<script src="js/bouquet2d.js?v=31"></script>
+<script src="js/bouquet2d.js?v=32"></script>
 <script src="js/order.js?v=6"></script>
 <script src="js/zoom.js?v=1"></script>
 <script src="js/build.js?v=35"></script>

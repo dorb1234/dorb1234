@@ -36,11 +36,11 @@
     const beta = .55, thMax = 1.18, golden = Math.PI * (3 - Math.sqrt(5)), phi0 = rand() * 6.28;
     const e2 = [0, Math.cos(beta), Math.sin(beta)], ax = [0, -Math.sin(beta), Math.cos(beta)];
     // flowers shrink as the bouquet grows so every bloom keeps its own place on the dome
-    const base = Math.max(38, Math.min(118, 2.05 * R / Math.sqrt(nb + fills.length * .35)));
+    const base = Math.max(44, Math.min(128, 2.35 * R / Math.sqrt(nb + fills.length * .35)));
     // a real bouquet is packed tight: the blooms only cover as much of the dome as they need,
     // and the wrap is sized to the bunch, so a small bouquet looks full instead of sparse
     // (a flower photo is ~75% flower, the rest is transparent margin)
-    const need = (blooms.length + fills.length * .45) * (base * .75) ** 2 * .82 / (8 * R * R);
+    const need = (blooms.length + fills.length * .3) * (base * .75) ** 2 * .62 / (8 * R * R);
     const th = Math.max(.3, Math.min(thMax, Math.acos(Math.max(-1, 1 - need))));
     const ws = total ? Math.max(.6, Math.min(1, (R * Math.sin(th) + base * .4) / 165)) : 1;
     const C = [200, 352 - 130 * ws + 16 * (1 - ws), -R * .5];
@@ -57,7 +57,7 @@
     });
     fills.forEach(b => {
       const p = pt(th * (.3 + rand() * .78), rand() * 6.28, R * 1.02);
-      p.z -= 16; items.push({ ...b, ...p, s: base * kindScale(b.f) * (.9 + rand() * .3), spin: rand() * 40 - 20, out: true });
+      p.z -= 26; items.push({ ...b, ...p, s: base * kindScale(b.f) * (.9 + rand() * .3), spin: rand() * 40 - 20, out: true });
     });
     leaves.forEach((b, i) => {
       const ph = Math.PI + (i + .5) / leaves.length * Math.PI + (rand() - .5) * .3;
@@ -81,8 +81,8 @@
       if (it.out) { spin = Math.atan2(it.y - C[1] + 30, it.x - C[0]) * 57.3 + 90; ry *= .4; rx *= .4; }
       const w = it.s * (it.leaf ? .5 : 1), h = it.s * (it.f.bud ? 1.25 : 1);
       el.style.cssText = `left:${(it.x / 4).toFixed(2)}%;top:${(it.y / 4.4).toFixed(2)}%;width:calc(${w.toFixed(1)} * var(--k));height:calc(${h.toFixed(1)} * var(--k));` +
-        `transform:translate(-50%,-50%) translateZ(calc(${it.z.toFixed(1)} * var(--k))) rotateY(${ry.toFixed(1)}deg) rotateX(${rx.toFixed(1)}deg) rotateZ(${spin.toFixed(0)}deg);` +
-        `--b:${(.72 + .3 * depth).toFixed(2)};--ff:${it.f.filter || 'saturate(1)'}`;
+        `transform:translate(-50%,-50%) translateZ(calc(${it.z.toFixed(1)} * var(--k))) rotateZ(${spin.toFixed(0)}deg) scale(${Math.cos(ry/57.3).toFixed(3)},${Math.cos(rx/57.3).toFixed(3)});` +
+        `--b:${(.62 + .42 * depth).toFixed(2)};--dof:${((1 - depth) * .9).toFixed(2)}px;--sh:${(.25 + .35 * (1 - depth)).toFixed(2)};--ff:${it.f.filter || 'saturate(1)'}`;
       if (fresh) { el.style.animationDelay = (lastAdded === '*' ? Math.random() * .5 : 0) + 's'; el.classList.add('grow'); }
     }
     for (const [k, el] of els) if (!seen.has(k)) { els.delete(k); el.classList.add('gone'); setTimeout(() => el.parentNode && el.parentNode.removeChild(el), 380); }

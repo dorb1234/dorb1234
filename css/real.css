@@ -1,0 +1,13 @@
+/* trial: photo-like bouquet rendering */
+.bq3 .h3 img{filter:var(--ff) brightness(var(--b,1)) contrast(1.05) saturate(.94) sepia(.05) blur(var(--dof,0px)) drop-shadow(0 5px 6px rgba(45,15,25,var(--sh,.3))) drop-shadow(0 1px 1.5px rgba(30,10,15,.35))}
+.bq3 .h3.gyp img{filter:brightness(calc(var(--b,1) + .08)) blur(var(--dof,0px)) drop-shadow(0 1px 1px rgba(40,20,30,.2));opacity:.95}
+.bq3 .h3.leaf svg{filter:brightness(calc(var(--b,1) - .08)) saturate(.85) blur(var(--dof,0px)) drop-shadow(0 4px 4px rgba(20,40,15,.35))}
+/* one light for the whole bouquet: soft key light from upper-right, gentle grade */
+.b-stage::before{content:"";position:absolute;inset:-4% -6%;pointer-events:none;z-index:5;border-radius:40%;
+  background:radial-gradient(ellipse 60% 45% at 62% 22%,rgba(255,248,236,.22),transparent 70%),radial-gradient(ellipse 70% 50% at 40% 70%,rgba(60,20,30,.10),transparent 75%);mix-blend-mode:soft-light}
+/* studio backdrop like the product photos */
+.b-stage{background:radial-gradient(ellipse 85% 70% at 50% 40%,#f1d3d0 0%,#dcaaa6 70%,#cf9c98 100%)!important}
+.b-stage::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:6;opacity:.18;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.bq-shadow{left:22%;right:22%;bottom:-3%;height:8%;background:radial-gradient(ellipse,rgba(70,25,35,.42),transparent 70%);filter:blur(7px)}
+.wrap-front{filter:drop-shadow(0 16px 18px rgba(70,30,30,.3)) drop-shadow(0 -2px 4px rgba(60,20,20,.15))}
