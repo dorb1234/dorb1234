@@ -167,7 +167,8 @@
   aiPost({ aiStatus: 1 }).then(d => { aiOn = !!d.on; aiSync(); }).catch(() => { aiOn = false; });
   function aiSync() {
     const box = $('#b-ai'); if (!box || !AI_API) return;
-    box.hidden = !aiOn || !stems(counts); if (box.hidden || aiBusy) return;
+    // a bouquet that already has a real example photo does not need an AI one
+    box.hidden = !aiOn || !stems(counts) || !!photoKey(); if (box.hidden || aiBusy) return;
     if (aiHas()) { box.innerHTML = aiDone(); return; }
     aiImg = null; aiFor = ''; box.innerHTML = aiIdle();
     // was this exact bouquet already photographed? (asked once per selection, after a short pause)
@@ -211,7 +212,7 @@
   function sendOrder() {
     const total = quote(counts); if (total < D.customMinimum) { go(0); return; }
     const lines = [...D.flowers.filter(f => counts[f.id]).map(f => `• ${f.name}: ${unitTxt(f, counts[f.id])}`), `• עטיפה: ${wrapNames[wrap]}`,
-      ...(aiHas() ? [`• תמונת AI של הזר: ${aiImg}`] : [])];
+      ...(aiHas() && !photoKey() ? [`• תמונת AI של הזר: ${aiImg}`] : [])];
     const msg = `https://wa.me/${D.whatsapp}?text=${encodeURIComponent(['היי Bloomy, אשמח להזמין זר בבנייה עצמית:', '', ...lines, '', `מחיר הזר המשוער: ${total} ₪`, '', '🖼️ ההדמיה שלי: ' + location.origin + location.pathname + '#d=' + design()].join('\n'))}`;
     if (!window.BloomyOrder) { location.href = msg; return; }
     window.BloomyOrder.open({ title: 'זר בבנייה עצמית', price: total, priceNote: 'מחיר משוער', lines, link: location.origin + location.pathname + '#d=' + design(), track: 'builder' });
@@ -359,7 +360,7 @@
 
   let view = 'photo';
   function photo() {
-    const ai = aiHas(), key = photoKey(), has = stems(counts) > 0, can = has && (ai || !!key);
+    const key = photoKey(), ai = aiHas() && !key, has = stems(counts) > 0, can = has && (ai || !!key);
     const show = view === 'photo' && can;
     if (ai || key) {
       const src = ai ? aiImg : `assets/bouquets/${key}.webp`, img = $('#b-photo-img');
