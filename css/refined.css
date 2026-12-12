@@ -1,0 +1,76 @@
+/* ---------- builder: a calm, grown-up florist look ----------
+   neutral paper tones, thin lines, one dark accent, no bubbles or cartoon icons */
+.bpage{
+  --rf-bg:#f4efeb; --rf-paper:#fffdfb; --rf-line:#e4dbd4; --rf-line-2:#d6cbc2;
+  --rf-ink:#2b2125; --rf-ink-2:#5e5357; --rf-muted:#8d8380; --rf-acc:#4a1f33;
+  background:var(--rf-bg)!important;
+}
+.bpage .b-top{background:var(--rf-bg)!important;border-bottom:1px solid var(--rf-line)}
+
+/* the picture area: plain warm paper instead of a pink glow */
+.bpage .b-stage{background:linear-gradient(180deg,#f8f4f0,#efe8e2)!important;border:1px solid var(--rf-line)!important;border-radius:14px!important;box-shadow:none!important}
+.bpage .b-price strong{color:var(--rf-ink)}
+.bpage .b-price small,.bpage .b-price span{color:var(--rf-muted)}
+.bpage #b-photo-kinds{color:var(--rf-muted)}
+.bpage .b-photo img{border-radius:8px;box-shadow:0 10px 26px -18px rgba(40,25,30,.45)}
+
+/* view switch and tool buttons: a thin segmented control */
+.bpage .b-view{border-radius:8px;padding:3px;gap:2px;background:var(--rf-paper);border:1px solid var(--rf-line);box-shadow:none}
+.bpage .b-view button{border-radius:6px;font-weight:500;color:var(--rf-ink-2)}
+.bpage .b-view button.on{background:var(--rf-acc);color:#fff}
+.bpage .b-tool{border-radius:6px!important;background:var(--rf-paper)!important;border:1px solid var(--rf-line)!important;font-weight:500!important;color:var(--rf-ink-2)!important}
+.bpage .zoom-btn{border-radius:6px}
+
+/* panels */
+.bpage .b-panel,.bpage .b-foot,.bpage .b-qp{background:var(--rf-paper)!important}
+.bpage .b-panel{border:1px solid var(--rf-line);border-radius:14px}
+
+/* ---------- quick version ---------- */
+.bpage .qp-h{font-size:.95rem;font-weight:600;color:var(--rf-ink);letter-spacing:.01em}
+.bpage .qp-h span{display:none}
+.bpage .qp-opts button{border-radius:8px;border:1px solid var(--rf-line);background:var(--rf-paper);color:var(--rf-ink);font-weight:500;box-shadow:none}
+.bpage .qp-opts button[aria-checked="true"]{border-color:var(--rf-acc);background:var(--rf-paper);box-shadow:inset 0 0 0 1px var(--rf-acc);font-weight:600}
+.bpage .qp-3 small{color:var(--rf-muted)}
+.bpage .qp-pr{color:var(--rf-ink);font-weight:600}
+/* colors: small real flower heads */
+.bpage .qp-fl{display:inline-flex;flex:none}
+.bpage .qp-fl img{width:26px;height:26px;object-fit:contain;margin-inline-start:-9px}
+.bpage .qp-fl img:first-child{margin-inline-start:0}
+/* wraps: flat paper swatches */
+.bpage .wk{border-radius:3px!important;box-shadow:inset 0 0 0 1px rgba(40,25,30,.14)!important;background-image:none!important}
+.bpage .wk.kraft{background:linear-gradient(135deg,#d8bf9f,#c3a27c)!important}
+.bpage .wk.blush{background:linear-gradient(135deg,#f3dcdf,#e5bfc5)!important}
+.bpage .wk.white{background:linear-gradient(135deg,#ffffff,#ece7e1)!important}
+.bpage .wk.clear{background:linear-gradient(135deg,rgba(225,236,242,.9),rgba(255,255,255,.95))!important;box-shadow:inset 0 0 0 1px rgba(110,140,160,.35)!important}
+.bpage .qp-4 .wk{width:20px!important;height:20px!important}
+.bpage .b-wraps .wk{width:40px;height:40px}
+.bpage .b-sum-pic .wk{width:24px;height:24px}
+.bpage .qp-switch{color:var(--rf-muted)}
+.bpage .qp-switch u{color:var(--rf-acc)}
+.bpage .qp-send-bar{background:var(--rf-paper);box-shadow:0 -12px 14px -6px var(--rf-paper)}
+
+/* the main button: deep, not hot pink */
+.bpage .btn-solid,.bpage .qp-send{background:var(--rf-acc)!important;border-radius:10px!important;box-shadow:none!important;font-weight:600}
+.bpage .btn-ghost{border-radius:10px!important}
+
+/* ---------- full builder ---------- */
+.bpage .b-steps button{font-weight:500;color:var(--rf-muted)}
+.bpage .b-steps button.on{color:var(--rf-ink);font-weight:600}
+.bpage .b-steps button span{display:inline!important;background:none!important;color:inherit!important;width:auto;height:auto;font-size:inherit;font-weight:inherit}
+.bpage .b-steps button span{opacity:.6}
+.bpage .b-steps button.on::after{background:var(--rf-acc)!important;height:2px}
+.bpage .chip{border-radius:6px!important;border:1px solid var(--rf-line)!important;background:var(--rf-paper)!important;color:var(--rf-ink-2)!important;font-weight:500}
+.bpage .chip.on{background:var(--rf-acc)!important;border-color:var(--rf-acc)!important;color:#fff!important}
+.bpage .b-flower{border-radius:10px!important;border:1px solid var(--rf-line)!important;background:var(--rf-paper)!important}
+.bpage .b-step button{border-radius:6px!important;background:var(--rf-paper)!important;border:1px solid var(--rf-line-2)!important;color:var(--rf-ink)}
+.bpage .b-step button:hover{background:var(--rf-acc)!important;border-color:var(--rf-acc)!important;color:#fff}
+.bpage .b-wraps span{border-radius:10px!important;background:var(--rf-paper)!important;border:1px solid var(--rf-line)!important}
+.bpage .b-wraps input:checked+span{border-color:var(--rf-acc)!important;box-shadow:inset 0 0 0 1px var(--rf-acc)!important}
+.bpage .b-match{background:var(--rf-bg)!important;border:1px solid var(--rf-line)!important;border-radius:10px!important}
+.bpage .b-m-go{background:var(--rf-acc)!important;border-radius:8px!important}
+.bpage .b-note.ok{color:var(--rf-ink-2)!important}
+.bpage .qp-back{color:var(--rf-acc)!important}
+.bpage .b-coach{border-radius:12px!important}
+.bpage .b-coach-go{background:var(--rf-acc)!important;border-radius:10px!important;box-shadow:none!important;animation:none!important}
+.bpage .b-ai-go{border-radius:8px!important;background:var(--rf-paper)!important;border:1px solid var(--rf-line-2)!important;color:var(--rf-ink)!important;box-shadow:none!important;font-weight:600}
+.bpage .np-card,.bpage .toast{border-radius:10px}
