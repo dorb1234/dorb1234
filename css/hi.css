@@ -17,3 +17,17 @@
 .bc-vid .bc-tag{position:absolute;bottom:12px;right:12px;background:rgba(255,253,251,.88);color:#4a1f33;font-size:12px;font-weight:700;padding:3px 8px;border-radius:4px}
 .bc-visual.has-vid .bc-f{display:none}
 .mo .bc-vid .bc-photo{animation:none}
+/* hearts */
+.like-btn{position:absolute;z-index:4;top:18px;left:18px;width:40px;height:40px;display:grid;place-items:center;padding:0;border:0;border-radius:50%;background:rgba(255,253,251,.92);box-shadow:0 4px 12px -4px rgba(43,33,37,.35);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.like-btn svg{width:21px;height:21px;fill:none;stroke:#4a1f33;stroke-width:1.9;transition:fill .2s,stroke .2s}
+.like-btn.on svg{fill:#c2224e;stroke:#c2224e}
+.like-btn.pop{animation:like-pop .45s cubic-bezier(.3,1.7,.5,1)}
+@keyframes like-pop{0%{transform:scale(1)}40%{transform:scale(1.28)}100%{transform:scale(1)}}
+.item{position:relative}
+@media (max-width:860px){.item .like-btn{top:12px;left:12px;width:34px;height:34px}.item .like-btn svg{width:18px;height:18px}}
+.bc-box{position:relative}
+.like-bc{top:14px;left:14px}
+.like-stage{top:12px;left:12px}
+.like-toast{position:fixed;z-index:70;left:50%;top:calc(76px + env(safe-area-inset-top));translate:-50% -10px;opacity:0;pointer-events:none;background:#2b2125;color:#fff;font-weight:700;font-size:15px;padding:9px 18px;border-radius:999px;transition:opacity .2s,translate .2s}
+.like-toast.on{opacity:1;translate:-50% 0}
+@media (prefers-reduced-motion:reduce){.like-btn.pop{animation:none}}

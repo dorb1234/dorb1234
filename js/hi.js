@@ -8,6 +8,34 @@
     get(k) { try { return sessionStorage.getItem(k); } catch (e) { return null; } },
     set(k, v) { try { sessionStorage.setItem(k, v); } catch (e) {} }
   };
+  const count0 = (path, title) => { try { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path, title, event: true }); } catch (e) {} };
+
+  /* heart buttons (every bouquet, the build banner, the builder): remembered per visitor, counted once */
+  let likes = {};
+  try { likes = JSON.parse(ls.get('likes') || '{}') || {}; } catch (e) {}
+  const paint = b => { const on = !!likes[b.dataset.like]; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); };
+  document.querySelectorAll('.like-btn').forEach(paint);
+  let toastT;
+  const toast = msg => {
+    let t = document.querySelector('.like-toast');
+    if (!t) { t = document.createElement('div'); t.className = 'like-toast'; t.setAttribute('role', 'status'); document.body.appendChild(t); }
+    t.textContent = msg; t.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('on'), 1800);
+  };
+  document.addEventListener('click', e => {
+    const b = e.target.closest('.like-btn'); if (!b) return;
+    e.preventDefault(); e.stopPropagation();
+    const id = b.dataset.like, was = !!likes[id];
+    if (was) delete likes[id]; else likes[id] = 1;
+    ls.set('likes', JSON.stringify(likes));
+    paint(b);
+    if (!was) {
+      b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop');
+      toast('תודה! ❤');
+      const k = 'liked-' + id;
+      if (!ls.get(k)) { ls.set(k, '1'); count0('like-' + id, 'אהבתי: ' + (b.dataset.likeTitle || id)); }
+    }
+  }, true);
+
   const q = new URLSearchParams(location.search);
   const force = q.get('hi') === '1';
   const src = (q.get('utm_source') || '') + ' ' + (q.get('fbclid') ? 'facebook' : '') + ' ' + (document.referrer || '');
