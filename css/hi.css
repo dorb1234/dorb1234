@@ -1,0 +1,19 @@
+.hi-card{position:fixed;z-index:60;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));width:min(360px,calc(100% - 32px));translate:-50% 140%;opacity:0;transition:translate .35s cubic-bezier(.2,.9,.3,1),opacity .3s;background:#fffdfb;border:1px solid #e4dbd4;border-radius:12px;box-shadow:0 18px 40px -16px rgba(43,33,37,.45);padding:14px 16px 14px 40px;direction:rtl;text-align:right;font-family:inherit;color:#2b2125}
+.hi-card.on{translate:-50% 0;opacity:1}
+.hi-x{position:absolute;top:6px;left:6px;width:30px;height:30px;border:0;background:none;font-size:22px;line-height:1;color:#8a7d80;cursor:pointer;border-radius:6px}
+.hi-q{margin:0 0 10px;font-weight:700;font-size:16px}
+.hi-sub{margin:-4px 0 10px;font-size:14px;color:#5d5155}
+.hi-row{display:flex;gap:8px;flex-wrap:wrap}
+.hi-like,.hi-wa,.hi-later{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:42px;padding:0 18px;border-radius:8px;font:inherit;font-weight:700;font-size:15px;cursor:pointer;text-decoration:none}
+.hi-like{border:1px solid #4a1f33;background:#fff;color:#4a1f33}
+.hi-like svg{width:19px;height:19px;fill:none;stroke:#b3264f;stroke-width:2}
+.hi-like:hover svg,.hi-like:active svg{fill:#b3264f}
+.hi-wa{background:#1f9d57;color:#fff;border:0}
+.hi-later{background:none;border:1px solid #e4dbd4;color:#5d5155}
+@media (prefers-reduced-motion:reduce){.hi-card{transition:none}}
+/* comes-alive clip in the build banner */
+.bc-vid{position:relative;display:block;width:min(260px,70%);transform:rotate(-3deg)}
+.bc-vid .bc-photo{width:100%;transform:none;display:block}
+.bc-vid .bc-tag{position:absolute;bottom:12px;right:12px;background:rgba(255,253,251,.88);color:#4a1f33;font-size:12px;font-weight:700;padding:3px 8px;border-radius:4px}
+.bc-visual.has-vid .bc-f{display:none}
+.mo .bc-vid .bc-photo{animation:none}

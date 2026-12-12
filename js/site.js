@@ -32,6 +32,12 @@
       if ('IntersectionObserver' in window) new IntersectionObserver(es => es.forEach(e => { for (const v of [hv, hb]) if (v) e.isIntersecting ? v.play().catch(() => {}) : v.pause(); })).observe(hv);
     }
   }
+  /* build banner: the sketch-to-real clip plays only while on screen; reduced motion keeps the finished frame */
+  const bv = document.getElementById('bc-video');
+  if (bv) {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) bv.poster = 'assets/video/comes-alive-poster.webp';
+    else if ('IntersectionObserver' in window) new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { bv.preload = 'auto'; bv.play().catch(() => {}); } else bv.pause(); }), { threshold: .3 }).observe(bv);
+  }
   /* floating "build" button: hide while the hero (which already offers it) is on screen */
   /* the WhatsApp bubble also waits until the hero (which has its own WhatsApp card) scrolls away */
   const fab = document.querySelector('.build-fab'), wa = document.querySelector('.wa-fab'), hero = document.getElementById('opener');
