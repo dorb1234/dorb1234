@@ -157,7 +157,7 @@
   const aiHas = () => !!aiImg && aiFor === dkey();
   const track = (path, title) => { try { window.goatcounter && window.goatcounter.count({ path, title, event: true }); } catch (e) {} };
   const sel = () => ({ counts: Object.fromEntries(Object.entries(counts).filter(([, n]) => n > 0)), wrap });
-  const aiIdle = (msg = '') => `<button type="button" class="b-ai-go" id="b-ai-go"><span aria-hidden="true">✨</span> <span class="ai-long">ליצור תמונה מציאותית של הזר</span><span class="ai-short">תמונה מציאותית</span></button>
+  const aiIdle = (msg = '') => `<button type="button" class="b-ai-go" id="b-ai-go"><img class="ic" src="assets/icons/i-brush.webp" alt="" width="80" height="80" loading="lazy"><span class="ai-long">ליצור תמונה מציאותית של הזר</span><span class="ai-short">תמונה מציאותית</span></button>
       <small>${msg || 'תמונת AI לפי הפרחים שבחרתם, מוכנה תוך כחצי דקה.'}</small>`;
   const aiDone = () => `<p class="b-ai-ok">✓ ${aiShared ? 'כבר יצרו תמונה לזר הזה, והיא מוצגת למעלה.' : 'התמונה מוכנה ומוצגת למעלה.'}</p>
       <small>המחשה שנוצרה ב־AI. מספר הפרחים והסידור יכולים להיות שונים מעט.</small>`;
@@ -378,7 +378,7 @@
     $('#b-sum-photo').hidden = !(ai || key);
     if (ai) {
       $('#b-sum-count').textContent = 'המחשה שנוצרה ב־AI לפי הפרחים שבחרתם. מספר הפרחים והסידור יכולים להיות שונים מעט, והזר שלכם יורכב מהפרחים ומהכמות שבחרתם.';
-      $('#b-photo-kinds').textContent = '✨ המחשה שנוצרה ב־AI לפי הפרחים שבחרתם. מספר הפרחים והסידור יכולים להיות שונים מעט.';
+      $('#b-photo-kinds').textContent = 'המחשה שנוצרה ב־AI לפי הפרחים שבחרתם. מספר הפרחים והסידור יכולים להיות שונים מעט.';
     } else if (key) {
       $('#b-sum-count').textContent = `בתמונה לדוגמה: ${kindsOf(key)}, עם ${fillOf(key)}. התמונה להמחשה בלבד, והזר שלכם יורכב מהפרחים ומהכמות שבחרתם.`;
       $('#b-photo-kinds').textContent = `בתמונה: ${kindsOf(key)}, עם ${fillOf(key)}. התמונה להמחשה בלבד, ומספר הפרחים בה לא בהכרח זהה לזר שלכם.`;
@@ -454,6 +454,7 @@
 
   /* ---------- quick mode: colors, size, wrap, and that's it ---------- */
   const QSTYLE = { pink: 'ורוד', love: 'אדום', white: 'לבן', sun: 'צהוב', sunset: 'צבעוני' };
+  const QICON = { pink: 'c-pink', love: 'c-red', white: 'c-white', sun: 'c-yellow', sunset: 'c-mix' };
   const QSIZE = { s: ['קטן', .6], m: ['בינוני', 1], l: ['גדול', 1.6] };
   let qStyle = load('bloomy-q-style', 'pink'), qSize = load('bloomy-q-size', 'm'), mode = 'quick';
   if (!QSTYLE[qStyle] || !D.presets[qStyle]) qStyle = 'pink';
@@ -466,9 +467,9 @@
   }
   const dots = style => Object.keys(D.presets[style].counts).filter(id => !FILL.includes(id)).slice(0, 4).map(id => `<i style="background:${byId[id].color}"></i>`).join('');
   function qRender() {
-    $('#qp-style').innerHTML = Object.keys(QSTYLE).filter(k => D.presets[k]).map(k => `<button type="button" role="radio" aria-checked="${k === qStyle}" data-qs="${k}"><span class="qp-dots">${dots(k)}</span>${QSTYLE[k]}</button>`).join('');
+    $('#qp-style').innerHTML = Object.keys(QSTYLE).filter(k => D.presets[k]).map(k => `<button type="button" role="radio" aria-checked="${k === qStyle}" data-qs="${k}"><img class="qp-ic" src="assets/icons/${QICON[k]}.webp" alt="" width="80" height="80">${QSTYLE[k]}</button>`).join('');
     $('#qp-size').innerHTML = Object.entries(QSIZE).map(([k, [name]]) => { const c = qCounts(qStyle, k);
-      return `<button type="button" role="radio" aria-checked="${k === qSize}" data-qz="${k}"><b>${name}</b><em class="qp-pr">${money(quote(c))}</em><small>${stems(c)} גבעולים</small></button>`; }).join('');
+      return `<button type="button" role="radio" aria-checked="${k === qSize}" data-qz="${k}"><img class="qp-ic" src="assets/icons/s-${k}.webp" alt="" width="80" height="80"><b>${name}</b><em class="qp-pr">${money(quote(c))}</em><small>${stems(c)} גבעולים</small></button>`; }).join('');
     $('#qp-wrap').innerHTML = Object.entries(wrapNames).map(([k, name]) => `<button type="button" role="radio" aria-checked="${k === wrap}" data-qw="${k}"><i class="wk ${k}"></i>${name}</button>`).join('');
     $('#qp-price').textContent = money(quote(counts));
   }

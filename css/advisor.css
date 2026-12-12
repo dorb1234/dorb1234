@@ -40,3 +40,9 @@ dialog.ai::backdrop{background:rgba(30,15,20,.45)}
 html.ai-on{overflow:hidden}
 @media (prefers-reduced-motion:reduce){.ai-msg.typing i{animation:none}}
 .hero-ai[hidden],.ai-entry[hidden]{display:none!important}
+
+/* painted icons instead of emoji */
+.hero-ai .ic,.ai-entry .ic{width:28px;height:28px;margin:-4px 0;flex:none}
+.ai-av img{width:30px;height:30px}
+.ai-card .ai-bi img{width:58px;height:58px}
+.info-ic{display:block;width:56px;height:56px;margin:0 0 6px}

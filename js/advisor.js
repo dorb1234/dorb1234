@@ -54,7 +54,7 @@
   dlg.className = 'ai';
   dlg.setAttribute('aria-label', 'התייעצות עם העוזרת');
   dlg.innerHTML = `<div class="ai-box">
-    <header class="ai-top"><span class="ai-av" aria-hidden="true">✨</span><div><b>העוזרת של Bloomy</b><small>עוזרת AI · עוזרת לבחור זר</small></div>
+    <header class="ai-top"><span class="ai-av" aria-hidden="true"><img src="assets/icons/i-gerbera.webp" alt="" width="80" height="80"></span><div><b>העוזרת של Bloomy</b><small>עוזרת AI · עוזרת לבחור זר</small></div>
       <button type="button" class="ai-x" aria-label="סגירה">✕</button></header>
     <div class="ai-log" id="ai-log" aria-live="polite"></div>
     <div class="ai-chips" id="ai-chips"></div>
@@ -85,7 +85,7 @@
     }
     for (const k of tags.build) {
       const pr = D.presets[k]; if (!pr) continue;
-      out.push(`<div class="ai-card build"><span class="ai-bi" aria-hidden="true">🌸</span>
+      out.push(`<div class="ai-card build"><span class="ai-bi" aria-hidden="true"><img src="assets/icons/s-m.webp" alt="" width="80" height="80"></span>
         <div><b>בונים לבד: ${esc(pr.label)}</b><span>בערך ${quote(pr.counts)} ₪ · אפשר לשנות כל פרח</span>
         <a class="ai-go" href="${presetLink(k)}" data-ai-build="${k}">לבנות את הזר ←</a></div></div>`);
     }

@@ -120,3 +120,20 @@ body.quickmode .b-view,body.quickmode .b-stage.mini .bq3{display:none!important}
 /* the sticky send button sits on a solid strip, so nothing shows through its round corners */
 .qp-send-bar{position:sticky;bottom:0;z-index:3;margin:0 -14px;padding:10px 14px 12px;background:var(--surface,#f6ece8);box-shadow:0 -12px 14px -6px var(--surface,#f6ece8)}
 .qp-send{position:static!important;box-shadow:none!important;margin:0!important}
+
+/* ---------- painted icons (OpenArt) instead of dots and emoji ---------- */
+.qp-ic{width:34px;height:34px;flex:none;object-fit:contain}
+.qp-style button{gap:8px;padding:6px 10px}
+.qp-3 .qp-ic{width:40px;height:40px;margin-bottom:2px}
+.wk.kraft,.wk.blush,.wk.white,.wk.clear{border-radius:0!important;box-shadow:none!important;background-color:transparent!important;background-position:center!important;background-size:contain!important;background-repeat:no-repeat!important}
+.wk.kraft{background-image:url(../assets/icons/w-kraft.webp)!important}
+.wk.blush{background-image:url(../assets/icons/w-blush.webp)!important}
+.wk.white{background-image:url(../assets/icons/w-white.webp)!important}
+.wk.clear{background-image:url(../assets/icons/w-clear.webp)!important}
+.qp-4 .wk{width:30px!important;height:30px!important}
+.b-sum-pic .wk{width:30px;height:30px}
+.b-ai-go .ic{width:26px;height:26px;margin:-4px 0;flex:none}
+.b-coach-go{display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.b-coach-go .ic{width:28px;height:28px;margin:-6px 0;background:#fff;border-radius:50%;padding:2px}
+.qp-back{display:inline-flex;align-items:center;gap:4px}
+.qp-back .ic{width:20px;height:20px}
