@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700&family=Heebo:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=2">
+<link rel="stylesheet" href="css/style.css?v=3">
 </head>
 <body>
 
@@ -22,16 +22,26 @@
     <radialGradient id="g-rose2" cx="45%" cy="40%" r="65%"><stop offset="0" stop-color="#fff1e8"/><stop offset=".6" stop-color="#f2d3c4"/><stop offset="1" stop-color="#d7a995"/></radialGradient>
     <radialGradient id="g-rose3" cx="45%" cy="40%" r="65%"><stop offset="0" stop-color="#d2577a"/><stop offset=".6" stop-color="#9c2a4c"/><stop offset="1" stop-color="#6c1631"/></radialGradient>
     <linearGradient id="g-wrap" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fffaf4"/><stop offset="1" stop-color="#eedfd2"/></linearGradient>
+    <radialGradient id="g-shine" cx="35%" cy="28%" r="70%"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".45" stop-color="#fff" stop-opacity=".08"/><stop offset="1" stop-color="#000" stop-opacity=".18"/></radialGradient>
     <symbol id="rose" viewBox="-50 -50 100 100">
-      <circle r="46" style="fill:var(--fill,url(#g-rose))"/>
-      <g fill="none" stroke="rgba(255,255,255,.55)" stroke-width="3.2" stroke-linecap="round">
-        <path d="M-30 14 C-40 -14 -14 -38 12 -32 C36 -26 40 4 22 20"/>
-        <path d="M-18 10 C-24 -10 -4 -24 12 -18 C26 -12 24 6 10 12"/>
-        <path d="M-6 6 C-10 -4 2 -12 8 -6 C14 0 8 8 0 6"/>
+      <g fill="currentColor" stroke="rgba(70,10,30,.22)" stroke-width="1.1">
+        <path d="M0 0C-30-6-34-44 0-47 34-44 30-6 0 0Z"/>
+        <path d="M0 0C-30-6-34-44 0-47 34-44 30-6 0 0Z" transform="rotate(72)"/>
+        <path d="M0 0C-30-6-34-44 0-47 34-44 30-6 0 0Z" transform="rotate(144)"/>
+        <path d="M0 0C-30-6-34-44 0-47 34-44 30-6 0 0Z" transform="rotate(216)"/>
+        <path d="M0 0C-30-6-34-44 0-47 34-44 30-6 0 0Z" transform="rotate(288)"/>
       </g>
-      <g fill="none" stroke="rgba(80,10,30,.22)" stroke-width="2.4" stroke-linecap="round">
-        <path d="M-36 22 C-26 38 10 42 30 28"/><path d="M-22 18 C-12 28 10 28 22 20"/>
+      <g fill="currentColor" stroke="rgba(70,10,30,.26)" stroke-width="1.1">
+        <path d="M0 0C-21-4-24-31 0-33 24-31 21-4 0 0Z" transform="rotate(36)"/>
+        <path d="M0 0C-21-4-24-31 0-33 24-31 21-4 0 0Z" transform="rotate(126)"/>
+        <path d="M0 0C-21-4-24-31 0-33 24-31 21-4 0 0Z" transform="rotate(216)"/>
+        <path d="M0 0C-21-4-24-31 0-33 24-31 21-4 0 0Z" transform="rotate(306)"/>
       </g>
+      <circle r="15" fill="currentColor" stroke="rgba(70,10,30,.3)" stroke-width="1.1"/>
+      <path d="M-9 4C-12-6-2-13 6-9 12-5 10 4 3 6-2 7-5 2-2-1" fill="none" stroke="rgba(70,10,30,.35)" stroke-width="1.8" stroke-linecap="round"/>
+      <path d="M-7-2C-6-8 2-10 6-6" fill="none" stroke="rgba(255,255,255,.7)" stroke-width="1.6" stroke-linecap="round"/>
+      <circle r="47" fill="url(#g-shine)" style="mix-blend-mode:soft-light"/>
+      <circle r="47" fill="url(#g-shine)" opacity=".45"/>
     </symbol>
     <symbol id="leaf" viewBox="0 0 60 30"><path d="M2 15 C18 -2 44 -2 58 15 C44 32 18 32 2 15Z" fill="#8fa883"/><path d="M4 15 H54" stroke="#6f8a65" stroke-width="1.6"/></symbol>
     <symbol id="bow" viewBox="0 0 120 70">
@@ -46,6 +56,12 @@
   <symbol id="i-wa" viewBox="0 0 32 32"><path fill="currentColor" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3Zm0 23.6a10.6 10.6 0 0 1-5.4-1.5l-.4-.2-3.9 1 1-3.8-.2-.4A10.6 10.6 0 1 1 16 26.6Zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.7a.6.6 0 0 0 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.7 3.7 0 0 0-1.1 2.7 6.4 6.4 0 0 0 1.3 3.4 14.7 14.7 0 0 0 5.7 5c2.1.9 2.9 1 4 .8a3.4 3.4 0 0 0 2.2-1.6 2.8 2.8 0 0 0 .2-1.6c-.1-.2-.3-.3-.6-.4Z"/></symbol>
   <symbol id="i-msg" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" d="M4 5h16v11H9l-5 4V5Z"/></symbol>
   <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" d="M8 5.5v13l10.5-6.5Z"/></symbol>
+  <symbol id="ic-hand" viewBox="0 0 48 48"><path d="M24 40S8 30.5 8 19.5A8 8 0 0 1 24 15a8 8 0 0 1 16 4.5C40 30.5 24 40 24 40Z" fill="#f7d3dd"/><path d="M24 36S11 28 11 19.8A5.6 5.6 0 0 1 24 17a5.6 5.6 0 0 1 13 2.8C37 28 24 36 24 36Z" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="3.2 2.6" stroke-linecap="round"/><path d="M35 7l6 6M33 13l2-6" stroke="#b8915a" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="ic-forever" viewBox="0 0 48 48"><path d="M24 24c-4-5-7-8-11-8a8 8 0 0 0 0 16c4 0 7-3 11-8s7-8 11-8a8 8 0 0 1 0 16c-4 0-7-3-11-8Z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="35" cy="24" r="4.5" fill="#e98aa5"/><circle cx="13" cy="24" r="4.5" fill="#f2c4b2"/></symbol>
+  <symbol id="ic-palette" viewBox="0 0 48 48"><path d="M24 7C13.5 7 6 14.6 6 23.5 6 33 13.5 41 22 41c2.6 0 3.6-1.6 3.6-3.3 0-2.6-2.2-3.4-2.2-5.7 0-2 1.6-3.4 3.8-3.4H32c5.6 0 10-3.8 10-9.4C42 12.6 34 7 24 7Z" fill="#fbeee8" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><circle cx="15" cy="22" r="3.4" fill="#c9577a"/><circle cx="20" cy="14.5" r="3.4" fill="#7d1f3a"/><circle cx="29" cy="13.5" r="3.4" fill="#f2c4b2"/><circle cx="35" cy="19.5" r="3.4" fill="#b8915a"/></symbol>
+  <symbol id="ic-nowater" viewBox="0 0 48 48"><path d="M24 7s-11 12.5-11 20a11 11 0 0 0 22 0C35 19.5 24 7 24 7Z" fill="#e6f0f6" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M10 38 38 10" stroke="#c9577a" stroke-width="3" stroke-linecap="round"/></symbol>
+  <symbol id="ic-chat" viewBox="0 0 48 48"><path d="M8 11h32v21H20l-8 7v-7H8Z" fill="#fbeee8" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M24 27s-6-3.6-6-7.6a3 3 0 0 1 6-1 3 3 0 0 1 6 1c0 4-6 7.6-6 7.6Z" fill="#c9577a"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M14 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 </svg>
 
 <div class="demo-bar" role="note">גרסת דמו: התמונות והטקסטים עדיין לאישור של לירז</div>
@@ -76,28 +92,27 @@
           <a class="btn btn-wine" href="#bouquets">לראות את הזרים</a>
           <a class="btn btn-ghost" href="#contact">להזמנה בהודעה</a>
         </div>
+        <a class="proof" data-net="tt" target="_blank" rel="noopener">
+          <span class="proof-ic"><svg class="ico" aria-hidden="true"><use href="#i-tt"/></svg></span>
+          <span><b>3,700</b> עוקבים · <b>159K</b> לייקים · <b>82</b> סרטונים</span>
+          <svg class="ico proof-go" aria-hidden="true"><use href="#i-arrow"/></svg>
+        </a>
       </div>
       <figure class="hero-art">
-        <svg viewBox="20 30 360 390" role="img" aria-label="איור של זר פרחים עטוף עם סרט">
-          <g transform="translate(200 250)">
-            <use href="#leaf" x="-150" y="-80" width="90" height="45" transform="rotate(-30)"/>
-            <use href="#leaf" x="60" y="-150" width="90" height="45" transform="rotate(25)"/>
-            <use href="#leaf" x="-120" y="-10" width="70" height="35" transform="rotate(-10)"/>
-            <use href="#rose" x="-120" y="-150" width="90" height="90" style="--fill:url(#g-rose2)"/>
-            <use href="#rose" x="30" y="-160" width="96" height="96" style="--fill:url(#g-rose3)"/>
-            <use href="#rose" x="-50" y="-200" width="100" height="100"/>
-            <use href="#rose" x="-95" y="-90" width="96" height="96"/>
-            <use href="#rose" x="0" y="-95" width="100" height="100" style="--fill:url(#g-rose2)"/>
-            <use href="#rose" x="-45" y="-130" width="84" height="84" style="--fill:url(#g-rose3)"/>
-            <path d="M-130 -20 L130 -20 L40 170 L-40 170Z" fill="url(#g-wrap)" stroke="#e4d2c3" stroke-width="2"/>
-            <path d="M-130 -20 L-40 170 M130 -20 L40 170" stroke="#e9dacd" stroke-width="2" fill="none"/>
-            <path d="M-120 -16 Q0 20 120 -16" fill="none" stroke="#e4d2c3" stroke-width="2"/>
-            <use href="#bow" x="-60" y="40" width="120" height="70"/>
-          </g>
-        </svg>
-        <figcaption>איור להמחשה · כאן תבוא תמונה של לירז</figcaption>
+        <svg class="bq" id="hero-bq" viewBox="0 0 300 330" role="img" aria-label="איור של זר ורדים עטוף בסרט"></svg>
+        <figcaption>איור להמחשה</figcaption>
       </figure>
     </div>
+  </section>
+
+  <section class="perks-sec" aria-label="למה זר של לירז">
+    <ul class="wrap perks">
+      <li><span class="pk"><svg aria-hidden="true"><use href="#ic-hand"/></svg></span><b>בעבודת יד</b><small>כל פרח נוצר ביד, אחד אחד</small></li>
+      <li><span class="pk"><svg aria-hidden="true"><use href="#ic-forever"/></svg></span><b>לא נובלים</b><small>יפים היום, וגם בעוד שנה</small></li>
+      <li><span class="pk"><svg aria-hidden="true"><use href="#ic-nowater"/></svg></span><b>בלי מים</b><small>בלי אגרטל ובלי טיפול</small></li>
+      <li><span class="pk"><svg aria-hidden="true"><use href="#ic-palette"/></svg></span><b>הצבעים שלכם</b><small>בוחרים יחד גוונים ועטיפה</small></li>
+      <li><span class="pk"><svg aria-hidden="true"><use href="#ic-chat"/></svg></span><b>מענה אישי</b><small>מדברים ישירות עם לירז</small></li>
+    </ul>
   </section>
 
   <section class="sec" id="bouquets">
@@ -130,21 +145,24 @@
     <div class="wrap">
       <div class="sec-head">
         <p class="kicker">להזמנות ובירורים</p>
-        <h2>שולחים הודעה, ולירז חוזרת אליכם</h2>
+        <h2>שולחים הודעה, ולירז עונה אישית</h2>
         <p class="sub">כתבו איזה זר אהבתם, באילו צבעים ולמתי צריך.</p>
       </div>
       <div class="links">
         <a class="link link-ig" data-net="ig" target="_blank" rel="noopener">
           <span class="link-ic"><svg class="ico" aria-hidden="true"><use href="#i-ig"/></svg></span>
           <span class="link-t"><b>הודעה באינסטגרם</b><small>@liraz_boutique_gifts · ועוד המון דוגמאות</small></span>
+          <svg class="ico link-go" aria-hidden="true"><use href="#i-arrow"/></svg>
         </a>
         <a class="link link-tt" data-net="tt" target="_blank" rel="noopener">
           <span class="link-ic"><svg class="ico" aria-hidden="true"><use href="#i-tt"/></svg></span>
           <span class="link-t"><b>טיקטוק</b><small>@liraz_boutique_gifts · כל הסרטונים</small></span>
+          <svg class="ico link-go" aria-hidden="true"><use href="#i-arrow"/></svg>
         </a>
         <a class="link link-wa" data-net="wa" target="_blank" rel="noopener" hidden>
           <span class="link-ic"><svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg></span>
           <span class="link-t"><b>וואטסאפ</b><small>הודעה ישירה ללירז</small></span>
+          <svg class="ico link-go" aria-hidden="true"><use href="#i-arrow"/></svg>
         </a>
       </div>
     </div>
@@ -168,7 +186,7 @@
 <a class="fab" href="#contact" aria-label="להזמנה בהודעה"><svg class="ico" aria-hidden="true"><use href="#i-msg"/></svg><span>להזמנה</span></a>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="js/config.js?v=2"></script>
-<script src="js/site.js?v=2"></script>
+<script src="js/config.js?v=3"></script>
+<script src="js/site.js?v=3"></script>
 </body>
 </html>
