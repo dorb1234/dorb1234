@@ -245,20 +245,23 @@
       <p class="ls-ok" id="ls-h">✓ הזר נשמר</p>
       <p class="ls-t">הוא שמור במכשיר הזה (${money(total)}), ויחכה לכם כשתחזרו לאתר.</p>
       <div class="ls-box">
-        <p class="ls-h2">רוצים שנזכיר לכם?</p>
-        <p class="ls-t">שולחים לנו את הזר בוואטסאפ, ואנחנו נזכיר לכם לפני שישי. זו לא הזמנה ואין שום התחייבות.</p>
-        <div class="ls-when" role="radiogroup" aria-label="מתי להזכיר">
-          <button type="button" role="radio" aria-checked="true" data-w="0">לפני שישי ${dm(f1)}</button>
-          <button type="button" role="radio" aria-checked="false" data-w="1">לפני שישי ${dm(f2)}</button>
+        <p class="ls-h2">לשריין את הזר לשבוע הבא?</p>
+        <p class="ls-t">משריינים עכשיו בהודעה בוואטסאפ, וקשת שומרת לכם את הזר. התשלום רק כשמאשרים, בביט או במזומן.</p>
+        <div class="ls-when" role="radiogroup" aria-label="לאיזה יום">
+          <button type="button" role="radio" aria-checked="true" data-w="0">שישי ${dm(f1)}</button>
+          <button type="button" role="radio" aria-checked="false" data-w="1">שישי ${dm(f2)}</button>
         </div>
-        <a class="ls-wa" target="_blank" rel="noopener">תזכירו לי בוואטסאפ</a>
-        <button type="button" class="ls-cal">או להוסיף תזכורת ליומן בטלפון</button>
+        <a class="ls-wa ls-res" target="_blank" rel="noopener">לשריין בוואטסאפ</a>
+        <div class="ls-more"><a class="ls-rem" target="_blank" rel="noopener">רק תזכירו לי</a><span aria-hidden="true">·</span><button type="button" class="ls-cal">תזכורת ביומן</button></div>
       </div></div>`;
     document.body.appendChild(el);
-    const wa = el.querySelector('.ls-wa');
+    const res = el.querySelector('.ls-res'), rem = el.querySelector('.ls-rem');
+    const waMsg = head => `https://wa.me/${D.whatsapp}?text=${encodeURIComponent([...head, '', ...lines, `מחיר משוער: ${total} ₪`, '', '🖼️ הזר שלי: ' + link].join('\n'))}`;
     const setWa = () => {
-      const f = [f1, f2][when];
-      wa.href = `https://wa.me/${D.whatsapp}?text=${encodeURIComponent([`היי Bloomy, בניתי זר באתר ואשמח שתזכירו לי לפני שישי ${dm(f)} 🔔`, '(עוד לא הזמנה)', '', ...lines, `מחיר משוער: ${total} ₪`, '', '🖼️ הזר שלי: ' + link].join('\n'))}`;
+      const f = dm([f1, f2][when]);
+      res.textContent = `לשריין לשישי ${f} בוואטסאפ`;
+      res.href = waMsg([`היי Bloomy, אשמח לשריין את הזר הזה לשישי ${f} 📌`, '(את הפרטים והתשלום נסגור בהמשך)']);
+      rem.href = waMsg([`היי Bloomy, בניתי זר באתר ואשמח שתזכירו לי לפני שישי ${f} 🔔`, '(עוד לא הזמנה)']);
     };
     setWa();
     requestAnimationFrame(() => el.classList.add('on'));
@@ -267,7 +270,8 @@
       if (e.target === el || e.target.closest('.ls-x')) return close();
       const w = e.target.closest('[data-w]');
       if (w) { when = +w.dataset.w; el.querySelectorAll('[data-w]').forEach(b => b.setAttribute('aria-checked', String(b === w))); setWa(); return; }
-      if (e.target.closest('.ls-wa')) { track('save-later-wa', 'שמירה לאחר כך: תזכורת בוואטסאפ'); setTimeout(close, 300); return; }
+      if (e.target.closest('.ls-res')) { track('save-later-reserve', 'שריון זר לשישי (בונה)'); setTimeout(close, 300); return; }
+      if (e.target.closest('.ls-rem')) { track('save-later-wa', 'שמירה לאחר כך: תזכורת בוואטסאפ'); setTimeout(close, 300); return; }
       if (e.target.closest('.ls-cal')) {
         track('save-later-cal', 'שמירה לאחר כך: תזכורת ביומן');
         const day = new Date([f1, f2][when]); day.setDate(day.getDate() - 1); // Thursday evening, in time to order for Friday

@@ -56,3 +56,13 @@
 .later-bar a b{color:#4a1f33}
 .later-bar a span{color:#4a1f33;font-weight:700;white-space:nowrap}
 .later-bar button{border:0;background:none;font-size:20px;color:#8a7d80;cursor:pointer;width:30px;height:30px}
+/* reserve for Friday */
+.ls-more{display:flex;justify-content:center;align-items:center;gap:10px;margin-top:10px;font-size:14px;color:#8a7d80}
+.ls-more a,.ls-more .ls-cal{margin:0;color:#4a1f33;text-decoration:underline;text-underline-offset:3px;font-size:14px}
+.reserve{margin-top:22px}
+.rs-card{display:grid;grid-template-columns:1fr minmax(280px,380px);gap:16px 28px;align-items:center;background:#fffdfb;border:1px solid #e4dbd4;border-radius:12px;padding:20px 22px;direction:rtl;text-align:right}
+.rs-card h2{margin:0 0 6px;font-size:1.45rem;color:#2b2125}
+.rs-card p{margin:0;color:#5d5155;line-height:1.55}
+.rs-when{margin-bottom:10px}
+.rs-build{display:block;margin-top:10px;text-align:center;color:#4a1f33;font-size:14px;text-underline-offset:3px}
+@media (max-width:700px){.rs-card{grid-template-columns:1fr;padding:16px}.rs-card h2{font-size:1.25rem}}

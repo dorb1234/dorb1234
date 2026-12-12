@@ -36,6 +36,24 @@
     }
   }, true);
 
+  /* home page: "reserve for Friday" card (the next two Fridays; from Thursday on, skip to the week after) */
+  const rs = document.getElementById('reserve');
+  if (rs) {
+    const d0 = new Date(); d0.setHours(0, 0, 0, 0);
+    let add = (5 - d0.getDay() + 7) % 7; if (add < 2) add += 7;
+    const fr = [0, 7].map(x => { const d = new Date(d0); d.setDate(d0.getDate() + add + x); return d.getDate() + '.' + (d.getMonth() + 1); });
+    const when = rs.querySelector('.rs-when'), go = rs.querySelector('.rs-go');
+    let pick = 0;
+    const set = () => {
+      when.innerHTML = fr.map((f, i) => `<button type="button" role="radio" aria-checked="${i === pick}" data-i="${i}">שישי ${f}</button>`).join('');
+      go.textContent = `לשריין לשישי ${fr[pick]} בוואטסאפ`;
+      go.href = 'https://wa.me/972504554781?text=' + encodeURIComponent(`היי Bloomy, אשמח לשריין זר לשישי ${fr[pick]} 📌\nתקציב בערך:\nמשלוח לכתובת / איסוף עצמי:`);
+    };
+    set();
+    when.addEventListener('click', e => { const b = e.target.closest('[data-i]'); if (b) { pick = +b.dataset.i; set(); } });
+    go.addEventListener('click', () => count0('reserve-home', 'שריון זר לשישי (דף הבית)'));
+  }
+
   /* home page: a bouquet saved "for later" in the builder waits at the top for two weeks */
   if (!/build/.test(location.pathname)) {
     let sv = null; try { sv = JSON.parse(ls.get('bloomy-later') || 'null'); } catch (e) {}
