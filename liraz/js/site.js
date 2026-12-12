@@ -1,122 +1,108 @@
-/* Liraz Boutique Gifts: gallery, message composer, contact buttons */
+/* Liraz Boutique Gifts: bouquets, videos, links */
 (function () {
   var C = window.LIRAZ || {};
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
 
-  /* ---- Gallery: placeholders until real photos arrive.
-     To add a photo: put the file in assets/gallery/ and set img: "assets/gallery/name.webp" ---- */
-  var ITEMS = [
-    { cat: "bouquet", title: "זר ורדים", img: "" },
-    { cat: "gift", title: "מתנה בעבודת יד", img: "" },
-    { cat: "bouquet", title: "זר צבעוני", img: "" },
-    { cat: "event", title: "זר כלה", img: "" },
-    { cat: "bouquet", title: "פרח בודד", img: "" },
-    { cat: "gift", title: "מארז מתנה", img: "" },
-    { cat: "event", title: "מתנה לאורחות", img: "" },
-    { cat: "bouquet", title: "זר גדול", img: "" }
-  ];
-  var CAT = { bouquet: "זרים", gift: "מתנות", event: "אירועים" };
-  var TINT = { bouquet: "", gift: "url(#g-rose2)", event: "url(#g-rose3)" };
-
-  var grid = $("#grid");
-  ITEMS.forEach(function (it) {
-    var li = document.createElement("li");
-    li.className = "tile";
-    li.dataset.cat = it.cat;
-    var media = it.img
-      ? '<img src="' + it.img + '" alt="' + it.title + '" loading="lazy" decoding="async">'
-      : '<div class="ph"><svg aria-hidden="true"><use href="#rose" style="--fill:' + (TINT[it.cat] || "url(#g-rose)") + '"/></svg><span>כאן תבוא תמונה</span></div>';
-    li.innerHTML = media +
-      '<div class="tile-cap"><span class="tag">' + CAT[it.cat] + '</span><b>' + it.title + '</b>' +
-      '<button class="want" type="button">אני רוצה כזה</button></div>';
-    li.querySelector(".want").addEventListener("click", function () {
-      setMsg("היי לירז! ראיתי באתר את \"" + it.title + "\" ואשמח לשמוע פרטים על משהו דומה 🌹");
-      $("#order").scrollIntoView({ behavior: "smooth" });
-    });
-    grid.appendChild(li);
+  var URL = {
+    ig: C.instagram ? "https://ig.me/m/" + C.instagram : "",
+    "ig-profile": C.instagram ? "https://www.instagram.com/" + C.instagram : "",
+    tt: C.tiktok ? "https://www.tiktok.com/@" + C.tiktok : "",
+    wa: C.whatsapp ? "https://wa.me/" + C.whatsapp : ""
+  };
+  $$("[data-net]").forEach(function (a) {
+    var u = URL[a.dataset.net];
+    if (u) { a.href = u; a.hidden = false; } else a.hidden = true;
   });
+  if (!URL.tt) $("#tt-profile").hidden = true;
 
-  function filter(f) {
-    $$(".chips button").forEach(function (b) { b.setAttribute("aria-selected", String(b.dataset.f === f)); });
-    $$(".tile", grid).forEach(function (t) { t.hidden = f !== "all" && t.dataset.cat !== f; });
-  }
-  $$(".chips button").forEach(function (b) { b.addEventListener("click", function () { filter(b.dataset.f); }); });
-  $$("[data-jump]").forEach(function (a) { a.addEventListener("click", function () { filter(a.dataset.jump); }); });
-
-  /* ---- Message composer ---- */
-  var msg = $("#msg");
-  var pick = { occ: "", kind: "", color: "" };
-  var touched = false;
-
-  function build() {
-    var parts = ["היי לירז! הגעתי מהאתר 🌹"];
-    var want = pick.kind && pick.kind !== "עוד לא יודע/ת" ? pick.kind : "משהו";
-    var line = "אשמח ל" + (want === "משהו" ? "שמוע על משהו" : want);
-    if (pick.occ) line += pick.occ === "סתם כי בא לי" ? ", סתם כי בא לי לפנק" : " ל" + pick.occ;
-    if (pick.color) line += ", בצבעים " + pick.color;
-    parts.push(line + ".");
-    parts.push("מתי צריך: ");
-    return parts.join("\n");
-  }
-  function setMsg(t) { msg.value = t; touched = true; syncWa(); }
-  msg.addEventListener("input", function () { touched = true; syncWa(); });
-
-  $$(".c-opts").forEach(function (g) {
-    $$("button", g).forEach(function (b) {
-      b.type = "button";
-      b.addEventListener("click", function () {
-        var on = b.getAttribute("aria-pressed") !== "true";
-        $$("button", g).forEach(function (x) { x.setAttribute("aria-pressed", "false"); });
-        b.setAttribute("aria-pressed", String(on));
-        pick[g.dataset.k] = on ? b.textContent.trim() : "";
-        msg.value = build(); touched = false; syncWa();
-      });
-    });
-  });
-  msg.value = build();
-
-  /* ---- Contact buttons ---- */
+  /* ---- toast + copy ---- */
   var toast = $("#toast"), tt;
-  function say(t) { toast.textContent = t; toast.classList.add("on"); clearTimeout(tt); tt = setTimeout(function () { toast.classList.remove("on"); }, 3200); }
-
+  function say(t) { toast.textContent = t; toast.classList.add("on"); clearTimeout(tt); tt = setTimeout(function () { toast.classList.remove("on"); }, 3400); }
   function copy(text) {
     if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(text);
     return new Promise(function (ok, no) {
       var ta = document.createElement("textarea");
-      ta.value = text; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.opacity = "0";
+      ta.value = text; ta.setAttribute("readonly", ""); ta.style.cssText = "position:fixed;opacity:0";
       document.body.appendChild(ta); ta.select();
       try { document.execCommand("copy") ? ok() : no(); } catch (e) { no(e); }
       ta.remove();
     });
   }
 
-  var igBtn = $("#send-ig");
-  if (C.instagram) {
-    igBtn.addEventListener("click", function () {
-      // open the window synchronously so mobile browsers don't block it
-      var w = window.open("https://ig.me/m/" + C.instagram, "_blank", "noopener");
-      copy(msg.value).then(function () { say("ההודעה הועתקה. מדביקים אותה בצ'אט באינסטגרם 💌"); },
-                           function () { say("פותחים את אינסטגרם. אפשר להעתיק את ההודעה מהתיבה"); });
-      if (!w) location.href = "https://ig.me/m/" + C.instagram;
-    });
-  } else igBtn.hidden = true;
-
-  var waBtn = $("#send-wa");
-  function syncWa() {
-    if (!C.whatsapp) return;
-    waBtn.href = "https://wa.me/" + C.whatsapp + "?text=" + encodeURIComponent(msg.value);
-  }
-  if (C.whatsapp) {
-    waBtn.hidden = false; syncWa();
-    $$(".wa-only").forEach(function (a) { a.hidden = false; a.href = "https://wa.me/" + C.whatsapp; });
+  /* ---- "I want one like this": WhatsApp with the text ready, otherwise copy + Instagram chat ---- */
+  function ask(title) {
+    var text = "היי לירז! ראיתי באתר את \"" + title + "\" ואשמח לזר כזה 🌹\nצבעים: \nלמתי צריך: ";
+    if (URL.wa) { window.open(URL.wa + "?text=" + encodeURIComponent(text), "_blank", "noopener"); return; }
+    if (!URL.ig) { location.hash = "contact"; return; }
+    var w = window.open(URL.ig, "_blank", "noopener"); // open synchronously so phones don't block it
+    copy(text).then(function () { say("ההודעה הועתקה. מדביקים אותה בצ'אט עם לירז 💌"); },
+                    function () { say("פותחים צ'אט עם לירז באינסטגרם"); });
+    if (!w) location.href = URL.ig;
   }
 
-  /* ---- Floating button hides once the order section is on screen ---- */
+  /* ---- bouquets ---- */
+  var TINTS = ["url(#g-rose)", "url(#g-rose2)", "url(#g-rose3)"];
+  var grid = $("#grid");
+  (C.bouquets || []).forEach(function (b, i) {
+    var li = document.createElement("li");
+    li.className = "tile";
+    li.innerHTML = (b.img
+      ? '<img src="' + esc(b.img) + '" alt="' + esc(b.title) + '" loading="lazy" decoding="async">'
+      : '<div class="ph"><svg aria-hidden="true"><use href="#rose" style="--fill:' + TINTS[i % 3] + '"/></svg><span>כאן תבוא תמונה</span></div>') +
+      '<div class="tile-cap"><b>' + esc(b.title) + '</b><button class="want" type="button">אני רוצה כזה</button></div>';
+    li.querySelector(".want").addEventListener("click", function () { ask(b.title); });
+    grid.appendChild(li);
+  });
+
+  /* ---- videos: at most 3, nothing heavy loads until needed ---- */
+  var reels = $("#reels");
+  var vids = (C.videos || []).slice(0, 3);
+  if (!vids.length) vids = [{}, {}, {}];
+  vids.forEach(function (v) {
+    var el = document.createElement("div");
+    el.className = "reel";
+    var id = v.tiktok && (String(v.tiktok).match(/video\/(\d+)/) || [])[1];
+    if (v.src) {
+      el.innerHTML = '<video muted loop playsinline preload="none"' + (v.poster ? ' poster="' + esc(v.poster) + '"' : "") + ' src="' + esc(v.src) + '"></video>';
+    } else if (id) {
+      el.innerHTML = '<button class="reel-play" type="button" aria-label="לנגן סרטון מטיקטוק"><span><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg></span><small>סרטון מטיקטוק</small></button>';
+      el.querySelector("button").addEventListener("click", function () {
+        el.innerHTML = '<iframe src="https://www.tiktok.com/embed/v2/' + id + '" title="סרטון של לירז מטיקטוק" allow="autoplay; encrypted-media; fullscreen" loading="lazy"></iframe>';
+      });
+    } else {
+      el.classList.add("reel-ph");
+      el.innerHTML = '<svg class="ico" aria-hidden="true"><use href="#i-play"/></svg><span>כאן יבוא סרטון</span>';
+    }
+    reels.appendChild(el);
+  });
+
+  // local clips: only the one most in view plays, muted; nothing plays with reduced motion
+  var clips = $$("video", reels);
+  if (clips.length && "IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    var ratio = new Map();
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { ratio.set(e.target, e.intersectionRatio); });
+      var best = null, r = 0.6;
+      clips.forEach(function (c) { if ((ratio.get(c) || 0) >= r) { best = c; r = ratio.get(c); } });
+      clips.forEach(function (c) { if (c === best) { c.preload = "auto"; var p = c.play(); if (p) p.catch(function () {}); } else c.pause(); });
+    }, { threshold: [0, .6, .8, 1] });
+    clips.forEach(function (c) { io.observe(c); });
+  }
+
+  // TikTok's official profile embed, loaded on tap only
+  $("#tt-load").addEventListener("click", function () {
+    var box = $("#tt-profile");
+    box.innerHTML = '<blockquote class="tiktok-embed" cite="https://www.tiktok.com/@' + esc(C.tiktok) + '" data-unique-id="' + esc(C.tiktok) + '" data-embed-type="creator" style="max-width:780px;min-width:288px;margin:0 auto"><section><a target="_blank" rel="noopener" href="https://www.tiktok.com/@' + esc(C.tiktok) + '">@' + esc(C.tiktok) + '</a></section></blockquote>';
+    var s = document.createElement("script");
+    s.async = true; s.src = "https://www.tiktok.com/embed.js";
+    document.body.appendChild(s);
+  });
+
+  /* ---- floating button hides once the contact section is on screen ---- */
   var fab = $(".fab");
   if ("IntersectionObserver" in window) {
-    new IntersectionObserver(function (es) {
-      es.forEach(function (e) { fab.classList.toggle("off", e.isIntersecting); });
-    }, { threshold: 0.15 }).observe($("#order"));
+    new IntersectionObserver(function (es) { es.forEach(function (e) { fab.classList.toggle("off", e.isIntersecting); }); }, { threshold: 0.15 }).observe($("#contact"));
   }
 })();
