@@ -1,0 +1,72 @@
+/* ---------- home page: the same calm, grown-up look as the builder ----------
+   neutral paper tones, thin lines, one deep accent, no bubbles or cartoon icons */
+:root{
+  --rf-bg:#f4efeb; --rf-paper:#fffdfb; --rf-line:#e4dbd4; --rf-line-2:#d6cbc2;
+  --rf-ink:#2b2125; --rf-ink-2:#5e5357; --rf-muted:#8d8380; --rf-acc:#4a1f33;
+}
+body{background:var(--rf-bg)!important;color:var(--rf-ink)}
+.top{background:color-mix(in srgb,var(--rf-bg) 94%,transparent)!important;border-bottom:1px solid var(--rf-line)!important}
+.top .btn-main,.top a.build-link,.top-build{border-radius:8px!important}
+
+/* hero: keep the video, quieter cards on top of it */
+.hero-kicker{border-radius:6px;font-weight:500;letter-spacing:.02em}
+.hero h1 em{color:#f3dfe4}
+.hero-opt{border-radius:12px!important;box-shadow:0 14px 30px -22px rgba(0,0,0,.55)!important;background:rgba(255,253,251,.95)!important;color:var(--rf-ink)!important}
+.hero-opt span{color:var(--rf-muted)!important}
+.hero-opt.build{background:var(--rf-acc)!important;color:#fff!important;outline:0!important}
+.hero-opt.build span{color:#e9d9de!important}
+.hero-opt.build i{background:transparent!important;color:#fff!important;border:1px solid rgba(255,255,255,.55);font-weight:500!important;letter-spacing:.04em;top:12px!important;right:auto!important;left:14px}
+.hero-opt.wa{background:#1d8a4c!important;color:#fff!important}
+.hero-opt.wa span{color:#d9efe1!important}
+.hero-thumbs img{border-radius:6px!important}
+.hero-ai{border-radius:8px!important;font-weight:600!important;background:rgba(255,253,251,.92)!important;color:var(--rf-ink)!important}
+.hero-ai .ic,.ai-entry .ic{display:none}
+
+/* section titles */
+.sec-title,.contact h2,.info h3{color:var(--rf-ink)!important;font-weight:700}
+.ai-entry button{border-radius:8px!important;border:1px solid var(--rf-line-2)!important;background:var(--rf-paper)!important;color:var(--rf-ink)!important}
+
+/* bouquet cards */
+.item{background:var(--rf-paper)!important;border:1px solid var(--rf-line)!important;border-radius:12px!important;box-shadow:none!important}
+.item img{border-radius:8px!important}
+.item h2{color:var(--rf-ink)}
+.item p{color:var(--rf-ink-2)}
+.price{background:none!important;color:var(--rf-ink)!important;padding:0!important;font-weight:600}
+.item-order{border-radius:8px!important;background:#1d8a4c!important;font-weight:600!important}
+.item-order:hover{background:#17733f!important}
+
+/* "build your own" banner */
+.bc{border-radius:14px!important;background:var(--rf-paper)!important;border:1px solid var(--rf-line)!important;box-shadow:none!important}
+.bc:hover{transform:none!important;box-shadow:0 18px 40px -30px rgba(40,25,30,.45)!important}
+.bc h2{color:var(--rf-ink)!important}
+.bc p{color:var(--rf-ink-2)!important}
+.bc-new{background:transparent!important;color:var(--rf-acc)!important;border:1px solid var(--rf-acc);border-radius:4px!important;font-weight:600!important;letter-spacing:.04em}
+.bc-steps li{border-radius:6px!important;background:var(--rf-bg)!important;border:1px solid var(--rf-line)!important;font-weight:500!important}
+.bc-steps b{background:none!important;color:var(--rf-muted)!important;width:auto!important;font-weight:500}
+.bc-btn{border-radius:8px!important;background:var(--rf-acc)!important;box-shadow:none!important;font-weight:600!important}
+.bc:hover .bc-btn{background:#5d2942!important}
+.bc-photo{border-radius:8px!important}
+.bc-f{border-radius:50%!important}
+
+/* contact + info */
+.contact{background:var(--rf-paper)!important;border:1px solid var(--rf-line)!important;border-radius:14px!important}
+.btn-wa,.btn-ig{border-radius:8px!important}
+.btn-wa{background:#1d8a4c!important}
+.info{background:#ebe3dd!important}
+.info-ic{display:none}
+.info>div{border-top:1px solid var(--rf-line-2);padding-top:14px}
+.foot{background:var(--rf-acc)!important;color:#e8d9de!important}
+.note{color:var(--rf-muted)}
+
+/* the assistant */
+.ai-top{background:var(--rf-bg)!important}
+.ai-av{background:var(--rf-paper)!important;border:1px solid var(--rf-line)}
+.ai-av img{width:28px;height:28px;object-fit:contain}
+.ai-msg.bot{background:var(--rf-bg)!important}
+.ai-chips button{border-radius:8px!important;color:var(--rf-ink)!important;font-weight:500!important}
+.ai-card .ai-bi{background:var(--rf-bg)!important;border-radius:8px!important;overflow:hidden}
+.ai-card .ai-bi img{width:100%!important;height:100%!important;object-fit:cover}
+.nav-build{border-radius:8px!important;background:var(--rf-acc)!important;color:#fff!important}
+.ai-msg.me{background:var(--rf-acc)!important}
+.ai-form button{background:var(--rf-acc)!important;border-radius:10px!important}
+.ai-form input{border-radius:10px!important}
