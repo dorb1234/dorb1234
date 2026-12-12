@@ -468,7 +468,7 @@
   function qRender() {
     $('#qp-style').innerHTML = Object.keys(QSTYLE).filter(k => D.presets[k]).map(k => `<button type="button" role="radio" aria-checked="${k === qStyle}" data-qs="${k}"><span class="qp-dots">${dots(k)}</span>${QSTYLE[k]}</button>`).join('');
     $('#qp-size').innerHTML = Object.entries(QSIZE).map(([k, [name]]) => { const c = qCounts(qStyle, k);
-      return `<button type="button" role="radio" aria-checked="${k === qSize}" data-qz="${k}"><b>${name} · ${money(quote(c))}</b><small>${stems(c)} גבעולים</small></button>`; }).join('');
+      return `<button type="button" role="radio" aria-checked="${k === qSize}" data-qz="${k}"><b>${name}</b><em class="qp-pr">${money(quote(c))}</em><small>${stems(c)} גבעולים</small></button>`; }).join('');
     $('#qp-wrap').innerHTML = Object.entries(wrapNames).map(([k, name]) => `<button type="button" role="radio" aria-checked="${k === wrap}" data-qw="${k}"><i class="wk ${k}"></i>${name}</button>`).join('');
     $('#qp-price').textContent = money(quote(counts));
   }

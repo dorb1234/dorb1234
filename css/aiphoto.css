@@ -113,3 +113,10 @@ button,a,[role=radio],label{-webkit-tap-highlight-color:transparent}
 .b-pane[data-pane="2"] .b-ai-go{padding:9px 16px;font-size:.92rem;box-shadow:none}
 .b-flower.nophoto::after{display:none!important}
 .b-pane[data-pane="2"] .b-ai small{display:none}
+/* quick version: just the picture, no view switch or little thumbnail */
+body.quickmode .b-view,body.quickmode .b-stage.mini .bq3{display:none!important}
+.qp-3 b{white-space:nowrap}
+.qp-pr{font-style:normal;font-weight:700;color:#a8285e;font-size:.95rem;white-space:nowrap}
+/* the sticky send button sits on a solid strip, so nothing shows through its round corners */
+.qp-send-bar{position:sticky;bottom:0;z-index:3;margin:0 -14px;padding:10px 14px 12px;background:var(--surface,#f6ece8);box-shadow:0 -12px 14px -6px var(--surface,#f6ece8)}
+.qp-send{position:static!important;box-shadow:none!important;margin:0!important}
