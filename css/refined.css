@@ -74,3 +74,28 @@
 .bpage .b-coach-go{background:var(--rf-acc)!important;border-radius:10px!important;box-shadow:none!important;animation:none!important}
 .bpage .b-ai-go{border-radius:8px!important;background:var(--rf-paper)!important;border:1px solid var(--rf-line-2)!important;color:var(--rf-ink)!important;box-shadow:none!important;font-weight:600}
 .bpage .np-card,.bpage .toast{border-radius:10px}
+
+/* ---------- the example photo: big, edge to edge ---------- */
+.bpage .b-photo{inset:0!important;gap:0!important;z-index:3}
+.bpage .b-photo-box{position:relative;width:100%;height:100%;overflow:hidden;border-radius:13px;background:#efe8e2}
+/* the same photo, softly blurred, fills the sides so a tall picture still feels full-width */
+.bpage .b-photo-box::before{content:"";position:absolute;inset:-30px;background:var(--ph) center/cover no-repeat;filter:blur(22px) saturate(.9);opacity:.55}
+.bpage .b-photo-box img{position:relative;height:100%!important;width:100%!important;max-width:none!important;object-fit:contain!important;border-radius:0!important;box-shadow:none!important}
+.bpage .b-photo figcaption{position:absolute;left:0;right:0;bottom:0;z-index:2;margin:0;max-width:none;padding:28px 14px 10px 120px;text-align:start;font-size:.74rem;line-height:1.4;color:#fff!important;background:linear-gradient(to top,rgba(30,18,22,.72),rgba(30,18,22,0));pointer-events:none}
+.bpage .b-photo .zoom-btn{left:10px!important;bottom:10px!important;translate:none!important;border-radius:8px;z-index:3;font-size:.85rem;padding:7px 12px}
+/* price stays readable on top of the photo */
+.bpage .b-stage.mini .b-price{top:10px!important;right:10px!important;z-index:5;padding:6px 10px 5px;border-radius:8px;background:rgba(255,253,251,.92);box-shadow:0 6px 16px -10px rgba(0,0,0,.4)}
+.bpage .b-stage.mini .b-price strong{font-size:1.45rem}
+.bpage .b-stage.mini .b-price small{margin-top:2px;font-size:.75rem}
+.bpage .b-stage.mini .b-view{top:10px}
+/* full builder: the little "my flowers" picture sits below the tabs */
+.bpage .b-stage.mini .bq3{top:56px!important}
+@media (max-width:860px){
+  /* quick version: the photo is the star, so give it more of the screen */
+  body.quickmode .b-app{grid-template-rows:minmax(320px,56%) minmax(0,1fr)!important}
+  .bpage .b-photo figcaption{font-size:.68rem;padding:24px 10px 8px 104px}
+}
+@media (max-width:860px){
+  body:not(.quickmode) .bpage .b-photo figcaption,body:not(.quickmode).bpage .b-photo figcaption{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;padding-top:18px;padding-bottom:0;border-bottom:10px solid transparent}
+}
+@media (max-width:860px){.bpage .b-stage.mini .bq3::after{display:none}}

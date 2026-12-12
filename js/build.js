@@ -371,7 +371,7 @@
     const show = view === 'photo' && can, ask = view === 'photo' && has && !can && noAsk === dkey();
     if (ai || key) {
       const src = ai ? aiImg : `assets/bouquets/${key}.webp`, img = $('#b-photo-img');
-      if (img.getAttribute('src') !== src) img.src = src;
+      if (img.getAttribute('src') !== src) { img.src = src; img.parentElement.style.setProperty('--ph', `url("${src}")`); }
       $('#b-sum-photo').src = src;
     }
     $('#stage').classList.toggle('ai-shot', ai);
@@ -381,7 +381,7 @@
       $('#b-photo-kinds').textContent = 'המחשה שנוצרה ב־AI לפי הפרחים שבחרתם. מספר הפרחים והסידור יכולים להיות שונים מעט.';
     } else if (key) {
       $('#b-sum-count').textContent = `בתמונה לדוגמה: ${kindsOf(key)}, עם ${fillOf(key)}. התמונה להמחשה בלבד, והזר שלכם יורכב מהפרחים ומהכמות שבחרתם.`;
-      $('#b-photo-kinds').textContent = `בתמונה: ${kindsOf(key)}, עם ${fillOf(key)}. התמונה להמחשה בלבד, ומספר הפרחים בה לא בהכרח זהה לזר שלכם.`;
+      $('#b-photo-kinds').textContent = `תמונה להמחשה בלבד, ומספר הפרחים בה יכול להיות שונה מהזר שלכם. בתמונה: ${kindsOf(key)}, עם ${fillOf(key)}.`;
     }
     $('#b-sum-count').hidden = !(ai || key);
     $('#b-photo').hidden = !show;
