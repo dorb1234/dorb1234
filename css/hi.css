@@ -31,3 +31,28 @@
 .like-toast{position:fixed;z-index:70;left:50%;top:calc(76px + env(safe-area-inset-top));translate:-50% -10px;opacity:0;pointer-events:none;background:#2b2125;color:#fff;font-weight:700;font-size:15px;padding:9px 18px;border-radius:999px;transition:opacity .2s,translate .2s}
 .like-toast.on{opacity:1;translate:-50% 0}
 @media (prefers-reduced-motion:reduce){.like-btn.pop{animation:none}}
+/* save for later */
+.save-later{display:block;width:100%;margin:8px 0 0;padding:6px;border:0;background:none;font:inherit;font-size:14px;color:#5d5155;cursor:pointer;text-align:center}
+.save-later u{color:#4a1f33;font-weight:700;text-underline-offset:3px}
+.later-sheet{position:fixed;inset:0;z-index:80;background:rgba(43,33,37,0);display:flex;align-items:flex-end;justify-content:center;transition:background .25s;direction:rtl}
+.later-sheet.on{background:rgba(43,33,37,.45)}
+.ls-card{position:relative;width:min(440px,100%);background:#fffdfb;border-radius:14px 14px 0 0;padding:22px 18px calc(18px + env(safe-area-inset-bottom));translate:0 100%;transition:translate .3s cubic-bezier(.2,.9,.3,1);color:#2b2125;text-align:right;max-height:92vh;overflow:auto}
+.later-sheet.on .ls-card{translate:0 0}
+@media (min-width:700px){.later-sheet{align-items:center}.ls-card{border-radius:14px}}
+.ls-x{position:absolute;top:8px;left:8px;width:34px;height:34px;border:0;background:none;font-size:24px;color:#8a7d80;cursor:pointer}
+.ls-ok{margin:0 0 4px;font-size:20px;font-weight:800;color:#1d7a45}
+.ls-t{margin:0 0 12px;font-size:15px;color:#5d5155;line-height:1.5}
+.ls-box{border-top:1px solid #e4dbd4;padding-top:14px;margin-top:4px}
+.ls-h2{margin:0 0 4px;font-size:17px;font-weight:800}
+.ls-when{display:flex;gap:8px;margin-bottom:12px}
+.ls-when button{flex:1;min-height:44px;border:1px solid #e4dbd4;border-radius:8px;background:#fff;font:inherit;font-size:15px;color:#2b2125;cursor:pointer}
+.ls-when button[aria-checked=true]{border:2px solid #4a1f33;font-weight:700}
+.ls-wa{display:flex;align-items:center;justify-content:center;min-height:50px;border-radius:9px;background:#1d8a4c;color:#fff;font-weight:800;font-size:17px;text-decoration:none}
+.ls-cal{display:block;margin:10px auto 0;border:0;background:none;font:inherit;font-size:14px;color:#4a1f33;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+@media (prefers-reduced-motion:reduce){.later-sheet,.ls-card{transition:none}}
+/* home: "your saved bouquet is waiting" */
+.later-bar{display:flex;align-items:center;gap:10px;margin:10px auto 0;width:min(1100px,calc(100% - 32px));padding:10px 12px;border:1px solid #e4dbd4;border-radius:10px;background:#fffdfb;color:#2b2125;direction:rtl}
+.later-bar a{flex:1;color:inherit;text-decoration:none;font-size:15px}
+.later-bar a b{color:#4a1f33}
+.later-bar a span{color:#4a1f33;font-weight:700;white-space:nowrap}
+.later-bar button{border:0;background:none;font-size:20px;color:#8a7d80;cursor:pointer;width:30px;height:30px}

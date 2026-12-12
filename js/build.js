@@ -134,6 +134,7 @@
     $('#b-next span').textContent = nextLabels[n];
     $('#b-next i').textContent = n === 2 ? '' : '←';
     if (n === 2) summary();
+    const bl = $('#b-later'); if (bl) bl.hidden = n !== 2;
   }
   $('.b-steps').addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (b) go(+b.dataset.go); });
   $('#b-prev').addEventListener('click', () => go(step - 1));
@@ -216,6 +217,74 @@
     window.BloomyOrder.open({ title: 'זר בבנייה עצמית', price: total, priceNote: 'מחיר משוער', lines, link: location.origin + location.pathname + '#d=' + design(), track: 'builder' });
   }
 
+
+  /* ---------- save for later: kept on this device, plus an optional WhatsApp / calendar reminder ---------- */
+  const pad = n => String(n).padStart(2, '0');
+  // the next Friday (and the one after); from Thursday evening on, "this Friday" is too close, so skip ahead
+  function fridays() {
+    const now = new Date(), d = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    let add = (5 - d.getDay() + 7) % 7; if (add < 2) add += 7;
+    const f1 = new Date(d); f1.setDate(d.getDate() + add);
+    const f2 = new Date(f1); f2.setDate(f1.getDate() + 7);
+    return [f1, f2];
+  }
+  const dm = d => d.getDate() + '.' + (d.getMonth() + 1);
+  function laterOpen() {
+    const total = quote(counts); if (total < D.customMinimum) { if (mode !== 'quick') go(0); return; }
+    const link = location.origin + location.pathname + '#d=' + design();
+    const lines = [...D.flowers.filter(f => counts[f.id]).map(f => `• ${f.name}: ${unitTxt(f, counts[f.id])}`), `• עטיפה: ${wrapNames[wrap]}`];
+    save('bloomy-later', { d: design(), total, t: Date.now() });
+    track('save-later', 'שמירה לאחר כך: נפתח');
+    const [f1, f2] = fridays();
+    let when = 0;
+    const old = $('.later-sheet'); if (old) old.remove();
+    const el = document.createElement('div');
+    el.className = 'later-sheet';
+    el.innerHTML = `<div class="ls-card" role="dialog" aria-modal="true" aria-labelledby="ls-h">
+      <button type="button" class="ls-x" aria-label="סגירה">×</button>
+      <p class="ls-ok" id="ls-h">✓ הזר נשמר</p>
+      <p class="ls-t">הוא שמור במכשיר הזה (${money(total)}), ויחכה לכם כשתחזרו לאתר.</p>
+      <div class="ls-box">
+        <p class="ls-h2">רוצים שנזכיר לכם?</p>
+        <p class="ls-t">שולחים לנו את הזר בוואטסאפ, ואנחנו נזכיר לכם לפני שישי. זו לא הזמנה ואין שום התחייבות.</p>
+        <div class="ls-when" role="radiogroup" aria-label="מתי להזכיר">
+          <button type="button" role="radio" aria-checked="true" data-w="0">לפני שישי ${dm(f1)}</button>
+          <button type="button" role="radio" aria-checked="false" data-w="1">לפני שישי ${dm(f2)}</button>
+        </div>
+        <a class="ls-wa" target="_blank" rel="noopener">תזכירו לי בוואטסאפ</a>
+        <button type="button" class="ls-cal">או להוסיף תזכורת ליומן בטלפון</button>
+      </div></div>`;
+    document.body.appendChild(el);
+    const wa = el.querySelector('.ls-wa');
+    const setWa = () => {
+      const f = [f1, f2][when];
+      wa.href = `https://wa.me/${D.whatsapp}?text=${encodeURIComponent([`היי Bloomy, בניתי זר באתר ואשמח שתזכירו לי לפני שישי ${dm(f)} 🔔`, '(עוד לא הזמנה)', '', ...lines, `מחיר משוער: ${total} ₪`, '', '🖼️ הזר שלי: ' + link].join('\n'))}`;
+    };
+    setWa();
+    requestAnimationFrame(() => el.classList.add('on'));
+    const close = () => { el.classList.remove('on'); setTimeout(() => el.remove(), 250); };
+    el.addEventListener('click', e => {
+      if (e.target === el || e.target.closest('.ls-x')) return close();
+      const w = e.target.closest('[data-w]');
+      if (w) { when = +w.dataset.w; el.querySelectorAll('[data-w]').forEach(b => b.setAttribute('aria-checked', String(b === w))); setWa(); return; }
+      if (e.target.closest('.ls-wa')) { track('save-later-wa', 'שמירה לאחר כך: תזכורת בוואטסאפ'); setTimeout(close, 300); return; }
+      if (e.target.closest('.ls-cal')) {
+        track('save-later-cal', 'שמירה לאחר כך: תזכורת ביומן');
+        const day = new Date([f1, f2][when]); day.setDate(day.getDate() - 1); // Thursday evening, in time to order for Friday
+        const ymd = day.getFullYear() + pad(day.getMonth() + 1) + pad(day.getDate());
+        const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Bloomy//he', 'BEGIN:VEVENT', 'UID:' + Date.now() + '@bloomy',
+          'DTSTAMP:' + new Date().toISOString().replace(/[-:]|\.\d+/g, ''), `DTSTART:${ymd}T180000`, `DTEND:${ymd}T183000`,
+          'SUMMARY:להזמין את הזר מ־Bloomy 💐', 'DESCRIPTION:הזר ששמרתם: ' + link, 'URL:' + link,
+          'BEGIN:VALARM', 'TRIGGER:PT0M', 'ACTION:DISPLAY', 'DESCRIPTION:להזמין את הזר מ־Bloomy', 'END:VALARM', 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar' }));
+        a.download = 'bloomy-tizkoret.ics'; document.body.appendChild(a); a.click(); a.remove();
+      }
+    });
+    const esc = e => { if (e.key === 'Escape') { close(); removeEventListener('keydown', esc); } };
+    addEventListener('keydown', esc);
+  }
+  document.addEventListener('click', e => { if (e.target.closest('[data-later]')) laterOpen(); });
 
   /* ---------- realistic example photo (assets/bouquets/{style}-{size}-{wrap}.webp) ----------
      A photo is shown only when it honestly matches the selection: every chosen flower appears in

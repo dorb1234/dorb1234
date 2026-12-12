@@ -36,6 +36,20 @@
     }
   }, true);
 
+  /* home page: a bouquet saved "for later" in the builder waits at the top for two weeks */
+  if (!/build/.test(location.pathname)) {
+    let sv = null; try { sv = JSON.parse(ls.get('bloomy-later') || 'null'); } catch (e) {}
+    const main = document.querySelector('main');
+    if (sv && sv.d && Date.now() - sv.t < 14 * 864e5 && main) {
+      const bar = document.createElement('div');
+      bar.className = 'later-bar';
+      bar.innerHTML = `<a href="build.html#d=${encodeURIComponent(sv.d)}"><b>הזר ששמרתם מחכה לכם</b> · ${sv.total} ₪ <span>להמשיך ←</span></a><button type="button" aria-label="הסתרה">×</button>`;
+      main.prepend(bar);
+      bar.querySelector('a').addEventListener('click', () => count0('saved-return', 'חזרו לזר ששמרו'));
+      bar.querySelector('button').addEventListener('click', () => { try { localStorage.removeItem('bloomy-later'); } catch (e) {} bar.remove(); });
+    }
+  }
+
   const q = new URLSearchParams(location.search);
   const force = q.get('hi') === '1';
   const src = (q.get('utm_source') || '') + ' ' + (q.get('fbclid') ? 'facebook' : '') + ' ' + (document.referrer || '');
@@ -44,7 +58,7 @@
 
   const count = (path, title) => { try { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path, title, event: true }); } catch (e) {} };
   const isBuild = /build/.test(location.pathname);
-  const WA = 'https://wa.me/972504554781?text=' + encodeURIComponent('היי Bloomy, הגעתי מהפרסומת ואשמח לשמוע אילו זרים יש לכם השבוע 💐');
+  const WA = 'https://wa.me/972504554781?text=' + encodeURIComponent('היי Bloomy, הגעתי מהפרסומת ואשמח לקבל ביום שישי את הזרים של השבוע 💐');
   const HEART = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.2C1.4 8 3.4 4.5 6.9 4.5c2 0 3.4 1.1 5.1 3 1.7-1.9 3.1-3 5.1-3 3.5 0 5.5 3.5 4.2 6.8-1.8 4.6-9.3 9.2-9.3 9.2z"/></svg>';
 
   let shown = false;
@@ -76,7 +90,7 @@
       ls.set('hi-done', 'like');
       el.classList.add('liked');
       el.querySelector('.hi-body').innerHTML = `<p class="hi-q">תודה! ❤</p>
-        <p class="hi-sub">רוצים שנשלח לכם בוואטסאפ מה יש השבוע? בלי התחייבות.</p>
+        <p class="hi-sub">רוצים שנשלח לכם ביום שישי את הזרים של השבוע? הודעה אחת בוואטסאפ, בלי התחייבות.</p>
         <div class="hi-row"><a class="hi-wa" href="${WA}" target="_blank" rel="noopener">כן, לוואטסאפ</a><button type="button" class="hi-later">לא עכשיו</button></div>`;
       el.querySelector('.hi-wa').addEventListener('click', () => { count('fb-like-wa', 'פרסומת: אהבתי ← וואטסאפ'); close('wa'); });
       el.querySelector('.hi-later').addEventListener('click', () => close('later'));
